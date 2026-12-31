@@ -4406,6 +4406,60 @@ button[title="Listen"],
   background: rgba(192, 132, 252, 0.24) !important;
   border-color: rgba(192, 132, 252, 0.5) !important;
 }
+
+/* === VELVET V23: UNIVERSAL DP, DARK AUTOFILL FIX, STATUS PRIVACY & VIEWS BAR === */
+.wa-prof-input,
+.wa-prof-input:-webkit-autofill,
+.wa-prof-input:-webkit-autofill:hover,
+.wa-prof-input:-webkit-autofill:focus {
+  background: #0f1b22 !important;
+  color: #e9edef !important;
+  border: 1px solid rgba(52, 211, 153, 0.28) !important;
+  border-radius: 10px !important;
+  -webkit-box-shadow: 0 0 0 1000px #0f1b22 inset !important;
+  -webkit-text-fill-color: #e9edef !important;
+}
+.wa-v23-sv-views {
+  margin: 10px auto 4px;
+  background: rgba(17, 27, 33, 0.86);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #e9edef;
+  border-radius: 999px;
+  padding: 7px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wa-v23-sp-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(52,211,153,0.18);
+  cursor: pointer;
+}
+.wa-v23-sp-opt input { accent-color: #00e5a0; width: 16px; height: 16px; }
+.wa-v23-sp-opt div { display: flex; flex-direction: column; }
+.wa-v23-sp-opt strong { color: #e9edef; font-size: 0.86rem; }
+.wa-v23-sp-opt small { color: #8696a0; font-size: 0.72rem; }
+.wa-prof-dp-circle {
+  box-shadow: 0 0 22px rgba(0, 229, 160, 0.28) !important;
+  border: 2.5px solid #00e5a0 !important;
+  overflow: hidden !important;
+}
+.wa-row-av img, .wa-avatar img, .wa-my-dp-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
 </style>
 </head>
 <body>
@@ -4855,7 +4909,7 @@ button[title="Listen"],
       <div class="wa-view active" id="waListView">
         <div class="wa-list-head">
           <div class="wa-list-top">
-            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v22</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
+            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v23</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
             <div style="display:flex;gap:6px;align-items:center;">
               <button type="button" class="wa-my-dp-btn" id="waProfileBtn" title="Change Profile Photo (DP)" aria-label="Change Profile Photo (DP)" style="position:relative;overflow:visible;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="wa-dp-cam-dot" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span></button>
               <button type="button" class="wa-new-dm-btn" id="waNewDmBtn">+ New Chat</button>
@@ -4878,10 +4932,11 @@ button[title="Listen"],
         <div class="wa-v20-pane" id="waStatusPane">
           <div class="wa-v20-sec-head">
             <span>Status</span>
-            <div style="display:flex;gap:6px;">
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button type="button" class="wa-v20-mini-btn" id="waStatusPrivacyBtn" title="Status Privacy">Privacy</button>
               <button type="button" class="wa-v20-mini-btn" id="waAddTextStatusBtn" title="Text Status">✎ Text</button>
               <label class="wa-v20-mini-btn primary" for="waAddPhotoStatusInput" title="Photo Status" style="cursor:pointer;">+ Photo</label>
-              <input type="file" id="waAddPhotoStatusInput" accept="image/*" style="display:none;" />
+              <input type="file" id="waAddPhotoStatusInput" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.heic,.heif,.avif,.bmp" style="display:none;" />
             </div>
           </div>
           <div class="wa-v20-status-list" id="waStatusList"></div>
@@ -5238,7 +5293,7 @@ button[title="Listen"],
     <div class="wa-prof-dp-wrap">
       <div class="wa-prof-dp-circle" id="waProfPreview">V</div>
       <label class="wa-prof-cam-fab" for="waProfFileInput" title="Change Photo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></label>
-      <input type="file" id="waProfFileInput" accept="image/*" style="display:none;" />
+      <input type="file" id="waProfFileInput" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.heic,.heif,.avif,.bmp" style="display:none;" />
     </div>
     <div style="display:flex;gap:8px;justify-content:center;margin:10px 0 14px;">
       <label for="waProfFileInput" class="wa-prof-action-btn primary" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Change Photo</span></label>
@@ -9612,11 +9667,13 @@ button[title="Listen"],
   function _waSetAvatarEl(el, name, photoUrl) {
     if (!el) return;
     const init = String(name || 'V').trim().slice(0, 1).toUpperCase() || 'V';
-    if (photoUrl && /^data:image\//i.test(photoUrl)) {
+    if (photoUrl && (/^data:/i.test(photoUrl) || /^blob:/i.test(photoUrl) || /^https?:\/\//i.test(photoUrl))) {
       el.innerHTML = '';
       const img = document.createElement('img');
       img.src = photoUrl;
       img.alt = String(name || 'Profile');
+      img.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;';
+      img.onerror = () => { el.textContent = init; };
       el.appendChild(img);
     } else {
       el.textContent = init;
@@ -9756,8 +9813,29 @@ button[title="Listen"],
         _waDraftPhoto = await _waCompressDp(f);
         _waSetAvatarEl(profPrev, profName?.value || waHandle || 'V', _waDraftPhoto);
         if (profMsg) profMsg.textContent = 'HD photo ready! Save Profile dabayein.';
-      } catch {
-        if (profMsg) profMsg.textContent = 'Yeh image load nahi ho saki, koi aur photo select karein.';
+      } catch (err) {
+        // V23 Fallback: if canvas/HEIC decode fails on Android, still accept raw data URL up to 1.8MB
+        try {
+          if (f.size <= 1900000) {
+            const rawUrl = await new Promise((res, rej) => {
+              const rd = new FileReader();
+              rd.onload = () => res(rd.result);
+              rd.onerror = () => rej(new Error('Read error'));
+              rd.readAsDataURL(f);
+            });
+            if (typeof rawUrl === 'string' && rawUrl.length > 32) {
+              _waDraftPhoto = rawUrl;
+              _waSetAvatarEl(profPrev, profName?.value || waHandle || 'V', _waDraftPhoto);
+              if (profMsg) profMsg.textContent = 'Photo ready! Save Profile dabayein.';
+            } else {
+              throw new Error('Empty image');
+            }
+          } else {
+            if (profMsg) profMsg.textContent = 'Photo bohot badi hai (' + Math.round(f.size/1024/1024) + 'MB). Chhoti photo ya screenshot select karein.';
+          }
+        } catch {
+          if (profMsg) profMsg.textContent = 'Yeh format browser support nahi karta (' + (f.type || f.name.split('.').pop() || 'unknown') + '). JPG ya PNG select karein.';
+        }
       }
       profFile.value = '';
     });
@@ -10094,6 +10172,25 @@ button[title="Listen"],
     </div>
   </div>
   <div class="wa-v20-sv-body" id="waSvBody"></div>
+  <button type="button" class="wa-v23-sv-views" id="waSvViewsBtn">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+    <span id="waSvViewsText">0 views • My Friends</span>
+  </button>
+</div>
+
+<!-- V23: Status Privacy Modal -->
+<div class="modal-backdrop" id="waStatusPrivacyModal">
+  <div class="modal-card wa-v20-modal">
+    <button class="modal-close" id="waSpClose" type="button" style="color:#e9edef;">×</button>
+    <h3 class="modal-title" style="color:#e9edef;margin-bottom:4px;">Status Privacy</h3>
+    <p style="font-size:0.76rem;color:#8696a0;margin:0 0 12px;">Who can see my status updates</p>
+    <div style="display:flex;flex-direction:column;gap:8px;" id="waSpOptions">
+      <label class="wa-v23-sp-opt"><input type="radio" name="waStPriv" value="friends" checked /> <div><strong>My Friends</strong><small>Sirf accepted friends dekh sakein</small></div></label>
+      <label class="wa-v23-sp-opt"><input type="radio" name="waStPriv" value="only_me" /> <div><strong>Only Me</strong><small>Sirf aap khud dekh sakein (private)</small></div></label>
+      <label class="wa-v23-sp-opt"><input type="radio" name="waStPriv" value="everyone" /> <div><strong>Everyone on Velvet</strong><small>Har Velvet user dekh sake</small></div></label>
+    </div>
+    <button type="button" class="wa-prof-save-btn" id="waSpSaveBtn" style="margin-top:14px;">Save Privacy</button>
+  </div>
 </div>
 
 <script>
@@ -10407,6 +10504,37 @@ button[title="Listen"],
       else inp.focus();
     });
   });
+})();
+</script>
+
+<script>
+(function(){
+  const SP_KEY = 'sm_wa_status_privacy';
+  const labels = { friends: 'My Friends', only_me: 'Only Me', everyone: 'Everyone' };
+  const getPriv = () => localStorage.getItem(SP_KEY) || 'friends';
+  const updateViewsBar = () => {
+    const t = document.getElementById('waSvViewsText');
+    if (t) t.textContent = '0 views • ' + (labels[getPriv()] || 'My Friends');
+  };
+  document.getElementById('waStatusPrivacyBtn')?.addEventListener('click', () => {
+    const cur = getPriv();
+    document.querySelectorAll('input[name="waStPriv"]').forEach(r => { r.checked = (r.value === cur); });
+    document.getElementById('waStatusPrivacyModal')?.classList.add('open', 'show');
+  });
+  document.getElementById('waSpClose')?.addEventListener('click', () => document.getElementById('waStatusPrivacyModal')?.classList.remove('open', 'show'));
+  document.getElementById('waSpSaveBtn')?.addEventListener('click', () => {
+    const sel = document.querySelector('input[name="waStPriv"]:checked');
+    const val = sel ? sel.value : 'friends';
+    try { localStorage.setItem(SP_KEY, val); } catch {}
+    updateViewsBar();
+    document.getElementById('waStatusPrivacyModal')?.classList.remove('open', 'show');
+    if (typeof showToast === 'function') showToast('Status privacy: ' + (labels[val] || val));
+  });
+  document.getElementById('waSvViewsBtn')?.addEventListener('click', () => {
+    document.getElementById('waStatusViewer')?.classList.remove('open');
+    document.getElementById('waStatusPrivacyBtn')?.click();
+  });
+  updateViewsBar();
 })();
 </script>
 </body>
