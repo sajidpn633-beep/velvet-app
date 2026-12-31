@@ -4460,6 +4460,171 @@ button[title="Listen"],
   border-radius: 50%;
   display: block;
 }
+
+/* === VELVET V25: EXACT WHATSAPP DARK MODE CLONE (MATCHES 1000159727.png) === */
+.wa-header {
+  background: #0b1014 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  padding: 8px 10px !important;
+}
+.wa-header .wa-call-btn,
+.wa-header .wa-icon-btn,
+.wa-header .wa-back-btn {
+  color: #e9edef !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.wa-stream {
+  background-color: #0b1014 !important;
+  background-image: none !important;
+  padding: 10px 12px 14px !important;
+  gap: 6px !important;
+}
+/* Compact Authentic WhatsApp Bubbles with Speech Tails */
+.wa-msg {
+  padding: 7px 11px 6px !important;
+  font-size: 0.93rem !important;
+  line-height: 1.38 !important;
+  max-width: 82% !important;
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+.wa-msg.me {
+  background: #144d37 !important;
+  border: none !important;
+  border-radius: 14px 4px 14px 14px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+  color: #e9edef !important;
+}
+.wa-msg.them {
+  background: #202c33 !important;
+  border: none !important;
+  border-radius: 4px 14px 14px 14px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+  color: #e9edef !important;
+}
+.wa-msg.me::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -6px;
+  width: 0;
+  height: 0;
+  border-top: 8px solid #144d37;
+  border-right: 8px solid transparent;
+}
+.wa-msg.them::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -6px;
+  width: 0;
+  height: 0;
+  border-top: 8px solid #202c33;
+  border-left: 8px solid transparent;
+}
+.wa-msg .wa-meta {
+  align-self: flex-end !important;
+  margin-top: 2px !important;
+  font-size: 0.66rem !important;
+  color: rgba(233, 237, 239, 0.62) !important;
+  gap: 3px !important;
+}
+/* Exact WhatsApp Colored Quoted Reply Card */
+.wa-v25-rq {
+  background: rgba(0, 0, 0, 0.26) !important;
+  border-radius: 8px !important;
+  padding: 6px 9px !important;
+  margin-bottom: 5px !important;
+  border-left: 3.5px solid #25d366 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.wa-v25-rq.peer-quote {
+  border-left-color: #a78bfa !important;
+}
+.wa-v25-rq.self-quote {
+  border-left-color: #25d366 !important;
+}
+.wa-v25-rq-auth {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #25d366;
+}
+.wa-v25-rq.peer-quote .wa-v25-rq-auth {
+  color: #c4b5fd;
+}
+.wa-v25-rq-txt {
+  font-size: 0.76rem;
+  color: rgba(233, 237, 239, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+}
+/* Exact WhatsApp Overlapping Reaction Pill */
+.wa-reaction {
+  background: #202c33 !important;
+  border: 1.5px solid #0b1014 !important;
+  border-radius: 999px !important;
+  padding: 1px 6px !important;
+  font-size: 0.78rem !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4) !important;
+  margin-top: 2px !important;
+}
+/* Exact WhatsApp Composer Pill & Bright #25d366 Mic FAB */
+.wa-composer {
+  background: #0b1014 !important;
+  padding: 6px 8px 8px !important;
+  gap: 6px !important;
+}
+.wa-pill-wrap {
+  background: #202c33 !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 999px !important;
+  padding: 2px 8px !important;
+}
+#waEmojiToggle, .wa-compose-icon, .wa-pill-btn {
+  color: #8696a0 !important;
+  filter: none !important;
+  width: 32px !important;
+  height: 32px !important;
+}
+#waEmojiToggle:hover, .wa-pill-btn:hover {
+  color: #e9edef !important;
+}
+.wa-fab-btn {
+  background: #25d366 !important;
+  color: #0b141a !important;
+  box-shadow: 0 2px 10px rgba(37, 211, 102, 0.35) !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+}
+/* Exact WhatsApp Scroll-to-Bottom Chevron */
+.wa-v25-scroll-down {
+  position: absolute;
+  right: 12px;
+  bottom: 68px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #202c33;
+  color: #aebac1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+.wa-v25-scroll-down.show { display: inline-flex; }
+.wa-ticks.read { color: #53bdeb !important; filter: none !important; }
 </style>
 </head>
 <body>
@@ -4909,7 +5074,7 @@ button[title="Listen"],
       <div class="wa-view active" id="waListView">
         <div class="wa-list-head">
           <div class="wa-list-top">
-            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v24</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
+            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v25</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
             <div style="display:flex;gap:6px;align-items:center;">
               <button type="button" class="wa-my-dp-btn" id="waProfileBtn" title="Change Profile Photo (DP)" aria-label="Change Profile Photo (DP)" style="position:relative;overflow:visible;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="wa-dp-cam-dot" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span></button>
               <button type="button" class="wa-new-dm-btn" id="waNewDmBtn">+ New Chat</button>
@@ -5095,12 +5260,14 @@ button[title="Listen"],
 
       <div class="wa-rec-bar" id="waRecBar"><span class="wa-rec-dot"></span><span class="wa-rec-time" id="waRecTime">00:00</span><div class="wa-rec-waves"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><button type="button" class="wa-rec-cancel" id="waRecCancelBtn" title="Cancel">🗑</button><button type="button" class="wa-rec-send" id="waRecSendBtn" title="Send Voice Note">➤</button></div>
       <div class="wa-blocked-banner" id="waBlockedBanner"><span id="waBlockedText">You blocked this user.</span><button type="button" id="waUnblockInlineBtn">Unblock</button></div>
+      <button type="button" class="wa-v25-scroll-down" id="waScrollDownBtn" title="Scroll to bottom" aria-label="Scroll to bottom"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
       <form class="wa-composer" id="waForm">
         <input type="file" id="waPhotoInput" accept="image/*" hidden />
         <div class="wa-pill-wrap">
           <button type="button" class="wa-compose-icon" id="waEmojiToggle" title="Emoji" aria-label="Emoji"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></button>
           <input class="wa-input" id="waInput" type="text" placeholder="Message" autocomplete="off" />
-          <button class="wa-pill-btn" id="waPhotoBtn" type="button" title="Photo" aria-label="Photo">
+          <button class="wa-pill-btn" id="waAttachPaperclipBtn" type="button" title="Attach file or photo" aria-label="Attach"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+          <button class="wa-pill-btn" id="waPhotoBtn" type="button" title="Camera / Photo" aria-label="Photo">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
           </button>
         </div>
@@ -7348,8 +7515,29 @@ button[title="Listen"],
       /* V18: WhatsApp 1-on-1 chats never repeat sender name inside bubbles */
       if (m.replyPreview) {
         const rq = document.createElement('div');
-        rq.className = 'wa-reply-quote';
-        rq.textContent = m.replyPreview;
+        rq.className = 'wa-reply-quote wa-v25-rq';
+        const raw = String(m.replyPreview);
+        const colonIdx = raw.indexOf(': ');
+        if (colonIdx > 0 && colonIdx < 28) {
+          const auth = document.createElement('div');
+          auth.className = 'wa-v25-rq-auth';
+          const rawAuth = raw.slice(0, colonIdx).trim();
+          const isSelfQuote = (rawAuth === (typeof waName !== 'undefined' ? waName : '') || rawAuth.toLowerCase() === 'me' || rawAuth.toLowerCase() === 'you');
+          auth.textContent = isSelfQuote ? 'You' : rawAuth;
+          if (isSelfQuote) rq.classList.add('self-quote');
+          else rq.classList.add('peer-quote');
+          const txt = document.createElement('div');
+          txt.className = 'wa-v25-rq-txt';
+          txt.textContent = raw.slice(colonIdx + 2);
+          rq.appendChild(auth);
+          rq.appendChild(txt);
+        } else {
+          rq.classList.add(isMe ? 'peer-quote' : 'self-quote');
+          const txt = document.createElement('div');
+          txt.className = 'wa-v25-rq-txt';
+          txt.textContent = raw;
+          rq.appendChild(txt);
+        }
         box.appendChild(rq);
       }
       if (m.deleted) {
@@ -10544,6 +10732,29 @@ button[title="Listen"],
       localStorage.removeItem('sm_wa_photo');
     }
   } catch {}
+})();
+</script>
+
+<script>
+(function(){
+  const clip = document.getElementById('waAttachPaperclipBtn');
+  if (clip) clip.addEventListener('click', () => {
+    const inp = document.getElementById('waPhotoInput');
+    if (inp) inp.click();
+  });
+  const stream = document.getElementById('waStream');
+  const sbtn = document.getElementById('waScrollDownBtn');
+  if (stream && sbtn) {
+    const upd = () => {
+      const dist = stream.scrollHeight - stream.scrollTop - stream.clientHeight;
+      sbtn.classList.toggle('show', dist > 140);
+    };
+    stream.addEventListener('scroll', upd, { passive: true });
+    sbtn.addEventListener('click', () => {
+      stream.scrollTo({ top: stream.scrollHeight, behavior: 'smooth' });
+    });
+    setInterval(upd, 700);
+  }
 })();
 </script>
 </body>
