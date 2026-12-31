@@ -4150,6 +4150,236 @@
   padding: 6px 10px !important;
   box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45) !important;
 }
+
+/* === VELVET V19: FIX ALL BROKEN MODALS (.open + .show) & GLOWING WHATSAPP MENU === */
+.modal-backdrop.open,
+.modal-backdrop.show {
+  display: flex !important;
+  animation: fadeIn 0.2s ease;
+  z-index: 9999 !important;
+}
+.wa-vip-menu {
+  background: rgba(17, 27, 33, 0.96) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border: 1px solid rgba(52, 211, 153, 0.22) !important;
+  border-radius: 16px !important;
+  padding: 8px !important;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65), 0 0 24px rgba(0, 168, 132, 0.12) !important;
+  min-width: 225px !important;
+}
+.wa-v19-menu-lbl {
+  padding: 8px 10px 3px;
+  font-size: 0.65rem;
+  color: #6ee7b7;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.wa-v19-menu-item {
+  width: 100%;
+  display: flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  text-align: left !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: #e9edef !important;
+  padding: 9px 11px !important;
+  border-radius: 10px !important;
+  font-size: 0.82rem !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+}
+.wa-v19-menu-item svg {
+  flex-shrink: 0;
+  color: #6ee7b7;
+  filter: drop-shadow(0 0 5px rgba(52, 211, 153, 0.45));
+}
+.wa-v19-menu-item:hover, .wa-v19-menu-item:active {
+  background: rgba(0, 168, 132, 0.14) !important;
+  border-color: rgba(52, 211, 153, 0.25) !important;
+}
+.wa-v19-menu-item.highlight {
+  background: linear-gradient(135deg, rgba(0, 229, 160, 0.16), rgba(0, 168, 132, 0.12)) !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+  color: #a7f3d0 !important;
+  font-weight: 700 !important;
+  margin-bottom: 4px;
+}
+.wa-v19-menu-item.danger {
+  color: #fca5a5 !important;
+}
+.wa-v19-menu-item.danger svg {
+  color: #f87171 !important;
+  filter: drop-shadow(0 0 5px rgba(248, 113, 113, 0.5)) !important;
+}
+.wa-v19-menu-item.danger:hover {
+  background: rgba(239, 68, 68, 0.14) !important;
+  border-color: rgba(239, 68, 68, 0.32) !important;
+}
+.wa-prof-cam-fab {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: linear-gradient(135deg, #00e5a0, #00a884) !important;
+  color: #05201a !important;
+  box-shadow: 0 0 14px rgba(0, 229, 160, 0.65) !important;
+  border: 2px solid #182229 !important;
+}
+
+/* === VELVET V20: FULL WHATSAPP SUITE (BOTTOM NAV, STATUS, CALLS LOG, SETTINGS, CONTACT INFO) === */
+.wa-v20-pane { display: none; flex: 1; overflow-y: auto; padding: 10px 12px 72px; }
+.wa-v20-pane.active { display: block; }
+.wa-v20-sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; color: #e9edef; font-weight: 700; font-size: 0.96rem; }
+.wa-v20-mini-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: #e9edef; border-radius: 999px; padding: 5px 11px; font-size: 0.72rem; font-weight: 600; cursor: pointer; }
+.wa-v20-mini-btn.primary { background: linear-gradient(135deg,#00e5a0,#00a884); color: #05201a; border: none; font-weight: 700; }
+.wa-v20-mini-btn.danger { color: #fca5a5; border-color: rgba(239,68,68,0.35); }
+.wa-v20-nav { display: flex; justify-content: space-around; align-items: center; padding: 6px 4px 8px; background: rgba(11, 20, 26, 0.98); border-top: 1px solid rgba(52, 211, 153, 0.16); flex-shrink: 0; }
+.wa-v20-nav-btn { background: transparent; border: none; color: #8696a0; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.68rem; font-weight: 600; padding: 5px 12px; border-radius: 12px; cursor: pointer; transition: color 0.15s ease, background 0.15s ease; }
+.wa-v20-nav-btn.active { color: #00e5a0; background: rgba(0, 229, 160, 0.12); }
+.wa-v20-nav-btn.active svg { filter: drop-shadow(0 0 6px rgba(0, 229, 160, 0.65)); }
+.wa-v20-call-row { display: flex; align-items: center; gap: 11px; padding: 9px 10px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); margin-bottom: 7px; }
+.wa-v20-call-av { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg,#00a884,#0f766e); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; overflow: hidden; }
+.wa-v20-call-meta { flex: 1; min-width: 0; }
+.wa-v20-call-name { color: #e9edef; font-weight: 600; font-size: 0.88rem; }
+.wa-v20-call-sub { color: #8696a0; font-size: 0.72rem; margin-top: 2px; }
+.wa-v20-st-ring { padding: 2px; border-radius: 50%; background: linear-gradient(135deg,#00e5a0,#38bdf8); }
+.wa-v20-prof-card { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: linear-gradient(135deg, rgba(0,168,132,0.16), rgba(17,27,33,0.9)); border: 1px solid rgba(52,211,153,0.28); margin-bottom: 12px; cursor: pointer; }
+.wa-v20-prof-av { width: 48px; height: 48px; border-radius: 50%; background: #00a884; color: #05201a; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.15rem; flex-shrink: 0; overflow: hidden; }
+.wa-v20-prof-meta { flex: 1; min-width: 0; }
+.wa-v20-prof-name { color: #e9edef; font-weight: 700; font-size: 0.94rem; }
+.wa-v20-prof-bio { color: #8696a0; font-size: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wa-v20-set-list { display: flex; flex-direction: column; gap: 6px; }
+.wa-v20-set-row { width: 100%; display: flex; align-items: center; gap: 11px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); color: #e9edef; text-align: left; cursor: pointer; }
+.wa-v20-set-ico { color: #6ee7b7; display: inline-flex; align-items: center; filter: drop-shadow(0 0 5px rgba(52,211,153,0.45)); }
+.wa-v20-set-txt { flex: 1; display: flex; flex-direction: column; }
+.wa-v20-set-txt strong { font-size: 0.84rem; font-weight: 600; }
+.wa-v20-set-txt small { font-size: 0.7rem; color: #8696a0; }
+.wa-v20-badge { background: rgba(0,229,160,0.18); color: #6ee7b7; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.wa-v20-toggle { width: 40px; height: 22px; border-radius: 999px; border: none; background: rgba(255,255,255,0.18); position: relative; cursor: pointer; padding: 2px; }
+.wa-v20-toggle span { display: block; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform 0.16s ease; }
+.wa-v20-toggle.on { background: #00a884; }
+.wa-v20-toggle.on span { transform: translateX(18px); }
+.wa-v20-sel { background: #0b141a; color: #e9edef; border: 1px solid rgba(52,211,153,0.28); border-radius: 8px; padding: 4px 6px; font-size: 0.74rem; }
+.wa-v20-modal { background: #182229 !important; border: 1px solid rgba(52,211,153,0.24) !important; color: #e9edef !important; max-width: 360px; width: 92%; }
+.wa-v20-ci-av { width: 68px; height: 68px; margin: 0 auto; border-radius: 50%; background: linear-gradient(135deg,#00e5a0,#0f766e); color: #05201a; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.6rem; }
+.wa-v20-ci-actions { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+.wa-v20-ci-actions button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border-radius: 12px; background: rgba(0,168,132,0.14); border: 1px solid rgba(52,211,153,0.25); color: #a7f3d0; font-size: 0.74rem; font-weight: 600; cursor: pointer; }
+.wa-v20-media-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; max-height: 160px; overflow-y: auto; }
+.wa-v20-media-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; cursor: pointer; }
+.wa-v20-color-dot { width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+.wa-v20-color-dot.active { border-color: #6ee7b7; transform: scale(1.1); }
+.wa-v20-status-viewer { position: fixed; inset: 0; z-index: 10000; background: #000; display: none; flex-direction: column; padding: 14px; }
+.wa-v20-status-viewer.open { display: flex; }
+.wa-v20-sv-bar { height: 3px; background: rgba(255,255,255,0.25); border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
+.wa-v20-sv-bar span { display: block; height: 100%; width: 0%; background: #00e5a0; }
+.wa-v20-sv-head { display: flex; align-items: center; justify-content: space-between; color: #fff; font-weight: 600; font-size: 0.88rem; margin-bottom: 12px; }
+.wa-v20-sv-body { flex: 1; border-radius: 16px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#waAvatarBadge, #waRoomTitle { cursor: pointer; }
+
+/* === VELVET V21: GEMINI-STYLE S&M AI STUDIO UPGRADE === */
+.ai-main {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(96, 165, 250, 0.10) 0%, transparent 42%),
+    radial-gradient(circle at 88% 85%, rgba(192, 132, 252, 0.09) 0%, transparent 45%),
+    rgba(10, 14, 18, 0.94) !important;
+  border: 1px solid rgba(147, 197, 253, 0.16) !important;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55) !important;
+}
+.ai-topbar {
+  background: rgba(13, 18, 24, 0.88) !important;
+  backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid rgba(147, 197, 253, 0.14) !important;
+}
+.ai-new-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  background: linear-gradient(135deg, rgba(96,165,250,0.22), rgba(192,132,252,0.22)) !important;
+  border: 1px solid rgba(147,197,253,0.38) !important;
+  color: #e0f2fe !important;
+  font-weight: 700 !important;
+  border-radius: 12px !important;
+}
+.ai-v21-key-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 6px 11px !important;
+  border-radius: 999px !important;
+  background: rgba(96, 165, 250, 0.12) !important;
+  border: 1px solid rgba(96, 165, 250, 0.30) !important;
+  color: #bfdbfe !important;
+  font-size: 0.74rem !important;
+}
+.ai-v21-starters {
+  display: flex;
+  gap: 7px;
+  padding: 6px 12px 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ai-v21-starters::-webkit-scrollbar { display: none; }
+.ai-v21-starters button {
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(147, 197, 253, 0.22);
+  color: #dbeafe;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+.ai-v21-starters button:hover, .ai-v21-starters button:active {
+  background: linear-gradient(135deg, rgba(96,165,250,0.20), rgba(192,132,252,0.20));
+  border-color: rgba(192, 132, 252, 0.55);
+  transform: translateY(-1px);
+}
+.ai-composer {
+  background: linear-gradient(180deg, rgba(20, 26, 36, 0.96), rgba(14, 19, 27, 0.98)) !important;
+  border: 1px solid rgba(147, 197, 253, 0.26) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42), 0 0 18px rgba(96, 165, 250, 0.08) !important;
+}
+.ai-composer:focus-within {
+  border-color: rgba(192, 132, 252, 0.58) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.48), 0 0 22px rgba(139, 92, 246, 0.22) !important;
+}
+.ai-v21-icon-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: none !important;
+  color: #93c5fd !important;
+  filter: drop-shadow(0 0 6px rgba(96, 165, 250, 0.45));
+  transition: transform 0.14s ease, color 0.14s ease, filter 0.14s ease !important;
+}
+.ai-v21-icon-btn:hover, .ai-v21-icon-btn:active {
+  color: #ddd6fe !important;
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 9px rgba(192, 132, 252, 0.72));
+}
+.ai-v21-send-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: linear-gradient(135deg, #60a5fa 0%, #a855f7 55%, #34d399 100%) !important;
+  color: #071018 !important;
+  border: none !important;
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.45) !important;
+  transition: transform 0.14s ease, box-shadow 0.14s ease !important;
+}
+.ai-v21-send-btn:hover, .ai-v21-send-btn:active {
+  transform: scale(1.07);
+  box-shadow: 0 6px 22px rgba(168, 85, 247, 0.65) !important;
+}
 </style>
 </head>
 <body>
@@ -4372,7 +4602,7 @@
     <div class="ai-layout">
       <aside class="ai-sidebar" id="aiSidebar">
         <div class="ai-side-head">
-          <button class="ai-new-btn" id="aiNewChatBtn" type="button">+ Add Friend</button>
+          <button class="ai-new-btn" id="aiNewChatBtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>New Chat</span></button>
           <input class="ai-side-search" id="aiSideSearch" type="search" placeholder="Search chats..." autocomplete="off" />
         </div>
         <div class="ai-thread-list" id="aiThreadList"></div>
@@ -4394,12 +4624,19 @@
               <option value="coder">💻 Coder</option>
               <option value="roman_urdu">🌙 Roman Urdu</option>
             </select>
-            <button class="btn" id="aiKeyBtn" type="button">⚙️ API Key</button>
+            <button class="btn ai-v21-key-btn" id="aiKeyBtn" type="button" title="API Key"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg><span>API Key</span></button>
           </div>
         </div>
 
         <div class="ai-messages" id="aiMessages"></div>
 
+        <div class="ai-v21-starters" id="aiV21Starters">
+          <button type="button" data-prompt="Mujhe ek short motivational quote Roman Urdu mein likh do">✨ Motivation</button>
+          <button type="button" data-prompt="Explain Python functions simply with a small example">💻 Code Help</button>
+          <button type="button" data-prompt="Aaj ka study plan bana do 2 ghante ke liye">📚 Study Plan</button>
+          <button type="button" data-prompt="Ek professional short email draft kar do">✉️ Draft Email</button>
+          <button type="button" data-prompt="Summarize photosynthesis in 3 simple bullet points">🧠 Explain Fast</button>
+        </div>
         <div class="ai-composer-wrap">
           <form class="ai-composer" id="aiForm">
             <div class="ai-attach-preview" id="aiAttachPreview">
@@ -4413,13 +4650,13 @@
             <div class="ai-composer-bar">
               <div class="ai-composer-left">
                 <input type="file" id="aiFileInput" accept="image/*" hidden />
-                <button class="ai-tool-btn" id="aiAttachBtn" type="button" title="Attach image">＋</button>
+                <button class="ai-tool-btn ai-v21-icon-btn" id="aiAttachBtn" type="button" title="Attach image" aria-label="Attach image"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></button>
                 <button class="ai-quick-chip" id="aiDeepChip" type="button" title="Toggle detailed step-by-step replies">✦ Deep Think</button>
                 <button class="ai-quick-chip" id="aiUrduChip" type="button" title="Toggle Roman Urdu replies">🌙 Roman Urdu</button>
               </div>
               <div class="ai-composer-right">
-                <button class="ai-tool-btn" id="aiVoiceBtn" type="button" title="Voice input">🎤</button>
-                <button class="ai-send" type="submit" aria-label="Send">↑</button>
+                <button class="ai-tool-btn ai-v21-icon-btn" id="aiVoiceBtn" type="button" title="Voice input" aria-label="Voice input"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
+                <button class="ai-send ai-v21-send-btn" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
               </div>
             </div>
           </form>
@@ -4592,7 +4829,7 @@
       <div class="wa-view active" id="waListView">
         <div class="wa-list-head">
           <div class="wa-list-top">
-            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v18</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
+            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v21</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
             <div style="display:flex;gap:6px;align-items:center;">
               <button type="button" class="wa-my-dp-btn" id="waProfileBtn" title="Change Profile Photo (DP)" aria-label="Change Profile Photo (DP)" style="position:relative;overflow:visible;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="wa-dp-cam-dot" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span></button>
               <button type="button" class="wa-new-dm-btn" id="waNewDmBtn">+ New Chat</button>
@@ -4610,6 +4847,89 @@
         </div>
         <div class="wa-online-strip" id="waOnlineStrip" style="display:none;"></div>
         <div class="wa-chat-list" id="waChatList"></div>
+
+        <!-- V20: Status Tab -->
+        <div class="wa-v20-pane" id="waStatusPane">
+          <div class="wa-v20-sec-head">
+            <span>Status</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="wa-v20-mini-btn" id="waAddTextStatusBtn" title="Text Status">✎ Text</button>
+              <label class="wa-v20-mini-btn primary" for="waAddPhotoStatusInput" title="Photo Status" style="cursor:pointer;">+ Photo</label>
+              <input type="file" id="waAddPhotoStatusInput" accept="image/*" style="display:none;" />
+            </div>
+          </div>
+          <div class="wa-v20-status-list" id="waStatusList"></div>
+        </div>
+
+        <!-- V20: Calls Tab -->
+        <div class="wa-v20-pane" id="waCallsPane">
+          <div class="wa-v20-sec-head">
+            <span>Recent Calls</span>
+            <button type="button" class="wa-v20-mini-btn danger" id="waClearCallLogBtn">Clear</button>
+          </div>
+          <div class="wa-v20-calls-list" id="waCallsList"></div>
+        </div>
+
+        <!-- V20: Settings Tab -->
+        <div class="wa-v20-pane" id="waSettingsPane">
+          <div class="wa-v20-prof-card" id="waSetProfCard">
+            <div class="wa-v20-prof-av" id="waSetProfAv">V</div>
+            <div class="wa-v20-prof-meta">
+              <div class="wa-v20-prof-name" id="waSetProfName">Velvet User</div>
+              <div class="wa-v20-prof-bio" id="waSetProfBio">Hey there! I am using Velvet.</div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+          <div class="wa-v20-set-list">
+            <button type="button" class="wa-v20-set-row" id="waSetStarredBtn">
+              <span class="wa-v20-set-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+              <span class="wa-v20-set-txt"><strong>Starred Messages</strong><small>Saved important messages</small></span>
+              <span class="wa-v20-badge" id="waStarCountBadge">0</span>
+            </button>
+            <button type="button" class="wa-v20-set-row" id="waSetLockBtn">
+              <span class="wa-v20-set-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+              <span class="wa-v20-set-txt"><strong>Privacy &amp; App Lock PIN</strong><small>4-digit chat security lock</small></span>
+            </button>
+            <div class="wa-v20-set-row">
+              <span class="wa-v20-set-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+              <span class="wa-v20-set-txt"><strong>Notification Sounds</strong><small>Message &amp; request pings</small></span>
+              <button type="button" class="wa-v20-toggle on" id="waSetSoundToggle" aria-label="Toggle sound"><span></span></button>
+            </div>
+            <div class="wa-v20-set-row">
+              <span class="wa-v20-set-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+              <span class="wa-v20-set-txt"><strong>Chat Wallpaper</strong><small>Applies to all chats</small></span>
+              <select id="waSetWallpaperSel" class="wa-v20-sel">
+                <option value="emerald">Emerald</option>
+                <option value="royal">Royal</option>
+                <option value="rose">Rose</option>
+              </select>
+            </div>
+            <button type="button" class="wa-v20-set-row" id="waSetCloudBtn">
+              <span class="wa-v20-set-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span>
+              <span class="wa-v20-set-txt"><strong>Cloud &amp; Account Setup</strong><small>Firebase sync &amp; handle</small></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- V20: Bottom WhatsApp Navigation Bar -->
+        <nav class="wa-v20-nav" id="waV20Nav" aria-label="Chat Navigation">
+          <button type="button" class="wa-v20-nav-btn active" data-pane="chats">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>Chats</span>
+          </button>
+          <button type="button" class="wa-v20-nav-btn" data-pane="status">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span>Status</span>
+          </button>
+          <button type="button" class="wa-v20-nav-btn" data-pane="calls">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>Calls</span>
+          </button>
+          <button type="button" class="wa-v20-nav-btn" data-pane="settings">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Settings</span>
+          </button>
+        </nav>
       </div>
 
       <!-- View 2: 1-on-1 Private WhatsApp Chat -->
@@ -4638,25 +4958,25 @@
       </div>
 
       <div class="wa-vip-menu" id="waVipMenu">
-          <button type="button" id="waMenuProfileBtn" style="width:100%;text-align:left;background:rgba(0,168,132,0.14);border:1px solid rgba(0,212,164,0.3);color:#6ee7b7;padding:8px 11px;border-radius:8px;font-size:0.78rem;font-weight:700;cursor:pointer;margin-bottom:6px;">My Profile &amp; Photo</button>
-          <div style="padding:4px 11px 2px;font-size:0.68rem;color:#94a3b8;font-weight:700;text-transform:uppercase;">Disappearing Timer</div>
+          <button type="button" id="waMenuProfileBtn" class="wa-v19-menu-item highlight"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>My Profile &amp; Photo (DP)</span></button>
+          <div class="wa-v19-menu-lbl">Disappearing Timer</div>
           <select id="waDisappearSel">
             <option value="0">Off (keep forever)</option>
             <option value="60000">1 minute</option>
             <option value="3600000">1 hour</option>
             <option value="86400000">24 hours</option>
           </select>
-          <div style="padding:6px 11px 2px;font-size:0.68rem;color:#94a3b8;font-weight:700;text-transform:uppercase;">Chat Wallpaper</div>
+          <div class="wa-v19-menu-lbl">Chat Wallpaper</div>
           <select id="waWallpaperSel">
             <option value="emerald">Obsidian Emerald</option>
             <option value="royal">Midnight Royal</option>
             <option value="rose">Rose Velvet</option>
           </select>
-          <button type="button" id="waExportChatBtn">📥 Export Chat (.txt)</button>
-          <button type="button" id="waBlockUserBtn" style="color:#fca5a5;">🚫 Block User</button>
-          <button type="button" id="waClearChatBtn">🧹 Clear Messages</button>
-          <button type="button" id="waOpenProfileBtn">👤 Profile &amp; Cloud Setup</button>
-          <button type="button" id="waAppLockMenuBtn">🔒 App Lock PIN</button>
+          <button type="button" id="waExportChatBtn" class="wa-v19-menu-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Export Chat (.txt)</span></button>
+          <button type="button" id="waBlockUserBtn" class="wa-v19-menu-item danger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg><span>Block User</span></button>
+          <button type="button" id="waClearChatBtn" class="wa-v19-menu-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg><span>Clear Messages</span></button>
+          <button type="button" id="waOpenProfileBtn" class="wa-v19-menu-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile &amp; Cloud Setup</span></button>
+          <button type="button" id="waAppLockMenuBtn" class="wa-v19-menu-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>App Lock PIN</span></button>
         </div>
         <div class="wa-chat-search-bar" id="waChatSearchBar">
           <input type="search" id="waChatSearchInput" placeholder="Search in this chat…" autocomplete="off" />
@@ -4891,12 +5211,12 @@
     <p style="font-size:0.78rem;color:#8696a0;margin:0 0 14px;">Apni HD profile picture, naam aur status update karein.</p>
     <div class="wa-prof-dp-wrap">
       <div class="wa-prof-dp-circle" id="waProfPreview">V</div>
-      <label class="wa-prof-cam-fab" for="waProfFileInput" title="Change Photo">📷</label>
+      <label class="wa-prof-cam-fab" for="waProfFileInput" title="Change Photo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></label>
       <input type="file" id="waProfFileInput" accept="image/*" style="display:none;" />
     </div>
     <div style="display:flex;gap:8px;justify-content:center;margin:10px 0 14px;">
-      <label for="waProfFileInput" class="wa-prof-action-btn primary">📷 Change Photo</label>
-      <button type="button" class="wa-prof-action-btn danger" id="waProfRemovePhotoBtn">🗑 Remove</button>
+      <label for="waProfFileInput" class="wa-prof-action-btn primary" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Change Photo</span></label>
+      <button type="button" class="wa-prof-action-btn danger" id="waProfRemovePhotoBtn" style="display:inline-flex;align-items:center;gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg><span>Remove</span></button>
     </div>
     <label class="wa-prof-lbl">Display Name</label>
     <input class="modal-input wa-prof-input" id="waProfNameInput" type="text" maxlength="32" placeholder="Your display name" />
@@ -7102,6 +7422,28 @@
           box.classList.remove('show-actions');
         });
         act.appendChild(pinBtn);
+        const starBtn = document.createElement('button');
+        starBtn.type = 'button';
+        starBtn.textContent = (typeof window._waIsStarred === 'function' && window._waIsStarred(m.id)) ? '★' : '☆';
+        starBtn.title = 'Star message';
+        starBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          if (typeof window._waToggleStar === 'function') window._waToggleStar(m);
+          box.classList.remove('show-actions');
+        });
+        act.appendChild(starBtn);
+        if (m.text) {
+          const fwdBtn = document.createElement('button');
+          fwdBtn.type = 'button';
+          fwdBtn.textContent = '↪';
+          fwdBtn.title = 'Forward message';
+          fwdBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            if (typeof window._waOpenForward === 'function') window._waOpenForward(m.text);
+            box.classList.remove('show-actions');
+          });
+          act.appendChild(fwdBtn);
+        }
         if (isMe && m.text) {
           const edBtn = document.createElement('button');
           edBtn.type = 'button'; edBtn.textContent = '✎'; edBtn.title = 'Edit message';
@@ -7620,6 +7962,7 @@
   }
 
   async function waStartCall(isVideo) {
+    if (typeof window._waLogCall === 'function') window._waLogCall('outgoing', isVideo ? 'video' : 'audio');
     if (!waDb || !waFsMod) {
       if (typeof showToast === 'function') showToast('Calls ke liye Live Cloud connected hona zaroori hai.');
       return;
@@ -9072,7 +9415,7 @@
     const peer = currentPeerHandle();
     const blocked = isPeerBlocked(peer);
     if (blockBtn) {
-      blockBtn.textContent = blocked ? '✅ Unblock User' : '🚫 Block User';
+      blockBtn.innerHTML = blocked ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg><span>Unblock User</span>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg><span>Block User</span>';
       blockBtn.style.color = blocked ? '#6ee7b7' : '#fca5a5';
       blockBtn.style.display = peer ? 'block' : 'none';
     }
@@ -9317,18 +9660,18 @@
     if (profHandleRow) profHandleRow.textContent = (typeof waHandle !== 'undefined' && waHandle) ? ('@' + waHandle + ' 🔒') : 'Pehle @username banayein';
     if (profMsg) profMsg.textContent = '';
     _waSetAvatarEl(profPrev, nm || (typeof waHandle !== 'undefined' ? waHandle : 'V'), _waDraftPhoto);
-    if (profModal) profModal.classList.add('open');
+    if (profModal) { profModal.classList.add('open'); profModal.classList.add('show'); }
   }
   if (profBtn) profBtn.addEventListener('click', _waOpenProfileModal);
   const _mpb = document.getElementById('waMenuProfileBtn');
   if (_mpb) _mpb.addEventListener('click', () => {
-    document.getElementById('waVipMenu')?.classList.remove('open');
+    document.getElementById('waVipMenu')?.classList.remove('open'); document.getElementById('waMoreMenu')?.classList.remove('open');
     _waOpenProfileModal();
   });
   const myTagEl = document.getElementById('waMyTag');
   if (myTagEl) { myTagEl.style.cursor = 'pointer'; myTagEl.addEventListener('click', _waOpenProfileModal); }
-  if (profClose && profModal) profClose.addEventListener('click', () => profModal.classList.remove('open'));
-  if (profModal) profModal.addEventListener('click', (e) => { if (e.target === profModal) profModal.classList.remove('open'); });
+  if (profClose && profModal) profClose.addEventListener('click', () => { profModal.classList.remove('open'); profModal.classList.remove('show'); });
+  if (profModal) profModal.addEventListener('click', (e) => { if (e.target === profModal) { profModal.classList.remove('open'); profModal.classList.remove('show'); } });
 
   if (profFile) {
     profFile.addEventListener('change', async () => {
@@ -9610,5 +9953,385 @@
 
 </script>
 
+
+<!-- V20: Contact Info & Shared Media Modal -->
+<div class="modal-backdrop" id="waContactInfoModal">
+  <div class="modal-card wa-v20-modal">
+    <button class="modal-close" id="waCiClose" type="button" style="color:#e9edef;">×</button>
+    <div style="text-align:center;margin-bottom:12px;">
+      <div class="wa-v20-ci-av" id="waCiAv">V</div>
+      <h3 style="margin:8px 0 2px;color:#e9edef;font-size:1.12rem;" id="waCiName">Partner</h3>
+      <div style="font-size:0.78rem;color:#6ee7b7;" id="waCiHandle">@partner</div>
+      <div style="font-size:0.75rem;color:#8696a0;margin-top:4px;" id="waCiStatus">online</div>
+    </div>
+    <div class="wa-v20-ci-actions">
+      <button type="button" id="waCiAudioBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Audio</button>
+      <button type="button" id="waCiVideoBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>Video</button>
+      <button type="button" id="waCiSearchBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Search</button>
+    </div>
+    <div style="font-size:0.72rem;color:#6ee7b7;font-weight:700;text-transform:uppercase;margin:12px 0 6px;">Shared Media</div>
+    <div class="wa-v20-media-grid" id="waCiMediaGrid"></div>
+  </div>
+</div>
+
+<!-- V20: Starred Messages Modal -->
+<div class="modal-backdrop" id="waStarredModal">
+  <div class="modal-card wa-v20-modal">
+    <button class="modal-close" id="waStarClose" type="button" style="color:#e9edef;">×</button>
+    <h3 class="modal-title" style="color:#e9edef;margin-bottom:10px;">Starred Messages</h3>
+    <div id="waStarredList" style="max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
+  </div>
+</div>
+
+<!-- V20: Forward Message Modal -->
+<div class="modal-backdrop" id="waForwardModal">
+  <div class="modal-card wa-v20-modal">
+    <button class="modal-close" id="waFwdClose" type="button" style="color:#e9edef;">×</button>
+    <h3 class="modal-title" style="color:#e9edef;margin-bottom:6px;">Forward Message</h3>
+    <div id="waFwdPreview" style="font-size:0.78rem;color:#94a3b8;background:rgba(255,255,255,0.05);padding:8px 10px;border-radius:8px;margin-bottom:10px;max-height:60px;overflow:hidden;"></div>
+    <div id="waFwdPeers" style="max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;"></div>
+  </div>
+</div>
+
+<!-- V20: Create Text Status Modal -->
+<div class="modal-backdrop" id="waTextStatusModal">
+  <div class="modal-card wa-v20-modal">
+    <button class="modal-close" id="waTsClose" type="button" style="color:#e9edef;">×</button>
+    <h3 class="modal-title" style="color:#e9edef;margin-bottom:10px;">New Text Status</h3>
+    <textarea id="waTsInput" rows="3" maxlength="200" placeholder="Type a status update…" style="width:100%;box-sizing:border-box;background:#0b141a;color:#e9edef;border:1px solid rgba(52,211,153,0.3);border-radius:10px;padding:10px;font-size:0.9rem;resize:none;"></textarea>
+    <div style="display:flex;gap:8px;margin:10px 0;">
+      <button type="button" class="wa-v20-color-dot active" data-bg="linear-gradient(135deg,#005c4b,#0b141a)" style="background:linear-gradient(135deg,#005c4b,#0b141a);"></button>
+      <button type="button" class="wa-v20-color-dot" data-bg="linear-gradient(135deg,#4f46e5,#1e1b4b)" style="background:linear-gradient(135deg,#4f46e5,#1e1b4b);"></button>
+      <button type="button" class="wa-v20-color-dot" data-bg="linear-gradient(135deg,#be123c,#3b0764)" style="background:linear-gradient(135deg,#be123c,#3b0764);"></button>
+      <button type="button" class="wa-v20-color-dot" data-bg="linear-gradient(135deg,#b45309,#1c1917)" style="background:linear-gradient(135deg,#b45309,#1c1917);"></button>
+    </div>
+    <button type="button" id="waTsPostBtn" class="wa-prof-save-btn">Post Status (24h)</button>
+  </div>
+</div>
+
+<!-- V20: Fullscreen Status Viewer -->
+<div class="wa-v20-status-viewer" id="waStatusViewer">
+  <div class="wa-v20-sv-bar"><span id="waSvProg"></span></div>
+  <div class="wa-v20-sv-head">
+    <span id="waSvAuthor">Status</span>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button type="button" id="waSvDelBtn" class="wa-v20-mini-btn danger" style="display:none;">Delete</button>
+      <button type="button" id="waSvCloseBtn" style="border:none;background:transparent;color:#fff;font-size:1.5rem;cursor:pointer;">×</button>
+    </div>
+  </div>
+  <div class="wa-v20-sv-body" id="waSvBody"></div>
+</div>
+
+<script>
+(function(){
+  const CALL_LOG_KEY = 'sm_wa_call_log';
+  const STAR_KEY = 'sm_wa_starred';
+  const STATUS_KEY = 'sm_wa_statuses';
+  const SOUND_KEY = 'sm_wa_notif_sound';
+
+  const readJson = (k, def) => { try { return JSON.parse(localStorage.getItem(k) || 'null') || def; } catch { return def; } };
+  const writeJson = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  const fmtAgo = (ts) => {
+    const d = Math.max(0, Date.now() - (ts || 0));
+    const m = Math.floor(d / 60000);
+    if (m < 1) return 'Just now';
+    if (m < 60) return m + 'm ago';
+    const h = Math.floor(m / 60);
+    if (h < 24) return h + 'h ago';
+    return new Date(ts).toLocaleDateString([], { month: 'short', day: 'numeric' });
+  };
+
+  // --- Bottom Nav Switcher ---
+  const nav = document.getElementById('waV20Nav');
+  const chatListEl = document.getElementById('waChatList');
+  const chipsEl = document.getElementById('waFilterChips');
+  const stripEl = document.getElementById('waOnlineStrip');
+  const panes = {
+    status: document.getElementById('waStatusPane'),
+    calls: document.getElementById('waCallsPane'),
+    settings: document.getElementById('waSettingsPane')
+  };
+  const showSubTab = (tab) => {
+    if (nav) nav.querySelectorAll('.wa-v20-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.pane === tab));
+    const isChats = tab === 'chats';
+    if (chatListEl) chatListEl.style.display = isChats ? '' : 'none';
+    if (chipsEl) chipsEl.style.display = isChats ? '' : 'none';
+    if (stripEl) stripEl.style.display = isChats ? stripEl.dataset.prevDisp || 'none' : 'none';
+    Object.keys(panes).forEach(k => { if (panes[k]) panes[k].classList.toggle('active', k === tab); });
+    if (tab === 'status') renderStatuses();
+    if (tab === 'calls') renderCalls();
+    if (tab === 'settings') renderSettings();
+  };
+  if (nav) nav.querySelectorAll('.wa-v20-nav-btn').forEach(b => b.addEventListener('click', () => showSubTab(b.dataset.pane)));
+
+  // --- Call History Log ---
+  window._waLogCall = function(dir, mode) {
+    const peer = window._waActivePeer || {};
+    const list = readJson(CALL_LOG_KEY, []);
+    list.unshift({ id: Date.now(), dir: dir || 'outgoing', mode: mode || 'audio', name: peer.name || peer.handle || 'Partner', handle: peer.handle || '', ts: Date.now() });
+    writeJson(CALL_LOG_KEY, list.slice(0, 60));
+  };
+  function renderCalls() {
+    const box = document.getElementById('waCallsList');
+    if (!box) return;
+    const list = readJson(CALL_LOG_KEY, []);
+    if (!list.length) {
+      box.innerHTML = '<div style="text-align:center;color:#8696a0;padding:34px 16px;font-size:0.84rem;">No recent calls yet.<br/>Audio ya Video call karne par yahan log dikhega.</div>';
+      return;
+    }
+    box.innerHTML = '';
+    list.forEach(c => {
+      const row = document.createElement('div');
+      row.className = 'wa-v20-call-row';
+      row.innerHTML = `<div class="wa-v20-call-av">${String(c.name || 'V').slice(0,1).toUpperCase()}</div><div class="wa-v20-call-meta"><div class="wa-v20-call-name"></div><div class="wa-v20-call-sub">${c.dir === 'missed' ? '↙ Missed' : c.dir === 'incoming' ? '↙ Incoming' : '↗ Outgoing'} • ${c.mode === 'video' ? 'Video' : 'Voice'} • ${fmtAgo(c.ts)}</div></div><button type="button" class="wa-v20-mini-btn" title="Call again">${c.mode === 'video' ? 'Video' : 'Call'}</button>`;
+      row.querySelector('.wa-v20-call-name').textContent = c.name;
+      row.querySelector('button').addEventListener('click', () => {
+        if (c.handle && typeof waOpenPrivateChat === 'function') {
+          waOpenPrivateChat(c.handle, c.name);
+          setTimeout(() => { if (typeof waStartCall === 'function') waStartCall(c.mode === 'video'); }, 350);
+        }
+      });
+      box.appendChild(row);
+    });
+  }
+  const clrCalls = document.getElementById('waClearCallLogBtn');
+  if (clrCalls) clrCalls.addEventListener('click', () => { writeJson(CALL_LOG_KEY, []); renderCalls(); if (typeof showToast === 'function') showToast('Call history cleared'); });
+
+  // --- Starred Messages ---
+  window._waIsStarred = (id) => readJson(STAR_KEY, []).some(x => x.id === id);
+  window._waToggleStar = function(m) {
+    let list = readJson(STAR_KEY, []);
+    const exists = list.some(x => x.id === m.id);
+    if (exists) {
+      list = list.filter(x => x.id !== m.id);
+      if (typeof showToast === 'function') showToast('Removed from Starred');
+    } else {
+      list.unshift({ id: m.id, text: m.text || (m.image ? 'Photo' : 'Voice note'), sender: m.sender || 'Partner', ts: m.ts || Date.now() });
+      if (typeof showToast === 'function') showToast('Saved to Starred Messages ★');
+    }
+    writeJson(STAR_KEY, list.slice(0, 100));
+    updateStarBadge();
+  };
+  function updateStarBadge() {
+    const b = document.getElementById('waStarCountBadge');
+    if (b) b.textContent = String(readJson(STAR_KEY, []).length);
+  }
+  function openStarredModal() {
+    const mod = document.getElementById('waStarredModal');
+    const box = document.getElementById('waStarredList');
+    if (!mod || !box) return;
+    const list = readJson(STAR_KEY, []);
+    box.innerHTML = list.length ? '' : '<div style="text-align:center;color:#8696a0;padding:24px;">No starred messages yet.</div>';
+    list.forEach(s => {
+      const it = document.createElement('div');
+      it.style.cssText = 'background:#111b21;border:1px solid rgba(52,211,153,0.18);border-radius:10px;padding:9px 11px;font-size:0.82rem;color:#e9edef;';
+      const t = document.createElement('div'); t.textContent = s.text;
+      const meta = document.createElement('div'); meta.style.cssText = 'font-size:0.68rem;color:#6ee7b7;margin-top:4px;'; meta.textContent = (s.sender || 'Partner') + ' • ' + fmtAgo(s.ts);
+      it.appendChild(t); it.appendChild(meta);
+      box.appendChild(it);
+    });
+    mod.classList.add('open', 'show');
+  }
+  document.getElementById('waSetStarredBtn')?.addEventListener('click', openStarredModal);
+  document.getElementById('waStarClose')?.addEventListener('click', () => document.getElementById('waStarredModal')?.classList.remove('open', 'show'));
+
+  // --- Forward Message ---
+  let _fwdText = '';
+  window._waOpenForward = function(txt) {
+    _fwdText = txt || '';
+    const mod = document.getElementById('waForwardModal');
+    const prev = document.getElementById('waFwdPreview');
+    const list = document.getElementById('waFwdPeers');
+    if (!mod || !list) return;
+    if (prev) prev.textContent = _fwdText;
+    const peers = (typeof waDirectory !== 'undefined' && Array.isArray(waDirectory)) ? waDirectory.filter(u => u && u.handle && u.handle !== (typeof waHandle !== 'undefined' ? waHandle : '')) : [];
+    list.innerHTML = peers.length ? '' : '<div style="color:#8696a0;font-size:0.82rem;padding:12px;text-align:center;">No other users found.</div>';
+    peers.forEach(u => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'wa-v19-menu-item';
+      btn.textContent = (u.name || u.handle) + ' (@' + u.handle + ')';
+      btn.addEventListener('click', () => {
+        mod.classList.remove('open', 'show');
+        if (typeof waOpenPrivateChat === 'function') waOpenPrivateChat(u.handle, u.name || u.handle);
+        const inp = document.getElementById('waInput');
+        if (inp) { inp.value = _fwdText; inp.focus(); }
+        if (typeof showToast === 'function') showToast('Ready — Send dabayein');
+      });
+      list.appendChild(btn);
+    });
+    mod.classList.add('open', 'show');
+  };
+  document.getElementById('waFwdClose')?.addEventListener('click', () => document.getElementById('waForwardModal')?.classList.remove('open', 'show'));
+
+  // --- Status / Stories (24h local + instant viewer) ---
+  let _selectedBg = 'linear-gradient(135deg,#005c4b,#0b141a)';
+  function getActiveStatuses() {
+    const cutoff = Date.now() - 86400000;
+    const arr = readJson(STATUS_KEY, []).filter(s => s && s.ts > cutoff);
+    writeJson(STATUS_KEY, arr);
+    return arr;
+  }
+  function renderStatuses() {
+    const box = document.getElementById('waStatusList');
+    if (!box) return;
+    const list = getActiveStatuses();
+    if (!list.length) {
+      box.innerHTML = '<div style="text-align:center;color:#8696a0;padding:34px 16px;font-size:0.84rem;">No status updates yet.<br/>Upar <strong>+ Photo</strong> ya <strong>✎ Text</strong> daba kar 24h status lagayein.</div>';
+      return;
+    }
+    box.innerHTML = '';
+    list.forEach(st => {
+      const row = document.createElement('div');
+      row.className = 'wa-v20-call-row';
+      row.style.cursor = 'pointer';
+      row.innerHTML = `<div class="wa-v20-st-ring"><div class="wa-v20-call-av" style="${st.image ? '' : 'background:' + st.bg + ';'}">${st.image ? '<img src="' + st.image + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"/>' : String(st.text || 'S').slice(0,1).toUpperCase()}</div></div><div class="wa-v20-call-meta"><div class="wa-v20-call-name">${st.author || 'My Status'}</div><div class="wa-v20-call-sub">${fmtAgo(st.ts)} • 24h</div></div>`;
+      row.addEventListener('click', () => openStatusViewer(st));
+      box.appendChild(row);
+    });
+  }
+  let _svTimer = null;
+  function openStatusViewer(st) {
+    const v = document.getElementById('waStatusViewer');
+    const body = document.getElementById('waSvBody');
+    const auth = document.getElementById('waSvAuthor');
+    const prog = document.getElementById('waSvProg');
+    const del = document.getElementById('waSvDelBtn');
+    if (!v || !body) return;
+    if (auth) auth.textContent = (st.author || 'My Status') + ' • ' + fmtAgo(st.ts);
+    body.style.background = st.bg || '#0b141a';
+    body.innerHTML = '';
+    if (st.image) {
+      const im = document.createElement('img'); im.src = st.image; im.style.cssText = 'max-width:100%;max-height:78vh;border-radius:14px;object-fit:contain;';
+      body.appendChild(im);
+    } else {
+      const tx = document.createElement('div'); tx.textContent = st.text || ''; tx.style.cssText = 'color:#fff;font-size:1.35rem;font-weight:600;text-align:center;padding:24px;line-height:1.45;';
+      body.appendChild(tx);
+    }
+    if (del) {
+      del.style.display = '';
+      del.onclick = () => {
+        writeJson(STATUS_KEY, getActiveStatuses().filter(x => x.id !== st.id));
+        v.classList.remove('open');
+        clearTimeout(_svTimer);
+        renderStatuses();
+      };
+    }
+    v.classList.add('open');
+    if (prog) { prog.style.transition = 'none'; prog.style.width = '0%'; setTimeout(() => { prog.style.transition = 'width 5s linear'; prog.style.width = '100%'; }, 30); }
+    clearTimeout(_svTimer);
+    _svTimer = setTimeout(() => v.classList.remove('open'), 5100);
+  }
+  document.getElementById('waSvCloseBtn')?.addEventListener('click', () => { document.getElementById('waStatusViewer')?.classList.remove('open'); clearTimeout(_svTimer); });
+  document.getElementById('waAddTextStatusBtn')?.addEventListener('click', () => document.getElementById('waTextStatusModal')?.classList.add('open', 'show'));
+  document.getElementById('waTsClose')?.addEventListener('click', () => document.getElementById('waTextStatusModal')?.classList.remove('open', 'show'));
+  document.querySelectorAll('.wa-v20-color-dot').forEach(d => d.addEventListener('click', () => {
+    document.querySelectorAll('.wa-v20-color-dot').forEach(x => x.classList.remove('active'));
+    d.classList.add('active');
+    _selectedBg = d.dataset.bg;
+  }));
+  document.getElementById('waTsPostBtn')?.addEventListener('click', () => {
+    const tx = (document.getElementById('waTsInput')?.value || '').trim();
+    if (!tx) return;
+    const arr = getActiveStatuses();
+    arr.unshift({ id: Date.now(), type: 'text', text: tx, bg: _selectedBg, author: 'My Status', ts: Date.now() });
+    writeJson(STATUS_KEY, arr);
+    document.getElementById('waTsInput').value = '';
+    document.getElementById('waTextStatusModal')?.classList.remove('open', 'show');
+    renderStatuses();
+    if (typeof showToast === 'function') showToast('Status posted!');
+  });
+  document.getElementById('waAddPhotoStatusInput')?.addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      const arr = getActiveStatuses();
+      arr.unshift({ id: Date.now(), type: 'photo', image: r.result, bg: '#0b141a', author: 'My Status', ts: Date.now() });
+      writeJson(STATUS_KEY, arr);
+      renderStatuses();
+      if (typeof showToast === 'function') showToast('Photo status posted!');
+    };
+    r.readAsDataURL(f);
+    e.target.value = '';
+  });
+
+  // --- Settings Tab ---
+  function renderSettings() {
+    updateStarBadge();
+    const nm = localStorage.getItem('sm_wa_name') || 'Velvet User';
+    const bio = localStorage.getItem('sm_wa_bio') || 'Hey there! I am using Velvet.';
+    const photo = localStorage.getItem('sm_wa_photo') || '';
+    const av = document.getElementById('waSetProfAv');
+    if (av) av.innerHTML = photo ? `<img src="${photo}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"/>` : String(nm).slice(0,1).toUpperCase();
+    const nEl = document.getElementById('waSetProfName'); if (nEl) nEl.textContent = nm;
+    const bEl = document.getElementById('waSetProfBio'); if (bEl) bEl.textContent = bio;
+    const st = document.getElementById('waSetSoundToggle');
+    if (st) st.classList.toggle('on', localStorage.getItem(SOUND_KEY) !== 'off');
+  }
+  document.getElementById('waSetProfCard')?.addEventListener('click', () => document.getElementById('waProfileBtn')?.click());
+  document.getElementById('waSetLockBtn')?.addEventListener('click', () => document.getElementById('waAppLockMenuBtn')?.click());
+  document.getElementById('waSetCloudBtn')?.addEventListener('click', () => document.getElementById('waOpenProfileBtn')?.click());
+  document.getElementById('waSetSoundToggle')?.addEventListener('click', function() {
+    const on = !this.classList.contains('on');
+    this.classList.toggle('on', on);
+    try { localStorage.setItem(SOUND_KEY, on ? 'on' : 'off'); } catch {}
+  });
+  document.getElementById('waSetWallpaperSel')?.addEventListener('change', function() {
+    const orig = document.getElementById('waWallpaperSel');
+    if (orig) { orig.value = this.value; orig.dispatchEvent(new Event('change')); }
+  });
+
+  // --- Contact Info & Shared Media Modal ---
+  function openContactInfo() {
+    const peer = window._waActivePeer || {};
+    const mod = document.getElementById('waContactInfoModal');
+    if (!mod) return;
+    document.getElementById('waCiName').textContent = peer.name || document.getElementById('waRoomTitle')?.textContent || 'Partner';
+    document.getElementById('waCiHandle').textContent = peer.handle ? '@' + peer.handle : '@velvet';
+    document.getElementById('waCiStatus').textContent = document.getElementById('waStatusText')?.textContent || 'online';
+    const av = document.getElementById('waCiAv');
+    if (av) av.textContent = String(peer.name || 'P').slice(0,1).toUpperCase();
+    const grid = document.getElementById('waCiMediaGrid');
+    if (grid) {
+      grid.innerHTML = '';
+      const imgs = document.querySelectorAll('#waStream .wa-img');
+      if (!imgs.length) grid.innerHTML = '<div style="grid-column:1/-1;color:#8696a0;font-size:0.78rem;text-align:center;padding:12px;">No shared photos in this chat yet.</div>';
+      imgs.forEach(im => {
+        const th = document.createElement('img');
+        th.src = im.src;
+        th.onclick = () => { if (typeof waOpenLightbox === 'function') waOpenLightbox(im.src); };
+        grid.appendChild(th);
+      });
+    }
+    mod.classList.add('open', 'show');
+  }
+  document.getElementById('waAvatarBadge')?.addEventListener('click', openContactInfo);
+  document.getElementById('waRoomTitle')?.addEventListener('click', openContactInfo);
+  document.getElementById('waCiClose')?.addEventListener('click', () => document.getElementById('waContactInfoModal')?.classList.remove('open', 'show'));
+  document.getElementById('waCiAudioBtn')?.addEventListener('click', () => { document.getElementById('waContactInfoModal')?.classList.remove('open', 'show'); document.getElementById('waAudioCallBtn')?.click(); });
+  document.getElementById('waCiVideoBtn')?.addEventListener('click', () => { document.getElementById('waContactInfoModal')?.classList.remove('open', 'show'); document.getElementById('waVideoCallBtn')?.click(); });
+  document.getElementById('waCiSearchBtn')?.addEventListener('click', () => { document.getElementById('waContactInfoModal')?.classList.remove('open', 'show'); document.getElementById('waChatSearchToggle')?.click(); });
+  updateStarBadge();
+})();
+</script>
+
+<script>
+(function(){
+  const box = document.getElementById('aiV21Starters');
+  if (!box) return;
+  box.querySelectorAll('button[data-prompt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const inp = document.getElementById('aiInput');
+      const form = document.getElementById('aiForm');
+      if (!inp) return;
+      inp.value = btn.getAttribute('data-prompt') || '';
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+      if (form && typeof form.requestSubmit === 'function') form.requestSubmit();
+      else inp.focus();
+    });
+  });
+})();
+</script>
 </body>
 </html>
