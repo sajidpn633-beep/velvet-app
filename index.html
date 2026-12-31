@@ -3782,6 +3782,51 @@
 }
 
 
+
+/* ===== Velvet V16 WhatsApp-Pro Polish: Sharp SVG Call Bar + Safe Bottom Clearance ===== */
+.wa-call-overlay {
+  padding: max(22px, env(safe-area-inset-top) + 12px) 14px max(96px, env(safe-area-inset-bottom) + 84px) !important;
+  background: radial-gradient(circle at 50% 22%, #134e40 0%, #0b141a 56%, #070d11 100%) !important;
+}
+.wa-call-controls {
+  gap: 8px !important;
+  padding: 10px 12px !important;
+  border-radius: 999px !important;
+  background: rgba(15, 25, 31, 0.88) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.55) !important;
+}
+.wa-ctrl-btn {
+  width: 44px !important;
+  height: 44px !important;
+  background: rgba(255,255,255,0.09) !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  color: #f8fafc !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+}
+.wa-ctrl-btn svg { display: block; pointer-events: none; }
+.wa-ctrl-btn.off { background: rgba(239,68,68,0.28) !important; border-color: #ef4444 !important; color: #fecaca !important; }
+.wa-ctrl-btn.on-active { background: #00a884 !important; border-color: #6ee7b7 !important; color: #041310 !important; }
+.wa-ctrl-btn.end { width: 52px !important; height: 44px !important; border-radius: 999px !important; background: #ef4444 !important; border-color: #ef4444 !important; color: #fff !important; }
+.wa-call-react-bar {
+  position: relative;
+  z-index: 12;
+  margin-bottom: 12px !important;
+  padding: 7px 12px !important;
+  background: rgba(15, 25, 31, 0.94) !important;
+}
+.wa-call-overlay[data-mode="audio"] .wa-call-videos { margin: 0 !important; }
+.wa-call-overlay[data-mode="video"] .wa-local-vid {
+  border-radius: 16px !important;
+  border: 2px solid rgba(217,249,157,0.75) !important;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.55) !important;
+}
+#waSpeakerBtn { font-size: 0 !important; }
+
 </style>
 </head>
 <body>
@@ -4224,9 +4269,9 @@
       <div class="wa-view active" id="waListView">
         <div class="wa-list-head">
           <div class="wa-list-top">
-            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v15</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
+            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v16</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
             <div style="display:flex;gap:6px;align-items:center;">
-              <button type="button" class="wa-my-dp-btn" id="waProfileBtn" title="My Profile &amp; Photo" aria-label="My Profile &amp; Photo">👤</button>
+              <button type="button" class="wa-my-dp-btn" id="waProfileBtn" title="My Profile &amp; Photo" aria-label="My Profile &amp; Photo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
               <button type="button" class="wa-new-dm-btn" id="waNewDmBtn">+ New Chat</button>
             </div>
           </div>
@@ -4265,6 +4310,7 @@
       </div>
 
       <div class="wa-vip-menu" id="waVipMenu">
+          <button type="button" id="waMenuProfileBtn" style="width:100%;text-align:left;background:rgba(0,168,132,0.14);border:1px solid rgba(0,212,164,0.3);color:#6ee7b7;padding:8px 11px;border-radius:8px;font-size:0.78rem;font-weight:700;cursor:pointer;margin-bottom:6px;">My Profile &amp; Photo</button>
           <div style="padding:4px 11px 2px;font-size:0.68rem;color:#94a3b8;font-weight:700;text-transform:uppercase;">Disappearing Timer</div>
           <select id="waDisappearSel">
             <option value="0">Off (keep forever)</option>
@@ -4482,14 +4528,30 @@
     <button type="button" data-rx="👏">👏</button>
   </div>
   <div class="wa-call-controls">
-    <button type="button" class="wa-ctrl-btn" id="waMuteMicBtn" title="Mute / Unmute Mic">🎤</button>
-    <button type="button" class="wa-ctrl-btn" id="waSpeakerBtn" title="Speaker / Quiet">🔊</button>
-    <button type="button" class="wa-ctrl-btn" id="waHoldCallBtn" title="Hold / Resume Call">⏸</button>
-    <button type="button" class="wa-ctrl-btn vid-only" id="waToggleCamBtn" title="Camera On / Off">📷</button>
-    <button type="button" class="wa-ctrl-btn vid-only" id="waBeautyBtn" title="Beauty Filter: Soft (Natural)" style="font-size:0.95rem;">✨</button>
-    <button type="button" class="wa-ctrl-btn vid-only" id="waFlipCamBtn" title="Flip Camera" style="font-size:0.95rem;">🔄</button>
-    <button type="button" class="wa-ctrl-btn" id="waCallReactToggleBtn" title="Live Reaction">😊</button>
-    <button type="button" class="wa-ctrl-btn end" id="waEndCallBtn" title="End Call">📵</button>
+    <button type="button" class="wa-ctrl-btn" id="waMuteMicBtn" title="Mute / Unmute Mic" aria-label="Mute Mic">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+    </button>
+    <button type="button" class="wa-ctrl-btn" id="waSpeakerBtn" title="Speaker / Quiet" aria-label="Speaker">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+    </button>
+    <button type="button" class="wa-ctrl-btn" id="waHoldCallBtn" title="Hold / Resume Call" aria-label="Hold Call">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+    </button>
+    <button type="button" class="wa-ctrl-btn vid-only" id="waToggleCamBtn" title="Camera On / Off" aria-label="Toggle Camera">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+    </button>
+    <button type="button" class="wa-ctrl-btn vid-only" id="waBeautyBtn" title="Beauty Filter: Soft (Natural)" aria-label="Beauty Filter">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+    </button>
+    <button type="button" class="wa-ctrl-btn vid-only" id="waFlipCamBtn" title="Flip Camera" aria-label="Flip Camera">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+    </button>
+    <button type="button" class="wa-ctrl-btn" id="waCallReactToggleBtn" title="Live Reaction" aria-label="Live Reaction">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+    </button>
+    <button type="button" class="wa-ctrl-btn end" id="waEndCallBtn" title="End Call" aria-label="End Call">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.996.996 0 0 1 0-1.41C3.31 8.77 7.45 7 12 7s8.69 1.77 11.71 4.67c.39.39.39 1.02 0 1.41l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg>
+    </button>
   </div>
 </div>
 
@@ -6774,7 +6836,9 @@
           snap.forEach(d => {
             const md = d.data();
             waMessages.push(md);
-            if (!document.hidden && md && md.id && md.uid && md.uid !== WA_ME_ID && !md.read) _toMarkRead.push(md.id);
+            const _inChatTab = document.getElementById('chatPane')?.classList.contains('active');
+            const _inChatRoom = document.getElementById('waChatView')?.classList.contains('active');
+            if (!document.hidden && _inChatTab && _inChatRoom && md && md.id && md.uid && md.uid !== WA_ME_ID && !md.read) _toMarkRead.push(md.id);
           });
           waRender();
           if (_toMarkRead.length && waDb && waFsMod) {
@@ -6892,11 +6956,11 @@
         return;
       }
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, voiceIsolation: true, channelCount: 1, sampleRate: 48000, googEchoCancellation: true, googNoiseSuppression: true, googHighpassFilter: true, googAutoGainControl: true } });
         waChunks = [];
         waRecCancelFlag = false;
         waRecSec = 0;
-        const _mrOpts = { audioBitsPerSecond: 32000 };
+        const _mrOpts = { audioBitsPerSecond: 24000 };
         if (window.MediaRecorder && MediaRecorder.isTypeSupported) {
           if (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) _mrOpts.mimeType = 'audio/webm;codecs=opus';
           else if (MediaRecorder.isTypeSupported('audio/mp4')) _mrOpts.mimeType = 'audio/mp4';
@@ -6907,7 +6971,8 @@
           stream.getTracks().forEach(tr => tr.stop());
           waStopRecUI();
           if (waRecCancelFlag || !waChunks.length) return;
-          const blob = new Blob(waChunks, { type: 'audio/webm' });
+          const _actualMime = (waRec && waRec.mimeType) || 'audio/webm;codecs=opus';
+          const blob = new Blob(waChunks, { type: _actualMime });
           if (blob.size > 650 * 1024) {
             if (typeof showToast === 'function') showToast('Voice note thora chhota rakhein (under ~25 sec).');
             return;
@@ -7122,6 +7187,7 @@
         echoCancellation: true,
         noiseSuppression: true,
         autoGainControl: true,
+        voiceIsolation: true,
         channelCount: 1,
         sampleRate: 48000,
         googEchoCancellation: true,
@@ -7177,15 +7243,18 @@
         }
       });
       waPc.ontrack = (e) => {
-        waRemoteVid.srcObject = e.streams[0];
-        try { waRemoteVid.volume = 0.92; } catch {}
         const rAud = document.getElementById('waRemoteAudio');
-        if (rAud && !waCallIsVideo) {
-          rAud.srcObject = e.streams[0];
+        if (!waCallIsVideo && rAud) {
+          waRemoteVid.srcObject = null;
           waRemoteVid.muted = true;
+          if (rAud.srcObject !== e.streams[0]) rAud.srcObject = e.streams[0];
+          rAud.muted = false;
           rAud.play().catch(() => {});
         } else {
+          if (rAud) rAud.srcObject = null;
+          if (waRemoteVid.srcObject !== e.streams[0]) waRemoteVid.srcObject = e.streams[0];
           waRemoteVid.muted = false;
+          waRemoteVid.play().catch(() => {});
         }
         if (typeof window._waStopRingback === 'function') window._waStopRingback();
         if (window._waCallTimeout) { clearTimeout(window._waCallTimeout); window._waCallTimeout = null; }
@@ -7207,6 +7276,7 @@
       waPc.onicecandidate = (e) => { if (e.candidate) addDoc(callerCandCol, e.candidate.toJSON()).catch(() => {}); };
 
       const offer = await waPc.createOffer();
+      if (offer.sdp) offer.sdp = offer.sdp.replace(/a=fmtp:(\d+) minptime=10;useinbandfec=1/g, 'a=fmtp:$1 minptime=10;useinbandfec=1;usedtx=1;stereo=0;sprop-stereo=0;maxaveragebitrate=24000');
       await waPc.setLocalDescription(offer);
       await setDoc(callDocRef, {
         callId: waActiveCallId, callerUid: WA_ME_ID, callerName: waName,
@@ -7260,15 +7330,18 @@
         }
       });
       waPc.ontrack = (e) => {
-        waRemoteVid.srcObject = e.streams[0];
-        try { waRemoteVid.volume = 0.92; } catch {}
         const rAud = document.getElementById('waRemoteAudio');
-        if (rAud && !waCallIsVideo) {
-          rAud.srcObject = e.streams[0];
+        if (!waCallIsVideo && rAud) {
+          waRemoteVid.srcObject = null;
           waRemoteVid.muted = true;
+          if (rAud.srcObject !== e.streams[0]) rAud.srcObject = e.streams[0];
+          rAud.muted = false;
           rAud.play().catch(() => {});
         } else {
+          if (rAud) rAud.srcObject = null;
+          if (waRemoteVid.srcObject !== e.streams[0]) waRemoteVid.srcObject = e.streams[0];
           waRemoteVid.muted = false;
+          waRemoteVid.play().catch(() => {});
         }
         waCallOverlay.classList.add('is-connected');
         waCallState.textContent = 'Connected';
@@ -7287,6 +7360,7 @@
 
       await waPc.setRemoteDescription(new RTCSessionDescription(call.offer));
       const answer = await waPc.createAnswer();
+      if (answer.sdp) answer.sdp = answer.sdp.replace(/a=fmtp:(\d+) minptime=10;useinbandfec=1/g, 'a=fmtp:$1 minptime=10;useinbandfec=1;usedtx=1;stereo=0;sprop-stereo=0;maxaveragebitrate=24000');
       await waPc.setLocalDescription(answer);
       await updateDoc(doc(waDb, 'rooms', waRoom, 'calls', 'active'), {
         status: 'answered', answer: { type: answer.type, sdp: answer.sdp }
@@ -7311,7 +7385,7 @@
     waRingBanner.classList.remove('show');
     waCallOverlay.classList.remove('open', 'is-ringing', 'is-connected');
     const _np = document.getElementById('waCallNetPill'); if (_np) { _np.textContent = '● Ready'; _np.className = 'wa-call-net'; }
-    const _sp = document.getElementById('waSpeakerBtn'); if (_sp) { _sp.textContent = '🔊'; _sp.classList.remove('on-active'); }
+    const _sp = document.getElementById('waSpeakerBtn'); if (_sp) { _sp.classList.remove('on-active', 'off'); }
     const _ra = document.getElementById('waRemoteAudio'); if (_ra) _ra.volume = 1.0;
     const _rv = document.getElementById('waRemoteVid'); if (_rv) _rv.volume = 0.92;
     if (typeof window._waResetSpeaker === 'function') window._waResetSpeaker();
@@ -8588,23 +8662,37 @@
   const flipBtn = document.getElementById('waFlipCamBtn');
   if (flipBtn) {
     flipBtn.addEventListener('click', async () => {
-      window._waFacing = (window._waFacing === 'environment') ? 'user' : 'environment';
-      const lvid = document.getElementById('waLocalVid');
-      if (lvid) lvid.classList.toggle('rear-cam', window._waFacing === 'environment');
-      if (typeof showToast === 'function') showToast(window._waFacing === 'environment' ? 'Back camera 📷' : 'Front camera 🤳');
+      const nextFacing = (window._waFacing === 'environment') ? 'user' : 'environment';
+      flipBtn.disabled = true;
       try {
         if (typeof waLocalStream !== 'undefined' && waLocalStream && typeof waPc !== 'undefined' && waPc) {
           const ns = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: window._waFacing, width: { ideal: 640 }, height: { ideal: 480 } }
+            video: { facingMode: { ideal: nextFacing }, width: { ideal: 1280, min: 320 }, height: { ideal: 720, min: 240 }, frameRate: { ideal: 24, max: 30 } },
+            audio: false
           });
           const newTrack = ns.getVideoTracks()[0];
-          const sender = waPc.getSenders().find(s => s.track && s.track.kind === 'video');
-          if (sender && newTrack) await sender.replaceTrack(newTrack);
-          waLocalStream.getVideoTracks().forEach(t => t.stop());
-          if (newTrack) waLocalStream.addTrack(newTrack);
-          if (lvid) lvid.srcObject = waLocalStream;
+          if (newTrack) {
+            const oldTracks = waLocalStream.getVideoTracks().slice();
+            const sender = waPc.getSenders().find(s => s.track && s.track.kind === 'video');
+            if (sender) await sender.replaceTrack(newTrack);
+            window._waFacing = nextFacing;
+            const lvid = document.getElementById('waLocalVid');
+            if (lvid) {
+              lvid.classList.toggle('rear-cam', nextFacing === 'environment');
+              lvid.srcObject = new MediaStream([newTrack]);
+              lvid.muted = true;
+              lvid.play().catch(() => {});
+            }
+            oldTracks.forEach(t => { try { waLocalStream.removeTrack(t); t.stop(); } catch {} });
+            waLocalStream.addTrack(newTrack);
+            if (typeof showToast === 'function') showToast(nextFacing === 'environment' ? 'Back camera' : 'Front camera');
+          }
         }
-      } catch {}
+      } catch (e) {
+        if (typeof showToast === 'function') showToast('Camera switch error — dobara try karein');
+      } finally {
+        flipBtn.disabled = false;
+      }
     });
   }
 
@@ -8785,6 +8873,11 @@
     if (profModal) profModal.classList.add('open');
   }
   if (profBtn) profBtn.addEventListener('click', _waOpenProfileModal);
+  const _mpb = document.getElementById('waMenuProfileBtn');
+  if (_mpb) _mpb.addEventListener('click', () => {
+    document.getElementById('waVipMenu')?.classList.remove('open');
+    _waOpenProfileModal();
+  });
   const myTagEl = document.getElementById('waMyTag');
   if (myTagEl) { myTagEl.style.cursor = 'pointer'; myTagEl.addEventListener('click', _waOpenProfileModal); }
   if (profClose && profModal) profClose.addEventListener('click', () => profModal.classList.remove('open'));
@@ -8846,6 +8939,10 @@
             photo: _waMyPhoto,
             bio: _waMyBio
           }, { merge: true });
+        }
+        if (typeof waDirectory !== 'undefined' && Array.isArray(waDirectory) && typeof waHandle !== 'undefined' && waHandle) {
+          const _ex = waDirectory.find(u => u && u.handle === waHandle);
+          if (_ex) { _ex.photo = _waMyPhoto; _ex.bio = _waMyBio; if (newName) _ex.name = newName; }
         }
         if (typeof waRenderList === 'function') waRenderList();
         if (profMsg) profMsg.textContent = '✓ Profile saved & live synced!';
@@ -8970,7 +9067,7 @@
       const rv = document.getElementById('waRemoteVid');
       if (ra) ra.volume = _spkQuiet ? 0.32 : 1.0;
       if (rv) rv.volume = _spkQuiet ? 0.32 : 0.95;
-      spkBtn.textContent = _spkQuiet ? '🔈' : '🔊';
+      spkBtn.classList.toggle('off', _spkQuiet);
       spkBtn.classList.toggle('on-active', _spkQuiet);
       if (typeof showToast === 'function') showToast(_spkQuiet ? 'Quiet / Earpiece level 🔈' : 'Loudspeaker level 🔊');
     });
