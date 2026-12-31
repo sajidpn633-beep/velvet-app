@@ -4909,7 +4909,7 @@ button[title="Listen"],
       <div class="wa-view active" id="waListView">
         <div class="wa-list-head">
           <div class="wa-list-top">
-            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v23</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
+            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v24</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
             <div style="display:flex;gap:6px;align-items:center;">
               <button type="button" class="wa-my-dp-btn" id="waProfileBtn" title="Change Profile Photo (DP)" aria-label="Change Profile Photo (DP)" style="position:relative;overflow:visible;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="wa-dp-cam-dot" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span></button>
               <button type="button" class="wa-new-dm-btn" id="waNewDmBtn">+ New Chat</button>
@@ -9812,29 +9812,12 @@ button[title="Listen"],
       try {
         _waDraftPhoto = await _waCompressDp(f);
         _waSetAvatarEl(profPrev, profName?.value || waHandle || 'V', _waDraftPhoto);
-        if (profMsg) profMsg.textContent = 'HD photo ready! Save Profile dabayein.';
+        if (profMsg) { profMsg.style.color = '#6ee7b7'; profMsg.textContent = 'HD photo ready! Save Profile dabayein.'; }
       } catch (err) {
-        // V23 Fallback: if canvas/HEIC decode fails on Android, still accept raw data URL up to 1.8MB
-        try {
-          if (f.size <= 1900000) {
-            const rawUrl = await new Promise((res, rej) => {
-              const rd = new FileReader();
-              rd.onload = () => res(rd.result);
-              rd.onerror = () => rej(new Error('Read error'));
-              rd.readAsDataURL(f);
-            });
-            if (typeof rawUrl === 'string' && rawUrl.length > 32) {
-              _waDraftPhoto = rawUrl;
-              _waSetAvatarEl(profPrev, profName?.value || waHandle || 'V', _waDraftPhoto);
-              if (profMsg) profMsg.textContent = 'Photo ready! Save Profile dabayein.';
-            } else {
-              throw new Error('Empty image');
-            }
-          } else {
-            if (profMsg) profMsg.textContent = 'Photo bohot badi hai (' + Math.round(f.size/1024/1024) + 'MB). Chhoti photo ya screenshot select karein.';
-          }
-        } catch {
-          if (profMsg) profMsg.textContent = 'Yeh format browser support nahi karta (' + (f.type || f.name.split('.').pop() || 'unknown') + '). JPG ya PNG select karein.';
+        const ext = (f.name && f.name.includes('.')) ? f.name.split('.').pop().toUpperCase() : (f.type || 'RAW');
+        if (profMsg) {
+          profMsg.style.color = '#fbbf24';
+          profMsg.textContent = 'Yeh format (' + ext + ') Chrome display nahi kar sakta. Gallery se JPG/PNG photo ya uska screenshot select karein.';
         }
       }
       profFile.value = '';
@@ -10436,7 +10419,22 @@ button[title="Listen"],
     const bio = localStorage.getItem('sm_wa_bio') || 'Hey there! I am using Velvet.';
     const photo = localStorage.getItem('sm_wa_photo') || '';
     const av = document.getElementById('waSetProfAv');
-    if (av) av.innerHTML = photo ? `<img src="${photo}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"/>` : String(nm).slice(0,1).toUpperCase();
+    if (av) {
+      if (photo) {
+        av.innerHTML = '';
+        const im = document.createElement('img');
+        im.src = photo;
+        im.alt = nm;
+        im.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;';
+        im.onerror = () => {
+          av.textContent = String(nm).slice(0,1).toUpperCase();
+          try { if (/^data:image\/(heic|heif)/i.test(photo) || photo.length > 350000) localStorage.removeItem('sm_wa_photo'); } catch {}
+        };
+        av.appendChild(im);
+      } else {
+        av.textContent = String(nm).slice(0,1).toUpperCase();
+      }
+    }
     const nEl = document.getElementById('waSetProfName'); if (nEl) nEl.textContent = nm;
     const bEl = document.getElementById('waSetProfBio'); if (bEl) bEl.textContent = bio;
     const st = document.getElementById('waSetSoundToggle');
@@ -10535,6 +10533,17 @@ button[title="Listen"],
     document.getElementById('waStatusPrivacyBtn')?.click();
   });
   updateViewsBar();
+})();
+</script>
+
+<script>
+(function(){
+  try {
+    const p = localStorage.getItem('sm_wa_photo') || '';
+    if (p && !/^data:image\/(jpeg|jpg|png|webp|gif|avif);base64,/i.test(p)) {
+      localStorage.removeItem('sm_wa_photo');
+    }
+  } catch {}
 })();
 </script>
 </body>
