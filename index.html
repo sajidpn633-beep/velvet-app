@@ -4380,6 +4380,32 @@
   transform: scale(1.07);
   box-shadow: 0 6px 22px rgba(168, 85, 247, 0.65) !important;
 }
+
+/* === VELVET V22: HIDE ONLINE STRIP ON SUBTABS & SLEEK AI LISTEN PILL === */
+#waListView.wa-subtab-open #waOnlineStrip,
+#waListView.wa-subtab-open #waFilterChips,
+#waListView.wa-subtab-open .wa-search-bar {
+  display: none !important;
+}
+.ai-msg-actions button,
+.ai-tts-btn,
+button[title="Listen"],
+.ai-speak-btn {
+  background: rgba(96, 165, 250, 0.14) !important;
+  color: #dbeafe !important;
+  border: 1px solid rgba(147, 197, 253, 0.28) !important;
+  border-radius: 999px !important;
+  padding: 3px 10px !important;
+  font-size: 0.72rem !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+}
+.ai-msg-actions button:hover,
+.ai-tts-btn:hover,
+.ai-speak-btn:hover {
+  background: rgba(192, 132, 252, 0.24) !important;
+  border-color: rgba(192, 132, 252, 0.5) !important;
+}
 </style>
 </head>
 <body>
@@ -4829,7 +4855,7 @@
       <div class="wa-view active" id="waListView">
         <div class="wa-list-head">
           <div class="wa-list-top">
-            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v21</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
+            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v22</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
             <div style="display:flex;gap:6px;align-items:center;">
               <button type="button" class="wa-my-dp-btn" id="waProfileBtn" title="Change Profile Photo (DP)" aria-label="Change Profile Photo (DP)" style="position:relative;overflow:visible;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="wa-dp-cam-dot" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span></button>
               <button type="button" class="wa-new-dm-btn" id="waNewDmBtn">+ New Chat</button>
@@ -6412,9 +6438,10 @@
         parts.push({ text: m.text || 'Describe this image.' });
         return { role: m.role === 'bot' ? 'model' : 'user', parts };
       });
-      const hdrs = { 'Content-Type': 'application/json', 'x-goog-api-key': key.trim() };
+      const cleanKey = key.trim().replace(/^['"]+|['"]+$/g, '').replace(/\s+/g, '');
+      const hdrs = { 'Content-Type': 'application/json', 'x-goog-api-key': cleanKey };
       const bodyPayload = JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents });
-      let models = ['gemini-3.5-flash-lite', 'gemini-flash-latest', 'gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'];
+      let models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-3.5-flash'];
       const cachedModel = sessionStorage.getItem('sm_gemini_model');
       if (cachedModel) models = [cachedModel, ...models.filter(m => m !== cachedModel)];
       let lastErr = '';
@@ -6453,7 +6480,7 @@
       if (out === undefined) {
         try {
           const lmRes = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
-            headers: { 'x-goog-api-key': key.trim() }
+            headers: { 'x-goog-api-key': cleanKey }
           });
           if (lmRes.ok) {
             const lmData = await lmRes.json();
@@ -6469,8 +6496,24 @@
         } catch {}
       }
       if (lastStatus === 401 || lastStatus === 403 || lastStatus === 400) {
+        // V22: If local browser key is invalid/expired, automatically fall back to live Netlify server key!
+        try {
+          const srvRes = await fetch('/.netlify/functions/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ persona, messages: thread.messages.slice(-12) })
+          });
+          if (srvRes.ok) {
+            const srvData = await srvRes.json();
+            if (srvData && srvData.reply) {
+              try { localStorage.removeItem('sm_gemini_key'); localStorage.removeItem('gemini_api_key'); } catch {}
+              aiModePill.textContent = 'Live Gemini';
+              return srvData.reply;
+            }
+          }
+        } catch {}
         aiModePill.textContent = 'Key Error';
-        return `⚠️ **API Key error:** ${lastErr || 'Invalid key.'}\n\n*API Key button se sahi key save karein.*`;
+        return `⚠️ **API Key error:** ${lastErr || 'Invalid key.'}\n\n*API Key button khol kar purani/galat key **Clear** kar dein (taake Netlify server key chale), ya Google AI Studio se nayi **AIza…** key save karein.*`;
       }
       aiModePill.textContent = 'Busy';
       return `⏳ Google ke AI servers abhi thore busy hain (${lastErr || 'temporary spike'}). Kuch seconds baad **Regenerate** ya dobara send karein.`;
@@ -9613,25 +9656,56 @@
   _waRefreshMyDpBtn();
 
   // Crop & compress uploaded photo to sharp 280x280 HD JPEG (~15-25KB, safe for Firestore)
-  function _waCompressDp(file) {
+  async function _waCompressDp(file) {
+    const drawToDataUrl = (source, w, h) => {
+      const size = 280;
+      const canvas = document.createElement('canvas');
+      canvas.width = size; canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#0b141a';
+      ctx.fillRect(0, 0, size, size);
+      const side = Math.max(1, Math.min(w, h));
+      const sx = (w - side) / 2;
+      const sy = (h - side) / 2;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(source, sx, sy, side, side, 0, 0, size, size);
+      return canvas.toDataURL('image/jpeg', 0.84);
+    };
+    // Strategy 1: createImageBitmap (best for Android Chrome / EXIF / large photos)
+    if (typeof createImageBitmap === 'function') {
+      try {
+        const bmp = await createImageBitmap(file);
+        const out = drawToDataUrl(bmp, bmp.width, bmp.height);
+        if (bmp.close) bmp.close();
+        return out;
+      } catch {}
+    }
+    // Strategy 2: ObjectURL
+    try {
+      const objUrl = URL.createObjectURL(file);
+      try {
+        const out = await new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(drawToDataUrl(img, img.naturalWidth || img.width, img.naturalHeight || img.height));
+          img.onerror = () => reject(new Error('objUrl failed'));
+          img.src = objUrl;
+        });
+        return out;
+      } finally {
+        URL.revokeObjectURL(objUrl);
+      }
+    } catch {}
+    // Strategy 3: FileReader fallback
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onerror = () => reject(new Error('File read error'));
       reader.onload = () => {
         const img = new Image();
-        img.onerror = () => reject(new Error('Invalid image'));
+        img.onerror = () => reject(new Error('Unsupported format'));
         img.onload = () => {
-          const size = 280;
-          const canvas = document.createElement('canvas');
-          canvas.width = size; canvas.height = size;
-          const ctx = canvas.getContext('2d');
-          const side = Math.min(img.width, img.height);
-          const sx = (img.width - side) / 2;
-          const sy = (img.height - side) / 2;
-          ctx.imageSmoothingEnabled = true;
-          ctx.imageSmoothingQuality = 'high';
-          ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
-          resolve(canvas.toDataURL('image/jpeg', 0.86));
+          try { resolve(drawToDataUrl(img, img.naturalWidth || img.width, img.naturalHeight || img.height)); }
+          catch (e) { reject(e); }
         };
         img.src = reader.result;
       };
@@ -10054,6 +10128,8 @@
   const showSubTab = (tab) => {
     if (nav) nav.querySelectorAll('.wa-v20-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.pane === tab));
     const isChats = tab === 'chats';
+    const lv = document.getElementById('waListView');
+    if (lv) lv.classList.toggle('wa-subtab-open', !isChats);
     if (chatListEl) chatListEl.style.display = isChats ? '' : 'none';
     if (chipsEl) chipsEl.style.display = isChats ? '' : 'none';
     if (stripEl) stripEl.style.display = isChats ? stripEl.dataset.prevDisp || 'none' : 'none';
