@@ -3827,6 +3827,140 @@
 }
 #waSpeakerBtn { font-size: 0 !important; }
 
+
+/* ===== Sleek WhatsApp Floating Incoming Call Banner (V16 Polish) ===== */
+#waRingBanner.show {
+  margin: 8px 10px 4px !important;
+  border-radius: 16px !important;
+  padding: 10px 12px !important;
+  background: linear-gradient(135deg, rgba(16, 48, 40, 0.96), rgba(11, 20, 26, 0.96)) !important;
+  border: 1px solid rgba(0, 212, 164, 0.42) !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.48), 0 0 0 1px rgba(255,255,255,0.04) inset !important;
+  gap: 10px !important;
+}
+#waRingBanner .wa-ring-btn {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  color: #fff !important;
+  border: none !important;
+}
+#waRingBanner .wa-ring-btn.ans {
+  background: #25d366 !important;
+  box-shadow: 0 0 14px rgba(37, 211, 102, 0.52) !important;
+  animation: pulse 1.6s infinite;
+}
+#waRingBanner .wa-ring-btn.dec {
+  background: #ef4444 !important;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.42) !important;
+}
+#waRingLabel {
+  font-size: 0.85rem !important;
+  font-weight: 700 !important;
+  color: #f8fafc !important;
+  letter-spacing: -0.01em;
+}
+
+
+/* ===== Velvet V17 ULTRA: Fix Blank VIP Badge + WhatsApp Chips + Luxury Onboarding ===== */
+#chatPane .wa-vip-badge {
+  color: #071312 !important;
+  -webkit-text-fill-color: #071312 !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  background: linear-gradient(135deg, #d9f99d 0%, #fde68a 100%) !important;
+  font-weight: 900 !important;
+  font-size: 0.64rem !important;
+  line-height: 1.2 !important;
+  padding: 3px 9px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  letter-spacing: 0.04em !important;
+}
+
+/* Authentic WhatsApp 2026 Filter Chips */
+.wa-filter-chips {
+  display: flex;
+  gap: 7px;
+  padding: 8px 14px 4px;
+  background: rgba(12, 23, 29, 0.72);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.wa-chip {
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.05);
+  color: #94a3b8;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.wa-chip.active {
+  background: rgba(0, 168, 132, 0.24);
+  border-color: rgba(0, 212, 164, 0.55);
+  color: #6ee7b7;
+}
+
+/* Ultra Luxury Welcome Onboarding Card */
+.wa-ob-ultra {
+  max-width: 340px !important;
+  margin: 22px auto !important;
+  padding: 24px 20px 20px !important;
+  border-radius: 22px !important;
+  background: linear-gradient(180deg, rgba(18, 34, 41, 0.96), rgba(10, 19, 24, 0.98)) !important;
+  border: 1px solid rgba(217, 249, 157, 0.22) !important;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.07) !important;
+  text-align: center !important;
+}
+.wa-ob-logo {
+  width: 58px; height: 58px; margin: 0 auto 12px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #00d4a4, #00a884);
+  color: #041310;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 26px rgba(0, 168, 132, 0.42);
+}
+.wa-ob-ultra h4 { font-size: 1.25rem !important; font-weight: 900 !important; color: #f8fafc !important; margin: 0 0 6px !important; letter-spacing: -0.02em; }
+.wa-ob-ultra p { font-size: 0.8rem !important; color: #94a3b8 !important; line-height: 1.5 !important; margin: 0 0 14px !important; }
+.wa-ob-ultra input {
+  width: 100%; box-sizing: border-box;
+  background: rgba(7, 15, 19, 0.88) !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  border-radius: 12px !important;
+  padding: 11px 13px !important;
+  color: #f8fafc !important;
+  font-size: 0.86rem !important;
+  margin-bottom: 9px !important;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+.wa-ob-ultra input:focus {
+  outline: none;
+  border-color: #00d4a4 !important;
+  box-shadow: 0 0 0 3px rgba(0, 212, 164, 0.14) !important;
+}
+.wa-ob-prev { font-size: 0.72rem; color: #6ee7b7; text-align: left; margin: -2px 0 8px; min-height: 14px; font-weight: 600; }
+.wa-ob-err { color: #f87171; font-size: 0.75rem; min-height: 16px; margin-bottom: 6px; font-weight: 600; }
+.wa-ob-signin {
+  width: 100%; margin: 0 0 9px; padding: 11px 12px;
+  border-radius: 12px; border: 1px solid rgba(217, 249, 157, 0.48);
+  background: rgba(217, 249, 157, 0.12); color: #fef08a;
+  font-weight: 800; font-size: 0.84rem; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+}
+.wa-ob-save {
+  width: 100%; padding: 12px; border: none; border-radius: 12px;
+  background: linear-gradient(135deg, #00d4a4, #00a884) !important;
+  color: #041310 !important; font-weight: 900 !important; font-size: 0.88rem !important;
+  cursor: pointer; box-shadow: 0 8px 22px rgba(0, 168, 132, 0.36);
+}
+.wa-ob-trust { margin-top: 12px; font-size: 0.68rem; color: #64748b; font-weight: 600; letter-spacing: 0.02em; }
+
 </style>
 </head>
 <body>
@@ -4269,16 +4403,21 @@
       <div class="wa-view active" id="waListView">
         <div class="wa-list-head">
           <div class="wa-list-top">
-            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v16</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
+            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v17</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
             <div style="display:flex;gap:6px;align-items:center;">
               <button type="button" class="wa-my-dp-btn" id="waProfileBtn" title="My Profile &amp; Photo" aria-label="My Profile &amp; Photo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
               <button type="button" class="wa-new-dm-btn" id="waNewDmBtn">+ New Chat</button>
             </div>
           </div>
           <div class="wa-search-bar">
-            <span style="color:#8696a0;">🔍</span>
+            <span style="color:#6ee7b7;display:inline-flex;align-items:center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
             <input type="search" id="waUserSearch" placeholder="Search @username or name…" autocomplete="off" />
           </div>
+        </div>
+        <div class="wa-filter-chips" id="waFilterChips">
+          <button type="button" class="wa-chip active" data-filter="all">All</button>
+          <button type="button" class="wa-chip" data-filter="friends">Friends</button>
+          <button type="button" class="wa-chip" data-filter="requests">Requests</button>
         </div>
         <div class="wa-online-strip" id="waOnlineStrip" style="display:none;"></div>
         <div class="wa-chat-list" id="waChatList"></div>
@@ -4341,8 +4480,8 @@
         <div class="wa-ring-banner" id="waRingBanner">
         <span id="waRingLabel" style="font-size:0.84rem;font-weight:700;">📞 Incoming call…</span>
         <div class="wa-ring-btns">
-          <button type="button" class="wa-btn-ans" id="waAnswerBtn" title="Answer" aria-label="Answer">📞</button>
-          <button type="button" class="wa-btn-dec" id="waDeclineBtn" title="Decline" aria-label="Decline">✕</button>
+          <button type="button" class="wa-ring-btn ans" id="waAnswerBtn" title="Answer" aria-label="Answer Call"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg></button>
+          <button type="button" class="wa-ring-btn dec" id="waDeclineBtn" title="Decline" aria-label="Decline Call"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.996.996 0 0 1 0-1.41C3.31 8.77 7.45 7 12 7s8.69 1.77 11.71 4.67c.39.39.39 1.02 0 1.41l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg></button>
         </div>
       </div>
       <div class="wa-stream" id="waStream"></div>
@@ -4369,7 +4508,7 @@
       <form class="wa-composer" id="waForm">
         <input type="file" id="waPhotoInput" accept="image/*" hidden />
         <div class="wa-pill-wrap">
-          <button class="wa-pill-btn" id="waEmojiToggle" type="button" title="Emoji" aria-label="Emoji">😊</button>
+          <button type="button" class="wa-compose-icon" id="waEmojiToggle" title="Emoji" aria-label="Emoji"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></button>
           <input class="wa-input" id="waInput" type="text" placeholder="Message" autocomplete="off" />
           <button class="wa-pill-btn" id="waPhotoBtn" type="button" title="Photo" aria-label="Photo">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
@@ -7144,7 +7283,7 @@
       }
       if ((data.status === 'ringing' || data.status === 'calling') && data.callerUid !== WA_ME_ID && !waPc) {
         waIncomingCall = data;
-        waRingLabel.textContent = `${data.isVideo ? '📹' : '📞'} Incoming ${data.isVideo ? 'video' : 'audio'} call from ${data.callerName || 'Partner'}`;
+        waRingLabel.textContent = `${data.callerName || 'Partner'} • Incoming ${data.isVideo ? 'Video' : 'Audio'} Call`;
         waRingBanner.classList.add('show');
       } else if (data.status === 'ringing' && data.callerUid === WA_ME_ID && waActiveCallId === data.callId && waPc && !waPc.currentRemoteDescription) {
         waCallState.textContent = 'Ringing…';
@@ -7579,15 +7718,19 @@
 
     if (!waHandle) {
       waChatList.innerHTML = `
-        <div class="wa-onboard">
-          <h4>Welcome to Velvet Chat</h4>
-          <p>Apna naam aur unique <strong>@username</strong> banayein taake log aap se alag 1-on-1 baat kar sakein.</p>
-          <input type="text" id="waObName" placeholder="Your name (e.g., Sajid)" value="${waName === 'Me' ? '' : waName}" />
-          <input type="text" id="waObHandle" placeholder="Unique username (e.g., king123)" />
-          <div id="waObPrev" style="font-size:0.72rem;color:#6ee7b7;text-align:left;margin:-4px 0 8px;min-height:14px;">Sirf letters, numbers, aur _ use honge (e.g. @king123)</div>
-          <div id="waObErr" style="color:#f87171;font-size:0.76rem;min-height:18px;margin-bottom:8px;"></div>
-          ${(typeof fbCurrentUser !== 'undefined' && fbCurrentUser && fbCurrentUser.uid) ? '' : '<button type="button" id="waObSignIn" style="width:100%;margin:0 0 8px;padding:10px;border-radius:10px;border:1px solid rgba(212,175,55,0.55);background:rgba(212,175,55,0.14);color:#fde68a;font-weight:700;cursor:pointer;">🔐 Step 1: Pehle Sign In / Create Account</button>'}
-          <button type="button" id="waObSave">Claim Unique Username &amp; Start</button>
+        <div class="wa-onboard wa-ob-ultra">
+          <div class="wa-ob-logo">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <h4>Welcome to Velvet</h4>
+          <p>Apna naam aur unique <strong>@username</strong> banayein taake sirf approved friends aap se private 1-on-1 chat &amp; HD call kar sakein.</p>
+          <input type="text" id="waObName" placeholder="Display name (e.g. Sajid)" value="${waName === 'Me' ? '' : waName}" />
+          <input type="text" id="waObHandle" placeholder="Unique username (e.g. king123)" />
+          <div id="waObPrev" class="wa-ob-prev">Sirf letters, numbers aur _ allowed hain</div>
+          <div id="waObErr" class="wa-ob-err"></div>
+          ${(typeof fbCurrentUser !== 'undefined' && fbCurrentUser && fbCurrentUser.uid) ? '' : '<button type="button" id="waObSignIn" class="wa-ob-signin"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Step 1: Sign In / Create Account</button>'}
+          <button type="button" id="waObSave" class="wa-ob-save">Claim Username &amp; Start</button>
+          <div class="wa-ob-trust">Private @username discovery &bull; Strict Auth Secured</div>
         </div>`;
       const btn = document.getElementById('waObSave');
       const errBox = document.getElementById('waObErr');
@@ -9130,6 +9273,37 @@
   };
 
 })();
+
+(function(){
+  const box = document.getElementById('waFilterChips');
+  if (!box) return;
+  window._waFilter = 'all';
+  const applyFilter = () => {
+    const f = window._waFilter || 'all';
+    const list = document.getElementById('waChatList');
+    if (!list) return;
+    list.querySelectorAll('.wa-chat-row').forEach(row => {
+      const sub = (row.querySelector('.wa-row-sub')?.textContent || '').toLowerCase();
+      if (f === 'all') row.style.display = '';
+      else if (f === 'friends') row.style.display = (sub.includes('friend request') || sub.includes('waiting')) ? 'none' : '';
+      else if (f === 'requests') row.style.display = 'none';
+    });
+    const inBox = list.querySelector('#waIncomingReqsBox');
+    const stBox = list.querySelector('#waSentReqsBox');
+    if (inBox) inBox.style.display = (f === 'friends') ? 'none' : '';
+    if (stBox) stBox.style.display = (f === 'friends') ? 'none' : '';
+  };
+  box.querySelectorAll('.wa-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      box.querySelectorAll('.wa-chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      window._waFilter = btn.getAttribute('data-filter') || 'all';
+      applyFilter();
+    });
+  });
+  setInterval(applyFilter, 900);
+})();
+
 </script>
 
 </body>
