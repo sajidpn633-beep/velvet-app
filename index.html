@@ -3349,6 +3349,439 @@
 .wa-btn-ans { background: #10b981 !important; color: #04130d !important; box-shadow: 0 0 12px rgba(16,185,129,0.5); }
 .wa-btn-dec { background: #ef4444 !important; color: #fff !important; }
 
+
+/* ===== Velvet V13 WhatsApp-Pro Calls & HD Profile Pictures ===== */
+.wa-my-dp-btn {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1.5px solid rgba(217,249,157,0.45);
+  background: linear-gradient(135deg, #1f2c33, #111b21);
+  color: #e9edef; font-size: 0.95rem; font-weight: 800;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  overflow: hidden; padding: 0; flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+}
+.wa-my-dp-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wa-row-av img, .wa-req-av img, #waAvatarBadge img {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block;
+}
+.wa-row-av, .wa-req-av, #waAvatarBadge { position: relative; overflow: visible; }
+.wa-avatar-img-clip { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.wa-avatar-img-clip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#waAvatarBadge { cursor: pointer; }
+
+/* Profile Modal */
+.wa-profile-card { background: #182229 !important; border: 1px solid rgba(217,249,157,0.22) !important; color: #e9edef !important; max-width: 380px !important; }
+.wa-prof-dp-wrap { position: relative; width: 120px; height: 120px; margin: 4px auto 0; }
+.wa-prof-dp-circle {
+  width: 120px; height: 120px; border-radius: 50%;
+  background: linear-gradient(135deg, #00a884, #d9f99d);
+  color: #081214; font-size: 2.6rem; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; border: 3px solid rgba(217,249,157,0.65);
+  box-shadow: 0 10px 30px rgba(0,168,132,0.3);
+}
+.wa-prof-dp-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wa-prof-cam-fab {
+  position: absolute; bottom: 2px; right: 2px;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: #00a884; color: #fff; font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid #182229; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+.wa-prof-action-btn {
+  border-radius: 999px; padding: 7px 14px; font-size: 0.78rem; font-weight: 700;
+  cursor: pointer; border: 1px solid rgba(255,255,255,0.16); display: inline-flex; align-items: center; gap: 5px;
+}
+.wa-prof-action-btn.primary { background: rgba(0,168,132,0.18); color: #6ee7b7; border-color: rgba(0,168,132,0.5); }
+.wa-prof-action-btn.danger { background: rgba(239,68,68,0.14); color: #fca5a5; border-color: rgba(239,68,68,0.4); }
+.wa-prof-lbl { display: block; font-size: 0.72rem; font-weight: 700; color: #8696a0; margin: 4px 0 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+.wa-prof-input { background: #111b21 !important; color: #e9edef !important; border-color: rgba(255,255,255,0.14) !important; margin-bottom: 10px !important; }
+.wa-prof-handle-row { font-size: 0.76rem; color: #d9f99d; font-weight: 700; text-align: center; margin: 2px 0 8px; }
+.wa-prof-save-btn {
+  width: 100%; padding: 11px; border: none; border-radius: 12px;
+  background: linear-gradient(135deg, #00a884, #059669); color: #fff;
+  font-weight: 800; font-size: 0.9rem; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,168,132,0.3);
+}
+
+/* Fullscreen DP Lightbox */
+.wa-dp-lightbox {
+  position: fixed; inset: 0; z-index: 10500;
+  background: rgba(5,10,12,0.95); backdrop-filter: blur(8px);
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  padding: 24px;
+}
+.wa-dp-lightbox.open { display: flex; }
+.wa-dp-lightbox img { max-width: 92vw; max-height: 76vh; border-radius: 18px; object-fit: contain; box-shadow: 0 18px 50px rgba(0,0,0,0.65); border: 1px solid rgba(255,255,255,0.12); }
+.wa-dp-lb-name { color: #e9edef; font-weight: 800; font-size: 1.05rem; margin-bottom: 14px; }
+.wa-dp-lb-close {
+  position: absolute; top: 18px; right: 18px; width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1);
+  color: #fff; font-size: 1.5rem; cursor: pointer; line-height: 1;
+}
+
+/* Upgraded WhatsApp-Pro Call Overlay */
+.wa-call-overlay {
+  padding: max(22px, env(safe-area-inset-top) + 12px) 16px max(74px, env(safe-area-inset-bottom) + 62px) !important;
+  background: radial-gradient(circle at 50% 24%, #0f3a32 0%, #0b141a 52%, #05090c 100%) !important;
+}
+.wa-call-topbar {
+  width: 100%; max-width: 480px; display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; font-size: 0.72rem; color: #94a3b8; margin-bottom: 8px;
+}
+.wa-call-enc { display: inline-flex; align-items: center; gap: 4px; color: #a7f3d0; font-weight: 600; opacity: 0.9; }
+.wa-call-net {
+  padding: 3px 10px; border-radius: 999px; font-size: 0.68rem; font-weight: 700;
+  background: rgba(255,255,255,0.08); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.12);
+}
+.wa-call-net.good { background: rgba(16,185,129,0.2); color: #6ee7b7; border-color: rgba(16,185,129,0.45); }
+.wa-call-net.warn { background: rgba(245,158,11,0.2); color: #fcd34d; border-color: rgba(245,158,11,0.45); }
+.wa-call-header { text-align: center; margin-bottom: 6px; }
+.wa-call-peer-title { font-size: 1.45rem; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
+.wa-call-state-text { font-size: 0.9rem; color: #d9f99d; font-weight: 600; margin-top: 3px; }
+.wa-call-overlay[data-mode="audio"] .wa-call-videos {
+  background: transparent !important; border: none !important; box-shadow: none !important;
+}
+.wa-call-overlay[data-mode="audio"] .vid-only { display: none !important; }
+.wa-call-overlay[data-mode="video"] .wa-call-audio-stage { display: none !important; }
+.wa-call-audio-stage {
+  position: relative; width: 250px; height: 250px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.wa-call-pulse-ring {
+  position: absolute; top: 50%; left: 50%;
+  width: 146px; height: 146px; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(16,185,129,0.45);
+  opacity: 0; pointer-events: none;
+}
+.wa-call-overlay.is-ringing .wa-call-pulse-ring,
+.wa-call-overlay.is-connected .wa-call-pulse-ring {
+  animation: velvetWave 2.4s ease-out infinite;
+}
+.wa-call-pulse-ring.r2 { animation-delay: 0.8s !important; }
+.wa-call-pulse-ring.r3 { animation-delay: 1.6s !important; }
+@keyframes velvetWave {
+  0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.75; }
+  100% { transform: translate(-50%, -50%) scale(1.72); opacity: 0; }
+}
+.wa-call-audio-avatar {
+  position: relative; z-index: 2;
+  width: 142px !important; height: 142px !important;
+  font-size: 2.8rem !important; font-weight: 900;
+  border-radius: 50%; overflow: hidden;
+  border: 3px solid rgba(217,249,157,0.85) !important;
+  background: linear-gradient(135deg, #00a884, #d9f99d) !important;
+  color: #061311 !important;
+  box-shadow: 0 0 42px rgba(0,168,132,0.42) !important;
+  animation: none !important;
+}
+.wa-call-audio-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wa-call-eq {
+  position: absolute; bottom: 8px; display: none; gap: 5px; align-items: flex-end; height: 22px; z-index: 3;
+}
+.wa-call-overlay.is-connected .wa-call-eq { display: flex; }
+.wa-call-eq span {
+  width: 4px; height: 6px; border-radius: 999px; background: #6ee7b7;
+  animation: velvetEq 1.05s ease-in-out infinite;
+}
+.wa-call-eq span:nth-child(2) { animation-delay: 0.15s; }
+.wa-call-eq span:nth-child(3) { animation-delay: 0.3s; }
+.wa-call-eq span:nth-child(4) { animation-delay: 0.45s; }
+.wa-call-eq span:nth-child(5) { animation-delay: 0.6s; }
+@keyframes velvetEq {
+  0%, 100% { height: 5px; opacity: 0.55; }
+  50% { height: 20px; opacity: 1; }
+}
+.wa-call-controls {
+  gap: 10px !important; flex-wrap: nowrap;
+  padding: 10px 14px; border-radius: 999px;
+  background: rgba(17,27,33,0.78); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 12px 34px rgba(0,0,0,0.45);
+  max-width: 96vw;
+}
+.wa-ctrl-btn { width: 46px !important; height: 46px !important; font-size: 1.15rem !important; transition: transform 0.15s, background 0.15s; }
+.wa-ctrl-btn:active { transform: scale(0.92); }
+.wa-ctrl-btn.on-active { background: rgba(0,168,132,0.3) !important; border-color: #10b981 !important; color: #fff; }
+.wa-ctrl-btn.end { width: 52px !important; height: 52px !important; }
+.wa-call-react-bar {
+  display: none; gap: 6px; padding: 6px 10px; border-radius: 999px;
+  background: rgba(17,27,33,0.92); border: 1px solid rgba(217,249,157,0.3);
+  margin-bottom: 10px; box-shadow: 0 10px 26px rgba(0,0,0,0.5);
+}
+.wa-call-react-bar.open { display: flex; }
+.wa-call-react-bar button {
+  background: transparent; border: none; font-size: 1.35rem; cursor: pointer;
+  padding: 2px 5px; transition: transform 0.14s;
+}
+.wa-call-react-bar button:active { transform: scale(1.3); }
+.wa-call-float-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 9; }
+.wa-call-float-rx {
+  position: absolute; bottom: 18px; left: 50%; font-size: 2.2rem;
+  animation: velvetFloatRx 2.1s ease-out forwards;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.45));
+}
+@keyframes velvetFloatRx {
+  0% { transform: translate(-50%, 0) scale(0.7); opacity: 0; }
+  15% { opacity: 1; transform: translate(-50%, -26px) scale(1.15); }
+  100% { transform: translate(calc(-50% + var(--dx, 0px)), -240px) scale(1.35); opacity: 0; }
+}
+
+
+/* ===== Velvet V14 LUXE: Ultra-Premium Obsidian-Emerald & Champagne-Gold Chat UI ===== */
+#chatPane .wa-shell {
+  border-radius: 24px !important;
+  border: 1px solid rgba(217,249,157,0.18) !important;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(0,212,164,0.11) 0%, transparent 44%),
+    radial-gradient(circle at 92% 100%, rgba(217,249,157,0.07) 0%, transparent 42%),
+    linear-gradient(180deg, #091318 0%, #070f13 100%) !important;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.62), inset 0 1px 0 rgba(255,255,255,0.06) !important;
+  overflow: hidden;
+}
+
+/* List Header */
+#chatPane .wa-list-head {
+  background: rgba(12, 23, 29, 0.84) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(217,249,157,0.12) !important;
+  padding: 14px 14px 12px !important;
+}
+#chatPane .wa-list-title {
+  font-size: 1.26rem !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #f8fafc !important;
+  text-shadow: 0 2px 14px rgba(0,212,164,0.25);
+}
+#chatPane .wa-vip-badge {
+  background: linear-gradient(135deg, #d9f99d 0%, #fde68a 100%) !important;
+  color: #071312 !important;
+  font-weight: 900 !important;
+  font-size: 0.62rem !important;
+  letter-spacing: 0.05em;
+  padding: 3px 8px !important;
+  border-radius: 999px !important;
+  box-shadow: 0 2px 10px rgba(217,249,157,0.32);
+}
+#chatPane .wa-me-tag {
+  background: rgba(0,168,132,0.14) !important;
+  border: 1px solid rgba(0,212,164,0.32) !important;
+  color: #6ee7b7 !important;
+  font-size: 0.66rem !important;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+#chatPane .wa-new-dm-btn {
+  background: linear-gradient(135deg, #00d4a4 0%, #00a884 100%) !important;
+  color: #041310 !important;
+  font-weight: 800 !important;
+  font-size: 0.76rem !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 7px 14px !important;
+  box-shadow: 0 6px 18px rgba(0,168,132,0.38) !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+#chatPane .wa-new-dm-btn:active { transform: scale(0.95); }
+#chatPane .wa-my-dp-btn {
+  width: 36px !important;
+  height: 36px !important;
+  border: 2px solid rgba(217,249,157,0.65) !important;
+  box-shadow: 0 0 16px rgba(0,212,164,0.28) !important;
+}
+
+/* Search Bar */
+#chatPane .wa-search-bar {
+  margin-top: 10px !important;
+  background: rgba(255,255,255,0.045) !important;
+  border: 1px solid rgba(255,255,255,0.09) !important;
+  border-radius: 999px !important;
+  padding: 8px 14px !important;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+#chatPane .wa-search-bar:focus-within {
+  border-color: rgba(0,212,164,0.55) !important;
+  background: rgba(0,168,132,0.06) !important;
+  box-shadow: 0 0 0 3px rgba(0,212,164,0.12) !important;
+}
+
+/* Chat List Rows */
+#chatPane .wa-chat-list { padding: 8px 10px 14px !important; }
+#chatPane .wa-chat-row {
+  margin-bottom: 6px !important;
+  padding: 11px 12px !important;
+  border-radius: 16px !important;
+  background: rgba(255,255,255,0.026) !important;
+  border: 1px solid rgba(255,255,255,0.045) !important;
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+#chatPane .wa-chat-row:hover, #chatPane .wa-chat-row:active {
+  background: rgba(0,168,132,0.09) !important;
+  border-color: rgba(0,212,164,0.26) !important;
+  transform: translateY(-1px);
+}
+#chatPane .wa-row-av {
+  width: 48px !important;
+  height: 48px !important;
+  border: 2px solid rgba(217,249,157,0.34) !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.32) !important;
+}
+#chatPane .wa-row-online.on {
+  box-shadow: 0 0 10px #22c55e, 0 0 0 2px #091318 !important;
+}
+#chatPane .wa-row-name { font-weight: 800 !important; color: #f8fafc !important; font-size: 0.94rem !important; }
+#chatPane .wa-row-time { font-size: 0.7rem !important; color: #d9f99d !important; font-weight: 600 !important; opacity: 0.85; }
+#chatPane .wa-row-sub { color: #94a3b8 !important; font-size: 0.79rem !important; }
+
+/* Luxury Friend Request Cards */
+#chatPane .wa-req-card {
+  border-radius: 18px !important;
+  background: linear-gradient(135deg, rgba(0,168,132,0.14), rgba(15,28,34,0.9)) !important;
+  border: 1px solid rgba(0,212,164,0.34) !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.32) !important;
+  margin-bottom: 10px !important;
+}
+#chatPane .wa-req-card.sent {
+  background: linear-gradient(135deg, rgba(217,249,157,0.08), rgba(15,28,34,0.9)) !important;
+  border-color: rgba(217,249,157,0.28) !important;
+}
+#chatPane .wa-req-acc {
+  background: linear-gradient(135deg, #00d4a4, #00a884) !important;
+  color: #041310 !important;
+  font-weight: 800 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 14px rgba(0,168,132,0.34);
+}
+
+/* Chat Room Header */
+#chatPane .wa-header {
+  background: rgba(12, 24, 30, 0.88) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(217,249,157,0.13) !important;
+  padding: 10px 12px !important;
+}
+#chatPane #waAvatarBadge {
+  width: 40px !important;
+  height: 40px !important;
+  border: 2px solid rgba(217,249,157,0.55) !important;
+  box-shadow: 0 0 14px rgba(0,212,164,0.25) !important;
+}
+#chatPane .wa-peer-name { font-weight: 800 !important; color: #f8fafc !important; letter-spacing: -0.01em; }
+#chatPane .wa-peer-status { color: #6ee7b7 !important; font-weight: 600 !important; }
+#chatPane .wa-icon-btn, #chatPane .wa-call-btn {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  background: rgba(255,255,255,0.05) !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  color: #e2e8f0 !important;
+  transition: background 0.16s, border-color 0.16s, transform 0.16s;
+}
+#chatPane .wa-call-btn:hover, #chatPane .wa-icon-btn:hover,
+#chatPane .wa-call-btn:active, #chatPane .wa-icon-btn:active {
+  background: rgba(0,212,164,0.18) !important;
+  border-color: rgba(0,212,164,0.45) !important;
+  transform: scale(0.95);
+}
+
+/* Ambient Velvet Message Stream */
+#chatPane .wa-messages {
+  background:
+    radial-gradient(circle at 80% 18%, rgba(0,212,164,0.07) 0%, transparent 45%),
+    radial-gradient(circle at 18% 82%, rgba(217,249,157,0.05) 0%, transparent 45%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 22px),
+    #071014 !important;
+  padding: 12px 12px 14px !important;
+}
+
+/* Date Pill & Security Badge */
+#chatPane .wa-date-pill, #chatPane .wa-day-chip {
+  background: rgba(15, 29, 36, 0.88) !important;
+  border: 1px solid rgba(217,249,157,0.16) !important;
+  color: #cbd5e1 !important;
+  font-weight: 700 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+}
+
+/* Sculpted Glass Message Bubbles */
+#chatPane .wa-bubble {
+  border-radius: 18px !important;
+  padding: 9px 13px 7px !important;
+  line-height: 1.44 !important;
+  font-size: 0.92rem !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.28) !important;
+}
+#chatPane .wa-bubble.in {
+  background: linear-gradient(180deg, #16262f 0%, #111f27 100%) !important;
+  border: 1px solid rgba(255,255,255,0.075) !important;
+  border-top-left-radius: 6px !important;
+  color: #f1f5f9 !important;
+}
+#chatPane .wa-bubble.out {
+  background: linear-gradient(135deg, #008267 0%, #005b49 100%) !important;
+  border: 1px solid rgba(110,231,183,0.22) !important;
+  border-top-right-radius: 6px !important;
+  color: #f8fafc !important;
+  box-shadow: 0 8px 22px rgba(0,115,91,0.34) !important;
+}
+#chatPane .wa-bubble audio {
+  border-radius: 999px !important;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.25));
+}
+
+/* Floating Glass Composer Bar */
+#chatPane .wa-composer {
+  background: rgba(11, 22, 27, 0.92) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(217,249,157,0.1) !important;
+  padding: 9px 10px !important;
+  gap: 8px !important;
+}
+#chatPane .wa-input-pill, #chatPane .wa-compose-box {
+  background: rgba(255,255,255,0.055) !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  border-radius: 999px !important;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+#chatPane .wa-input-pill:focus-within, #chatPane .wa-compose-box:focus-within {
+  border-color: rgba(0,212,164,0.55) !important;
+  box-shadow: 0 0 0 3px rgba(0,212,164,0.12) !important;
+}
+#chatPane #waSendFab, #chatPane .wa-send-fab {
+  background: linear-gradient(135deg, #00d4a4 0%, #00a884 100%) !important;
+  color: #041310 !important;
+  box-shadow: 0 6px 18px rgba(0,168,132,0.44) !important;
+  transition: transform 0.14s ease;
+}
+#chatPane #waSendFab:active, #chatPane .wa-send-fab:active { transform: scale(0.92); }
+
+/* Frosted Incoming Call Banner */
+#waRingBanner.show {
+  background: linear-gradient(135deg, rgba(6,78,59,0.96), rgba(11,28,32,0.96)) !important;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(110,231,183,0.4) !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.48) !important;
+}
+/* Voice Recording Floating Glass Bar */
+#waRecBar {
+  background: linear-gradient(135deg, rgba(17,32,38,0.96), rgba(11,22,27,0.96)) !important;
+  border: 1px solid rgba(0,212,164,0.38) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.45) !important;
+}
+
+
 </style>
 </head>
 <body>
@@ -3791,7 +4224,7 @@
       <div class="wa-view active" id="waListView">
         <div class="wa-list-head">
           <div class="wa-list-top">
-            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v14</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
+            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v15</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
             <div style="display:flex;gap:6px;align-items:center;">
               <button type="button" class="wa-my-dp-btn" id="waProfileBtn" title="My Profile &amp; Photo" aria-label="My Profile &amp; Photo">👤</button>
               <button type="button" class="wa-new-dm-btn" id="waNewDmBtn">+ New Chat</button>
@@ -4809,437 +5242,6 @@
     if (!w) { alert('Please allow popups to export PDF.'); return; }
     w.document.write(`<!DOCTYPE html><html><head><title>${title}</title>
       <style>body{font-family:Georgia,serif;padding:48px;line-height:1.8;color:#111;max-width:780px;margin:0 auto}h1{border-bottom:1px solid #ccc;padding-bottom:12px;margin-bottom:24px}
-/* ===== Velvet V13 WhatsApp-Pro Calls & HD Profile Pictures ===== */
-.wa-my-dp-btn {
-  width: 34px; height: 34px; border-radius: 50%;
-  border: 1.5px solid rgba(217,249,157,0.45);
-  background: linear-gradient(135deg, #1f2c33, #111b21);
-  color: #e9edef; font-size: 0.95rem; font-weight: 800;
-  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-  overflow: hidden; padding: 0; flex-shrink: 0;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.35);
-}
-.wa-my-dp-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.wa-row-av img, .wa-req-av img, #waAvatarBadge img {
-  width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block;
-}
-.wa-row-av, .wa-req-av, #waAvatarBadge { position: relative; overflow: visible; }
-.wa-avatar-img-clip { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-.wa-avatar-img-clip img { width: 100%; height: 100%; object-fit: cover; display: block; }
-#waAvatarBadge { cursor: pointer; }
-
-/* Profile Modal */
-.wa-profile-card { background: #182229 !important; border: 1px solid rgba(217,249,157,0.22) !important; color: #e9edef !important; max-width: 380px !important; }
-.wa-prof-dp-wrap { position: relative; width: 120px; height: 120px; margin: 4px auto 0; }
-.wa-prof-dp-circle {
-  width: 120px; height: 120px; border-radius: 50%;
-  background: linear-gradient(135deg, #00a884, #d9f99d);
-  color: #081214; font-size: 2.6rem; font-weight: 900;
-  display: flex; align-items: center; justify-content: center;
-  overflow: hidden; border: 3px solid rgba(217,249,157,0.65);
-  box-shadow: 0 10px 30px rgba(0,168,132,0.3);
-}
-.wa-prof-dp-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.wa-prof-cam-fab {
-  position: absolute; bottom: 2px; right: 2px;
-  width: 36px; height: 36px; border-radius: 50%;
-  background: #00a884; color: #fff; font-size: 1rem;
-  display: flex; align-items: center; justify-content: center;
-  border: 2px solid #182229; cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-}
-.wa-prof-action-btn {
-  border-radius: 999px; padding: 7px 14px; font-size: 0.78rem; font-weight: 700;
-  cursor: pointer; border: 1px solid rgba(255,255,255,0.16); display: inline-flex; align-items: center; gap: 5px;
-}
-.wa-prof-action-btn.primary { background: rgba(0,168,132,0.18); color: #6ee7b7; border-color: rgba(0,168,132,0.5); }
-.wa-prof-action-btn.danger { background: rgba(239,68,68,0.14); color: #fca5a5; border-color: rgba(239,68,68,0.4); }
-.wa-prof-lbl { display: block; font-size: 0.72rem; font-weight: 700; color: #8696a0; margin: 4px 0 4px; text-transform: uppercase; letter-spacing: 0.04em; }
-.wa-prof-input { background: #111b21 !important; color: #e9edef !important; border-color: rgba(255,255,255,0.14) !important; margin-bottom: 10px !important; }
-.wa-prof-handle-row { font-size: 0.76rem; color: #d9f99d; font-weight: 700; text-align: center; margin: 2px 0 8px; }
-.wa-prof-save-btn {
-  width: 100%; padding: 11px; border: none; border-radius: 12px;
-  background: linear-gradient(135deg, #00a884, #059669); color: #fff;
-  font-weight: 800; font-size: 0.9rem; cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0,168,132,0.3);
-}
-
-/* Fullscreen DP Lightbox */
-.wa-dp-lightbox {
-  position: fixed; inset: 0; z-index: 10500;
-  background: rgba(5,10,12,0.95); backdrop-filter: blur(8px);
-  display: none; flex-direction: column; align-items: center; justify-content: center;
-  padding: 24px;
-}
-.wa-dp-lightbox.open { display: flex; }
-.wa-dp-lightbox img { max-width: 92vw; max-height: 76vh; border-radius: 18px; object-fit: contain; box-shadow: 0 18px 50px rgba(0,0,0,0.65); border: 1px solid rgba(255,255,255,0.12); }
-.wa-dp-lb-name { color: #e9edef; font-weight: 800; font-size: 1.05rem; margin-bottom: 14px; }
-.wa-dp-lb-close {
-  position: absolute; top: 18px; right: 18px; width: 42px; height: 42px; border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1);
-  color: #fff; font-size: 1.5rem; cursor: pointer; line-height: 1;
-}
-
-/* Upgraded WhatsApp-Pro Call Overlay */
-.wa-call-overlay {
-  padding: max(22px, env(safe-area-inset-top) + 12px) 16px max(74px, env(safe-area-inset-bottom) + 62px) !important;
-  background: radial-gradient(circle at 50% 24%, #0f3a32 0%, #0b141a 52%, #05090c 100%) !important;
-}
-.wa-call-topbar {
-  width: 100%; max-width: 480px; display: flex; align-items: center; justify-content: space-between;
-  gap: 10px; font-size: 0.72rem; color: #94a3b8; margin-bottom: 8px;
-}
-.wa-call-enc { display: inline-flex; align-items: center; gap: 4px; color: #a7f3d0; font-weight: 600; opacity: 0.9; }
-.wa-call-net {
-  padding: 3px 10px; border-radius: 999px; font-size: 0.68rem; font-weight: 700;
-  background: rgba(255,255,255,0.08); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.12);
-}
-.wa-call-net.good { background: rgba(16,185,129,0.2); color: #6ee7b7; border-color: rgba(16,185,129,0.45); }
-.wa-call-net.warn { background: rgba(245,158,11,0.2); color: #fcd34d; border-color: rgba(245,158,11,0.45); }
-.wa-call-header { text-align: center; margin-bottom: 6px; }
-.wa-call-peer-title { font-size: 1.45rem; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
-.wa-call-state-text { font-size: 0.9rem; color: #d9f99d; font-weight: 600; margin-top: 3px; }
-.wa-call-overlay[data-mode="audio"] .wa-call-videos {
-  background: transparent !important; border: none !important; box-shadow: none !important;
-}
-.wa-call-overlay[data-mode="audio"] .vid-only { display: none !important; }
-.wa-call-overlay[data-mode="video"] .wa-call-audio-stage { display: none !important; }
-.wa-call-audio-stage {
-  position: relative; width: 250px; height: 250px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-}
-.wa-call-pulse-ring {
-  position: absolute; top: 50%; left: 50%;
-  width: 146px; height: 146px; border-radius: 50%;
-  transform: translate(-50%, -50%);
-  border: 2px solid rgba(16,185,129,0.45);
-  opacity: 0; pointer-events: none;
-}
-.wa-call-overlay.is-ringing .wa-call-pulse-ring,
-.wa-call-overlay.is-connected .wa-call-pulse-ring {
-  animation: velvetWave 2.4s ease-out infinite;
-}
-.wa-call-pulse-ring.r2 { animation-delay: 0.8s !important; }
-.wa-call-pulse-ring.r3 { animation-delay: 1.6s !important; }
-@keyframes velvetWave {
-  0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.75; }
-  100% { transform: translate(-50%, -50%) scale(1.72); opacity: 0; }
-}
-.wa-call-audio-avatar {
-  position: relative; z-index: 2;
-  width: 142px !important; height: 142px !important;
-  font-size: 2.8rem !important; font-weight: 900;
-  border-radius: 50%; overflow: hidden;
-  border: 3px solid rgba(217,249,157,0.85) !important;
-  background: linear-gradient(135deg, #00a884, #d9f99d) !important;
-  color: #061311 !important;
-  box-shadow: 0 0 42px rgba(0,168,132,0.42) !important;
-  animation: none !important;
-}
-.wa-call-audio-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.wa-call-eq {
-  position: absolute; bottom: 8px; display: none; gap: 5px; align-items: flex-end; height: 22px; z-index: 3;
-}
-.wa-call-overlay.is-connected .wa-call-eq { display: flex; }
-.wa-call-eq span {
-  width: 4px; height: 6px; border-radius: 999px; background: #6ee7b7;
-  animation: velvetEq 1.05s ease-in-out infinite;
-}
-.wa-call-eq span:nth-child(2) { animation-delay: 0.15s; }
-.wa-call-eq span:nth-child(3) { animation-delay: 0.3s; }
-.wa-call-eq span:nth-child(4) { animation-delay: 0.45s; }
-.wa-call-eq span:nth-child(5) { animation-delay: 0.6s; }
-@keyframes velvetEq {
-  0%, 100% { height: 5px; opacity: 0.55; }
-  50% { height: 20px; opacity: 1; }
-}
-.wa-call-controls {
-  gap: 10px !important; flex-wrap: nowrap;
-  padding: 10px 14px; border-radius: 999px;
-  background: rgba(17,27,33,0.78); backdrop-filter: blur(12px);
-  border: 1px solid rgba(255,255,255,0.12);
-  box-shadow: 0 12px 34px rgba(0,0,0,0.45);
-  max-width: 96vw;
-}
-.wa-ctrl-btn { width: 46px !important; height: 46px !important; font-size: 1.15rem !important; transition: transform 0.15s, background 0.15s; }
-.wa-ctrl-btn:active { transform: scale(0.92); }
-.wa-ctrl-btn.on-active { background: rgba(0,168,132,0.3) !important; border-color: #10b981 !important; color: #fff; }
-.wa-ctrl-btn.end { width: 52px !important; height: 52px !important; }
-.wa-call-react-bar {
-  display: none; gap: 6px; padding: 6px 10px; border-radius: 999px;
-  background: rgba(17,27,33,0.92); border: 1px solid rgba(217,249,157,0.3);
-  margin-bottom: 10px; box-shadow: 0 10px 26px rgba(0,0,0,0.5);
-}
-.wa-call-react-bar.open { display: flex; }
-.wa-call-react-bar button {
-  background: transparent; border: none; font-size: 1.35rem; cursor: pointer;
-  padding: 2px 5px; transition: transform 0.14s;
-}
-.wa-call-react-bar button:active { transform: scale(1.3); }
-.wa-call-float-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 9; }
-.wa-call-float-rx {
-  position: absolute; bottom: 18px; left: 50%; font-size: 2.2rem;
-  animation: velvetFloatRx 2.1s ease-out forwards;
-  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.45));
-}
-@keyframes velvetFloatRx {
-  0% { transform: translate(-50%, 0) scale(0.7); opacity: 0; }
-  15% { opacity: 1; transform: translate(-50%, -26px) scale(1.15); }
-  100% { transform: translate(calc(-50% + var(--dx, 0px)), -240px) scale(1.35); opacity: 0; }
-}
-
-
-/* ===== Velvet V14 LUXE: Ultra-Premium Obsidian-Emerald & Champagne-Gold Chat UI ===== */
-#chatPane .wa-shell {
-  border-radius: 24px !important;
-  border: 1px solid rgba(217,249,157,0.18) !important;
-  background:
-    radial-gradient(circle at 12% 0%, rgba(0,212,164,0.11) 0%, transparent 44%),
-    radial-gradient(circle at 92% 100%, rgba(217,249,157,0.07) 0%, transparent 42%),
-    linear-gradient(180deg, #091318 0%, #070f13 100%) !important;
-  box-shadow: 0 24px 64px rgba(0,0,0,0.62), inset 0 1px 0 rgba(255,255,255,0.06) !important;
-  overflow: hidden;
-}
-
-/* List Header */
-#chatPane .wa-list-head {
-  background: rgba(12, 23, 29, 0.84) !important;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(217,249,157,0.12) !important;
-  padding: 14px 14px 12px !important;
-}
-#chatPane .wa-list-title {
-  font-size: 1.26rem !important;
-  font-weight: 900 !important;
-  letter-spacing: -0.02em;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: #f8fafc !important;
-  text-shadow: 0 2px 14px rgba(0,212,164,0.25);
-}
-#chatPane .wa-vip-badge {
-  background: linear-gradient(135deg, #d9f99d 0%, #fde68a 100%) !important;
-  color: #071312 !important;
-  font-weight: 900 !important;
-  font-size: 0.62rem !important;
-  letter-spacing: 0.05em;
-  padding: 3px 8px !important;
-  border-radius: 999px !important;
-  box-shadow: 0 2px 10px rgba(217,249,157,0.32);
-}
-#chatPane .wa-me-tag {
-  background: rgba(0,168,132,0.14) !important;
-  border: 1px solid rgba(0,212,164,0.32) !important;
-  color: #6ee7b7 !important;
-  font-size: 0.66rem !important;
-  padding: 2px 8px !important;
-  border-radius: 999px !important;
-  font-weight: 700 !important;
-}
-#chatPane .wa-new-dm-btn {
-  background: linear-gradient(135deg, #00d4a4 0%, #00a884 100%) !important;
-  color: #041310 !important;
-  font-weight: 800 !important;
-  font-size: 0.76rem !important;
-  border: none !important;
-  border-radius: 999px !important;
-  padding: 7px 14px !important;
-  box-shadow: 0 6px 18px rgba(0,168,132,0.38) !important;
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
-}
-#chatPane .wa-new-dm-btn:active { transform: scale(0.95); }
-#chatPane .wa-my-dp-btn {
-  width: 36px !important;
-  height: 36px !important;
-  border: 2px solid rgba(217,249,157,0.65) !important;
-  box-shadow: 0 0 16px rgba(0,212,164,0.28) !important;
-}
-
-/* Search Bar */
-#chatPane .wa-search-bar {
-  margin-top: 10px !important;
-  background: rgba(255,255,255,0.045) !important;
-  border: 1px solid rgba(255,255,255,0.09) !important;
-  border-radius: 999px !important;
-  padding: 8px 14px !important;
-  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
-}
-#chatPane .wa-search-bar:focus-within {
-  border-color: rgba(0,212,164,0.55) !important;
-  background: rgba(0,168,132,0.06) !important;
-  box-shadow: 0 0 0 3px rgba(0,212,164,0.12) !important;
-}
-
-/* Chat List Rows */
-#chatPane .wa-chat-list { padding: 8px 10px 14px !important; }
-#chatPane .wa-chat-row {
-  margin-bottom: 6px !important;
-  padding: 11px 12px !important;
-  border-radius: 16px !important;
-  background: rgba(255,255,255,0.026) !important;
-  border: 1px solid rgba(255,255,255,0.045) !important;
-  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
-}
-#chatPane .wa-chat-row:hover, #chatPane .wa-chat-row:active {
-  background: rgba(0,168,132,0.09) !important;
-  border-color: rgba(0,212,164,0.26) !important;
-  transform: translateY(-1px);
-}
-#chatPane .wa-row-av {
-  width: 48px !important;
-  height: 48px !important;
-  border: 2px solid rgba(217,249,157,0.34) !important;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.32) !important;
-}
-#chatPane .wa-row-online.on {
-  box-shadow: 0 0 10px #22c55e, 0 0 0 2px #091318 !important;
-}
-#chatPane .wa-row-name { font-weight: 800 !important; color: #f8fafc !important; font-size: 0.94rem !important; }
-#chatPane .wa-row-time { font-size: 0.7rem !important; color: #d9f99d !important; font-weight: 600 !important; opacity: 0.85; }
-#chatPane .wa-row-sub { color: #94a3b8 !important; font-size: 0.79rem !important; }
-
-/* Luxury Friend Request Cards */
-#chatPane .wa-req-card {
-  border-radius: 18px !important;
-  background: linear-gradient(135deg, rgba(0,168,132,0.14), rgba(15,28,34,0.9)) !important;
-  border: 1px solid rgba(0,212,164,0.34) !important;
-  box-shadow: 0 10px 28px rgba(0,0,0,0.32) !important;
-  margin-bottom: 10px !important;
-}
-#chatPane .wa-req-card.sent {
-  background: linear-gradient(135deg, rgba(217,249,157,0.08), rgba(15,28,34,0.9)) !important;
-  border-color: rgba(217,249,157,0.28) !important;
-}
-#chatPane .wa-req-acc {
-  background: linear-gradient(135deg, #00d4a4, #00a884) !important;
-  color: #041310 !important;
-  font-weight: 800 !important;
-  border-radius: 999px !important;
-  box-shadow: 0 4px 14px rgba(0,168,132,0.34);
-}
-
-/* Chat Room Header */
-#chatPane .wa-header {
-  background: rgba(12, 24, 30, 0.88) !important;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(217,249,157,0.13) !important;
-  padding: 10px 12px !important;
-}
-#chatPane #waAvatarBadge {
-  width: 40px !important;
-  height: 40px !important;
-  border: 2px solid rgba(217,249,157,0.55) !important;
-  box-shadow: 0 0 14px rgba(0,212,164,0.25) !important;
-}
-#chatPane .wa-peer-name { font-weight: 800 !important; color: #f8fafc !important; letter-spacing: -0.01em; }
-#chatPane .wa-peer-status { color: #6ee7b7 !important; font-weight: 600 !important; }
-#chatPane .wa-icon-btn, #chatPane .wa-call-btn {
-  width: 34px !important;
-  height: 34px !important;
-  border-radius: 50% !important;
-  background: rgba(255,255,255,0.05) !important;
-  border: 1px solid rgba(255,255,255,0.08) !important;
-  color: #e2e8f0 !important;
-  transition: background 0.16s, border-color 0.16s, transform 0.16s;
-}
-#chatPane .wa-call-btn:hover, #chatPane .wa-icon-btn:hover,
-#chatPane .wa-call-btn:active, #chatPane .wa-icon-btn:active {
-  background: rgba(0,212,164,0.18) !important;
-  border-color: rgba(0,212,164,0.45) !important;
-  transform: scale(0.95);
-}
-
-/* Ambient Velvet Message Stream */
-#chatPane .wa-messages {
-  background:
-    radial-gradient(circle at 80% 18%, rgba(0,212,164,0.07) 0%, transparent 45%),
-    radial-gradient(circle at 18% 82%, rgba(217,249,157,0.05) 0%, transparent 45%),
-    repeating-linear-gradient(135deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 22px),
-    #071014 !important;
-  padding: 12px 12px 14px !important;
-}
-
-/* Date Pill & Security Badge */
-#chatPane .wa-date-pill, #chatPane .wa-day-chip {
-  background: rgba(15, 29, 36, 0.88) !important;
-  border: 1px solid rgba(217,249,157,0.16) !important;
-  color: #cbd5e1 !important;
-  font-weight: 700 !important;
-  border-radius: 999px !important;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.28);
-}
-
-/* Sculpted Glass Message Bubbles */
-#chatPane .wa-bubble {
-  border-radius: 18px !important;
-  padding: 9px 13px 7px !important;
-  line-height: 1.44 !important;
-  font-size: 0.92rem !important;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.28) !important;
-}
-#chatPane .wa-bubble.in {
-  background: linear-gradient(180deg, #16262f 0%, #111f27 100%) !important;
-  border: 1px solid rgba(255,255,255,0.075) !important;
-  border-top-left-radius: 6px !important;
-  color: #f1f5f9 !important;
-}
-#chatPane .wa-bubble.out {
-  background: linear-gradient(135deg, #008267 0%, #005b49 100%) !important;
-  border: 1px solid rgba(110,231,183,0.22) !important;
-  border-top-right-radius: 6px !important;
-  color: #f8fafc !important;
-  box-shadow: 0 8px 22px rgba(0,115,91,0.34) !important;
-}
-#chatPane .wa-bubble audio {
-  border-radius: 999px !important;
-  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.25));
-}
-
-/* Floating Glass Composer Bar */
-#chatPane .wa-composer {
-  background: rgba(11, 22, 27, 0.92) !important;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-top: 1px solid rgba(217,249,157,0.1) !important;
-  padding: 9px 10px !important;
-  gap: 8px !important;
-}
-#chatPane .wa-input-pill, #chatPane .wa-compose-box {
-  background: rgba(255,255,255,0.055) !important;
-  border: 1px solid rgba(255,255,255,0.1) !important;
-  border-radius: 999px !important;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-#chatPane .wa-input-pill:focus-within, #chatPane .wa-compose-box:focus-within {
-  border-color: rgba(0,212,164,0.55) !important;
-  box-shadow: 0 0 0 3px rgba(0,212,164,0.12) !important;
-}
-#chatPane #waSendFab, #chatPane .wa-send-fab {
-  background: linear-gradient(135deg, #00d4a4 0%, #00a884 100%) !important;
-  color: #041310 !important;
-  box-shadow: 0 6px 18px rgba(0,168,132,0.44) !important;
-  transition: transform 0.14s ease;
-}
-#chatPane #waSendFab:active, #chatPane .wa-send-fab:active { transform: scale(0.92); }
-
-/* Frosted Incoming Call Banner */
-#waRingBanner.show {
-  background: linear-gradient(135deg, rgba(6,78,59,0.96), rgba(11,28,32,0.96)) !important;
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(110,231,183,0.4) !important;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.48) !important;
-}
-/* Voice Recording Floating Glass Bar */
-#waRecBar {
-  background: linear-gradient(135deg, rgba(17,32,38,0.96), rgba(11,22,27,0.96)) !important;
-  border: 1px solid rgba(0,212,164,0.38) !important;
-  border-radius: 999px !important;
-  box-shadow: 0 10px 28px rgba(0,0,0,0.45) !important;
-}
-
 </style>
       </head><body><h1>${title}</h1><div>${body}</div></body></html>`);
     w.document.close();
