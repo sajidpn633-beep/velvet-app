@@ -3961,6 +3961,195 @@
 }
 .wa-ob-trust { margin-top: 12px; font-size: 0.68rem; color: #64748b; font-weight: 600; letter-spacing: 0.02em; }
 
+
+/* === VELVET V18: WHATSAPP PREMIUM DARK MODE, CUSTOM VOICE NOTE PLAYER & GLOWING ICONS === */
+.wa-msg .wa-sender { display: none !important; }
+
+/* Subtle glowing camera badge on Profile DP button */
+.wa-my-dp-btn .wa-dp-cam-dot {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00e5a0, #00a884);
+  color: #051614;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #0b141a;
+  box-shadow: 0 0 8px rgba(0, 229, 160, 0.7);
+  pointer-events: none;
+}
+
+/* Fix ugly white square box around composer Emoji toggle & glow up ALL composer icons */
+#waEmojiToggle,
+.wa-compose-icon,
+.wa-pill-btn {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 6px !important;
+  margin: 0 !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #6ee7b7 !important;
+  filter: drop-shadow(0 0 5px rgba(52, 211, 153, 0.35));
+  transition: transform 0.16s ease, color 0.16s ease, filter 0.16s ease !important;
+  cursor: pointer;
+}
+#waEmojiToggle:hover, #waEmojiToggle:active,
+.wa-pill-btn:hover, .wa-pill-btn:active {
+  color: #a7f3d0 !important;
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 9px rgba(52, 211, 153, 0.75)) !important;
+}
+.wa-pill-wrap {
+  background: linear-gradient(180deg, rgba(22, 34, 42, 0.96), rgba(16, 26, 33, 0.98)) !important;
+  border: 1px solid rgba(52, 211, 153, 0.22) !important;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+  border-radius: 999px !important;
+  padding: 2px 6px !important;
+  gap: 2px !important;
+}
+.wa-fab-btn {
+  background: linear-gradient(135deg, #00e5a0 0%, #00a884 100%) !important;
+  color: #05201a !important;
+  box-shadow: 0 4px 16px rgba(0, 218, 160, 0.42), 0 0 0 1px rgba(255,255,255,0.12) inset !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+.wa-fab-btn:hover, .wa-fab-btn:active {
+  transform: scale(1.07);
+  box-shadow: 0 6px 22px rgba(0, 229, 160, 0.65) !important;
+}
+
+/* Custom WhatsApp Voice Note Player */
+.wa-vn-player {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 215px;
+  max-width: 260px;
+  padding: 6px 8px 4px 4px;
+  border-radius: 12px;
+}
+.wa-vn-play {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #00e5a0, #00a884);
+  color: #05201a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(0, 229, 160, 0.42);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.wa-vn-player.me .wa-vn-play {
+  background: rgba(255, 255, 255, 0.92);
+  color: #044c3d;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+.wa-vn-play:hover, .wa-vn-play:active { transform: scale(1.08); }
+.wa-vn-mid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.wa-vn-wave {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  cursor: pointer;
+}
+.wa-vn-wave span {
+  flex: 1;
+  min-width: 2.5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.28);
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+.wa-vn-wave span.played {
+  background: #53bdeb;
+  box-shadow: 0 0 6px rgba(83, 189, 235, 0.5);
+}
+.wa-vn-player.me .wa-vn-wave span.played {
+  background: #a7f3d0;
+  box-shadow: 0 0 6px rgba(167, 243, 208, 0.55);
+}
+.wa-vn-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: rgba(233, 237, 239, 0.72);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Premium WhatsApp 2026 Bubble & Wallpaper Polish */
+.wa-stream {
+  background-color: #0b141a !important;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(0, 168, 132, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(251, 191, 36, 0.05) 0%, transparent 45%),
+    radial-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 100% 100%, 24px 24px !important;
+}
+.wa-msg.me {
+  background: linear-gradient(135deg, #006b57 0%, #005c4b 100%) !important;
+  border: 1px solid rgba(52, 211, 153, 0.18) !important;
+  border-radius: 14px 4px 14px 14px !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28) !important;
+}
+.wa-msg.them {
+  background: linear-gradient(135deg, #202c33 0%, #1a252c 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 4px 14px 14px 14px !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28) !important;
+}
+.wa-ticks.read {
+  color: #53bdeb !important;
+  filter: drop-shadow(0 0 4px rgba(83, 189, 235, 0.55));
+}
+.wa-req-dec {
+  padding: 5px 10px !important;
+  font-size: 0.72rem !important;
+  border-radius: 8px !important;
+  background: rgba(239, 68, 68, 0.16) !important;
+  color: #fca5a5 !important;
+  border: 1px solid rgba(239, 68, 68, 0.35) !important;
+}
+.wa-req-acc {
+  padding: 5px 11px !important;
+  font-size: 0.72rem !important;
+  border-radius: 8px !important;
+  background: linear-gradient(135deg, #00e5a0, #00a884) !important;
+  color: #042019 !important;
+  border: none !important;
+  font-weight: 700 !important;
+}
+.wa-emoji-bar {
+  background: rgba(17, 27, 33, 0.94) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(52, 211, 153, 0.2) !important;
+  border-radius: 999px !important;
+  margin: 4px 10px 6px !important;
+  padding: 6px 10px !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45) !important;
+}
 </style>
 </head>
 <body>
@@ -4403,9 +4592,9 @@
       <div class="wa-view active" id="waListView">
         <div class="wa-list-head">
           <div class="wa-list-top">
-            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v17</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
+            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v18</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
             <div style="display:flex;gap:6px;align-items:center;">
-              <button type="button" class="wa-my-dp-btn" id="waProfileBtn" title="My Profile &amp; Photo" aria-label="My Profile &amp; Photo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+              <button type="button" class="wa-my-dp-btn" id="waProfileBtn" title="Change Profile Photo (DP)" aria-label="Change Profile Photo (DP)" style="position:relative;overflow:visible;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="wa-dp-cam-dot" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span></button>
               <button type="button" class="wa-new-dm-btn" id="waNewDmBtn">+ New Chat</button>
             </div>
           </div>
@@ -6738,12 +6927,7 @@
       const box = document.createElement('div');
       box.className = 'wa-msg ' + (isMe ? 'me' : 'them');
 
-      if (!isMe) {
-        const s = document.createElement('div');
-        s.className = 'wa-sender';
-        s.textContent = m.sender || 'Partner';
-        box.appendChild(s);
-      }
+      /* V18: WhatsApp 1-on-1 chats never repeat sender name inside bubbles */
       if (m.replyPreview) {
         const rq = document.createElement('div');
         rq.className = 'wa-reply-quote';
@@ -6766,11 +6950,94 @@
           box.appendChild(im);
         }
         if (m.audio) {
-          const au = document.createElement('audio');
-          au.className = 'wa-audio';
-          au.controls = true;
-          au.src = m.audio;
-          box.appendChild(au);
+          const vn = document.createElement('div');
+          vn.className = 'wa-vn-player ' + (isMe ? 'me' : 'them');
+          const playBtn = document.createElement('button');
+          playBtn.type = 'button';
+          playBtn.className = 'wa-vn-play';
+          playBtn.setAttribute('aria-label', 'Play voice note');
+          const playSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+          const pauseSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+          playBtn.innerHTML = playSvg;
+          const waveWrap = document.createElement('div');
+          waveWrap.className = 'wa-vn-wave';
+          const bars = [];
+          const pattern = [34, 62, 48, 86, 56, 94, 42, 74, 88, 52, 68, 96, 46, 78, 60, 84, 40, 72, 90, 50, 64, 44, 58, 36];
+          for (let bi = 0; bi < pattern.length; bi++) {
+            const b = document.createElement('span');
+            b.style.height = pattern[bi] + '%';
+            waveWrap.appendChild(b);
+            bars.push(b);
+          }
+          const infoRow = document.createElement('div');
+          infoRow.className = 'wa-vn-info';
+          const durEl = document.createElement('span');
+          durEl.className = 'wa-vn-dur';
+          durEl.textContent = '0:00';
+          infoRow.appendChild(durEl);
+          const midCol = document.createElement('div');
+          midCol.className = 'wa-vn-mid';
+          midCol.appendChild(waveWrap);
+          midCol.appendChild(infoRow);
+          const aud = document.createElement('audio');
+          aud.preload = 'metadata';
+          aud.src = m.audio;
+          aud.style.display = 'none';
+          const fmtSec = (s) => {
+            if (!isFinite(s) || s < 0) return '0:00';
+            const mm = Math.floor(s / 60);
+            const ss = Math.floor(s % 60);
+            return mm + ':' + (ss < 10 ? '0' : '') + ss;
+          };
+          aud.addEventListener('loadedmetadata', () => {
+            if (isFinite(aud.duration) && aud.duration > 0) durEl.textContent = fmtSec(aud.duration);
+          });
+          aud.addEventListener('timeupdate', () => {
+            const pct = (aud.duration && isFinite(aud.duration)) ? Math.min(1, aud.currentTime / aud.duration) : 0;
+            const cut = Math.floor(pct * bars.length);
+            bars.forEach((b, idx) => b.classList.toggle('played', idx <= cut && pct > 0));
+            durEl.textContent = fmtSec(aud.currentTime);
+          });
+          aud.addEventListener('ended', () => {
+            playBtn.innerHTML = playSvg;
+            vn.classList.remove('playing');
+            bars.forEach(b => b.classList.remove('played'));
+            if (isFinite(aud.duration) && aud.duration > 0) durEl.textContent = fmtSec(aud.duration);
+          });
+          playBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            if (aud.paused) {
+              document.querySelectorAll('.wa-vn-player audio').forEach(other => {
+                if (other !== aud && !other.paused) {
+                  other.pause();
+                  const pWrap = other.closest('.wa-vn-player');
+                  if (pWrap) {
+                    pWrap.classList.remove('playing');
+                    const pb = pWrap.querySelector('.wa-vn-play');
+                    if (pb) pb.innerHTML = playSvg;
+                  }
+                }
+              });
+              aud.play().catch(() => {});
+              playBtn.innerHTML = pauseSvg;
+              vn.classList.add('playing');
+            } else {
+              aud.pause();
+              playBtn.innerHTML = playSvg;
+              vn.classList.remove('playing');
+            }
+          });
+          waveWrap.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            if (!aud.duration || !isFinite(aud.duration)) return;
+            const r = waveWrap.getBoundingClientRect();
+            const frac = Math.max(0, Math.min(1, (ev.clientX - r.left) / (r.width || 1)));
+            aud.currentTime = frac * aud.duration;
+          });
+          vn.appendChild(playBtn);
+          vn.appendChild(midCol);
+          vn.appendChild(aud);
+          box.appendChild(vn);
         }
         if (m.text) {
           const tx = document.createElement('div');
@@ -7250,14 +7517,14 @@
       const freshOnline = peer.online && (Date.now() - (peer.lastSeen || 0) < 45000);
       if (peer.typing && freshOnline) {
         waDot.classList.add('cloud');
-        waStatusText.textContent = `${peer.name || 'Partner'} is typing…`;
+        waStatusText.textContent = 'typing…';
       } else if (freshOnline) {
         waDot.classList.add('cloud');
-        waStatusText.textContent = `${peer.name || 'Partner'} • Online`;
+        waStatusText.textContent = 'online';
       } else {
         waDot.classList.remove('cloud');
         const ls = peer.lastSeen ? waFmtTime(peer.lastSeen) : '';
-        waStatusText.textContent = `${peer.name || 'Partner'} • Last seen ${ls}`;
+        waStatusText.textContent = ls ? `last seen ${ls}` : 'offline';
       }
     });
 
@@ -7769,7 +8036,11 @@
       if (!u || !u.handle || u.handle === waHandle) return false;
       const pr = _pmap[waPairRoom(waHandle, u.handle)];
       if (pr && (pr.friendStatus === 'accepted' || pr.lastText)) return true;
-      if (q && q.length >= 2) return (u.handle || '').toLowerCase() === q || (u.handle || '').toLowerCase().includes(q);
+      if (q && q.length >= 2) {
+        const uh = (u.handle || '').toLowerCase();
+        const un = (u.name || '').toLowerCase();
+        return uh === q || uh.includes(q) || un.includes(q);
+      }
       return false;
     };
     const others = waDirectory
@@ -7796,7 +8067,40 @@
           <div class="wa-row-sub">@${u.handle} • Tap to chat privately</div>
         </div>`;
       row.querySelector('.wa-row-name').textContent = u.name || u.handle;
-      row.addEventListener('click', () => waOpenPrivateChat(u.handle, u.name || u.handle));
+      const _prRow = _pmap[waPairRoom(waHandle, u.handle)];
+      const _isFriend = !!(_prRow && (_prRow.friendStatus === 'accepted' || _prRow.lastText));
+      if (!_isFriend && q) {
+        const _actBtn = document.createElement('button');
+        _actBtn.type = 'button';
+        if (_prRow && _prRow.friendStatus === 'pending' && _prRow.friendFrom === waHandle) {
+          _actBtn.className = 'wa-req-cancel';
+          _actBtn.textContent = 'Requested';
+          _actBtn.addEventListener('click', (ev) => { ev.stopPropagation(); waCancelFriendRequest(_prRow.room, u.handle); });
+        } else if (_prRow && _prRow.friendStatus === 'pending' && _prRow.friendTo === waHandle) {
+          _actBtn.className = 'wa-req-acc';
+          _actBtn.textContent = '✓ Accept';
+          _actBtn.addEventListener('click', (ev) => { ev.stopPropagation(); _actBtn.disabled = true; waRespondFriendRequest(_prRow.room, u.handle, u.name || u.handle, true); });
+        } else {
+          _actBtn.className = 'wa-req-acc';
+          _actBtn.textContent = '+ Add Friend';
+          _actBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            _actBtn.disabled = true;
+            _actBtn.textContent = 'Sending…';
+            waSendFriendRequest(u.handle, u.name || u.handle).then(res => {
+              if (!res.ok) { _actBtn.disabled = false; _actBtn.textContent = '+ Add Friend'; if (typeof showToast === 'function') showToast(res.error || 'Could not send request'); return; }
+              _actBtn.textContent = 'Requested';
+              if (typeof showToast === 'function') showToast(res.msg || 'Friend request sent!');
+            });
+          });
+        }
+        const _topR = row.querySelector('.wa-row-top');
+        if (_topR) _topR.appendChild(_actBtn);
+        row.querySelector('.wa-row-sub').textContent = '@' + u.handle + ' • Send friend request to chat';
+        row.addEventListener('click', () => { _actBtn.click(); });
+      } else {
+        row.addEventListener('click', () => waOpenPrivateChat(u.handle, u.name || u.handle));
+      }
       waChatList.appendChild(row);
     });
   }
@@ -8300,8 +8604,8 @@
         acc.type = 'button'; acc.className = 'wa-req-acc'; acc.textContent = '✓ Accept';
         acc.addEventListener('click', () => { acc.disabled = true; acc.textContent = '…'; waRespondFriendRequest(req.room, req.friendFrom, nm, true); });
         const dec = document.createElement('button');
-        dec.type = 'button'; dec.className = 'wa-req-dec'; dec.textContent = '✕';
-        dec.title = 'Decline';
+        dec.type = 'button'; dec.className = 'wa-req-dec'; dec.textContent = 'Delete';
+        dec.title = 'Delete request';
         dec.addEventListener('click', () => { dec.disabled = true; waRespondFriendRequest(req.room, req.friendFrom, nm, false); });
         btns.appendChild(acc); btns.appendChild(dec);
         box.appendChild(item);
@@ -8317,7 +8621,7 @@
         if (!u || !u.handle || u.handle === waHandle) return false;
         const pr = _pmap2[waPairRoom(waHandle, u.handle)];
         if (pr && (pr.friendStatus === 'accepted' || pr.lastText)) return true;
-        if (q && q.length >= 2) return (u.handle || '').toLowerCase().includes(q);
+        if (q && q.length >= 2) return (u.handle || '').toLowerCase().includes(q) || (u.name || '').toLowerCase().includes(q);
         return false;
       })
       .sort((a, b) => {
