@@ -4865,6 +4865,48 @@ body > footer {
   border-radius: 12px; padding: 10px 12px; font-size: 0.84rem;
 }
 .v32-file-meta { font-size: 0.7rem; color: #8696a0; margin-top: 2px; }
+
+/* V33: Luxury Glassmorphic Welcome Login Gate */
+#velvetWelcomeGate {
+  background: radial-gradient(circle at 18% 12%, rgba(16,185,129,0.28), transparent 46%),
+              radial-gradient(circle at 82% 88%, rgba(245,158,11,0.24), transparent 46%),
+              radial-gradient(circle at 50% 50%, rgba(56,189,248,0.08), transparent 60%),
+              #05080c !important;
+  animation: v33BgPulse 9s ease-in-out infinite alternate;
+}
+@keyframes v33BgPulse {
+  0% { filter: saturate(1); }
+  100% { filter: saturate(1.18); }
+}
+.vwg-card {
+  background: linear-gradient(155deg, rgba(16,28,34,0.92), rgba(9,14,19,0.96)) !important;
+  border: 1px solid rgba(52,211,153,0.42) !important;
+  border-radius: 26px !important;
+  padding: 28px 22px 24px !important;
+  box-shadow: 0 28px 75px rgba(0,0,0,0.72), 0 0 38px rgba(16,185,129,0.16), inset 0 1px 0 rgba(255,255,255,0.08) !important;
+  backdrop-filter: blur(20px);
+}
+.vwg-brand {
+  font-size: 1.75rem !important;
+  text-shadow: 0 0 22px rgba(251,191,36,0.28);
+}
+#vwgSendBtn {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  box-shadow: 0 8px 24px rgba(16,185,129,0.32) !important;
+  border-radius: 13px !important;
+  font-weight: 800 !important;
+}
+#vwgVerifyBtn {
+  background: linear-gradient(135deg, #34d399, #22c55e) !important;
+  box-shadow: 0 8px 24px rgba(34,197,94,0.35) !important;
+  border-radius: 13px !important;
+}
+#vwgOtpCode {
+  background: rgba(7,12,16,0.9) !important;
+  border: 1.5px solid rgba(52,211,153,0.48) !important;
+  border-radius: 14px !important;
+  color: #6ee7b7 !important;
+}
 </style>
 </head>
 <body>
@@ -5329,7 +5371,7 @@ body > footer {
       <div class="wa-view active" id="waListView">
         <div class="wa-list-head">
           <div class="wa-list-top">
-            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v32</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
+            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v33</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
             <div style="display:flex;gap:6px;align-items:center;">
               <button type="button" class="wa-my-dp-btn" id="waProfileBtn" title="Change Profile Photo (DP)" aria-label="Change Profile Photo (DP)" style="position:relative;overflow:visible;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="wa-dp-cam-dot" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span></button>
               <button type="button" class="wa-new-dm-btn" id="waNewDmBtn">+ New Chat</button>
@@ -11539,11 +11581,24 @@ body > footer {
       }
       vwgToken = d.token;
       const box = document.getElementById('vwgOtpBox'); if (box) box.style.display = 'flex';
-      if (msg) msg.textContent = 'Code sent to ' + email + '! (Inbox ya Spam check karein.)';
+      const via = d.provider === 'gmail' ? 'Gmail SMTP' : (d.provider === 'brevo' ? 'Brevo' : 'Server');
+      if (msg) msg.textContent = 'Code sent via ' + via + ' to ' + email + '!';
+      let left = 60;
+      const origTxt = 'Send 6-Digit OTP Code';
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Resend in ' + left + 's';
+        if (window._v33Timer) clearInterval(window._v33Timer);
+        window._v33Timer = setInterval(() => {
+          left--;
+          if (left <= 0) { clearInterval(window._v33Timer); btn.disabled = false; btn.textContent = origTxt; }
+          else { btn.textContent = 'Resend in ' + left + 's'; }
+        }, 1000);
+      }
     } catch {
       if (msg) msg.textContent = 'Network error — dobara try karein.';
     } finally {
-      if (btn) btn.disabled = false;
+      if (btn && !String(btn.textContent||'').startsWith('Resend in')) btn.disabled = false;
     }
   });
 
