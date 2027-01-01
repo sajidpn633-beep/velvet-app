@@ -1,4 +1,4 @@
-const CACHE_NAME = 'velvet-app-v33';
+const CACHE_NAME = 'velvet-app-v36';
 const SHELL = ['/', '/index.html', '/manifest.json'];
 
 self.addEventListener('install', (event) => {

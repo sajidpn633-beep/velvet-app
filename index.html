@@ -4907,6 +4907,51 @@ body > footer {
   border-radius: 14px !important;
   color: #6ee7b7 !important;
 }
+
+/* V36 Final: Admin Panel + AI Reply / Translate + Search + Welcome Install */
+#v36AdminTab { display: none; }
+#v36AdminTab.admin-on { display: inline-flex; }
+.v36-stat-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px; margin-bottom: 14px;
+}
+.v36-stat-box {
+  background: #111b21; border: 1px solid rgba(52,211,153,0.22);
+  border-radius: 12px; padding: 12px; text-align: center;
+}
+.v36-stat-box strong { display: block; font-size: 1.05rem; color: #6ee7b7; }
+.v36-stat-box span { font-size: 0.72rem; color: #94a3b8; }
+.v36-ai-strip {
+  display: flex; gap: 6px; align-items: center; padding: 4px 10px 0;
+  flex-wrap: nowrap; overflow-x: auto;
+}
+.v36-ai-chip {
+  background: rgba(16,185,129,0.14); border: 1px solid rgba(52,211,153,0.34);
+  color: #a7f3d0; border-radius: 999px; padding: 4px 10px;
+  font-size: 0.68rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.v36-ai-chip:hover { background: rgba(16,185,129,0.26); }
+#v36ChatSearchBar {
+  display: none; gap: 6px; align-items: center;
+  padding: 6px 10px; background: #0f171d; border-bottom: 1px solid rgba(52,211,153,0.2);
+}
+#v36ChatSearchBar.open { display: flex; }
+#v36ChatSearchInp {
+  flex: 1; background: #111b21; color: #e9edef; border: 1px solid rgba(52,211,153,0.28);
+  border-radius: 10px; padding: 6px 10px; font-size: 0.8rem; outline: none;
+}
+#v36GlobalBanner {
+  display: none; background: linear-gradient(90deg, rgba(16,185,129,0.22), rgba(245,158,11,0.22));
+  border: 1px solid rgba(52,211,153,0.38); color: #f8fafc;
+  padding: 8px 14px; font-size: 0.78rem; font-weight: 600;
+  text-align: center; border-radius: 12px; margin: 0 auto 12px; max-width: 760px;
+}
+#v36GlobalBanner.show { display: block; }
+#vwgInstallBtn {
+  width: 100%; margin-top: 8px; padding: 9px; border-radius: 12px;
+  background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.42);
+  color: #fde68a; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+}
 </style>
 </head>
 <body>
@@ -4964,10 +5009,12 @@ body > footer {
     <button class="hub-tab" type="button" data-tab="toolsPane">🧰 Free Tools</button>
     <button class="hub-tab" type="button" data-tab="vaultPane">☁️ Cloud Vault</button>
     <button class="hub-tab" type="button" data-tab="supportPane">💌 Support</button>
+    <button class="hub-tab" type="button" data-tab="adminPane" id="v36AdminTab">🛡️ Admin</button>
   </div>
 </div>
 
 <main id="top" class="wrap">
+  <div id="v36GlobalBanner"></div>
   <div id="homePane" class="tab-pane active">
   <div class="top-pills-bar">
     <div class="live-strip"><span class="live-dot"></span><span id="liveGreet">Welcome</span><span class="live-clock" id="liveClock">--:--:--</span></div>
@@ -5371,7 +5418,7 @@ body > footer {
       <div class="wa-view active" id="waListView">
         <div class="wa-list-head">
           <div class="wa-list-top">
-            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v33</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
+            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v36</span> <span class="wa-me-tag" id="waMyTag">setup</span> <button type="button" id="waV35HdrInviteBtn" title="Copy Invite Link" style="background:rgba(16,185,129,0.16);border:1px solid rgba(52,211,153,0.42);color:#6ee7b7;border-radius:999px;padding:2px 8px;font-size:0.65rem;font-weight:700;cursor:pointer;margin-left:4px;">🔗 Invite</button></div>
             <div style="display:flex;gap:6px;align-items:center;">
               <button type="button" class="wa-my-dp-btn" id="waProfileBtn" title="Change Profile Photo (DP)" aria-label="Change Profile Photo (DP)" style="position:relative;overflow:visible;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="wa-dp-cam-dot" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span></button>
               <button type="button" class="wa-new-dm-btn" id="waNewDmBtn">+ New Chat</button>
@@ -5562,6 +5609,17 @@ body > footer {
       <div class="wa-rec-bar" id="waRecBar"><span class="wa-rec-dot"></span><span class="wa-rec-time" id="waRecTime">00:00</span><div class="wa-rec-waves"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><button type="button" class="wa-rec-cancel" id="waRecCancelBtn" title="Cancel">🗑</button><button type="button" class="wa-rec-send" id="waRecSendBtn" title="Send Voice Note">➤</button></div>
       <div class="wa-blocked-banner" id="waBlockedBanner"><span id="waBlockedText">You blocked this user.</span><button type="button" id="waUnblockInlineBtn">Unblock</button></div>
       <button type="button" class="wa-v25-scroll-down" id="waScrollDownBtn" title="Scroll to bottom" aria-label="Scroll to bottom"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+      
+      <div id="v36ChatSearchBar">
+        <input type="text" id="v36ChatSearchInp" placeholder="Search messages in this chat…" />
+        <button type="button" id="v36ChatSearchClose" class="wa-v20-mini-btn" style="padding:4px 8px;">✕</button>
+      </div>
+      <div class="v36-ai-strip">
+        <button type="button" class="v36-ai-chip" id="v36AiReplyBtn">✨ AI Reply</button>
+        <button type="button" class="v36-ai-chip" id="v36TranslateBtn">🌐 EN ↔ UR</button>
+        <button type="button" class="v36-ai-chip" id="v36SearchToggleBtn">🔍 Search</button>
+        <button type="button" class="v36-ai-chip" id="v36DisappearBtn">⏱ Off</button>
+      </div>
       <form class="wa-composer" id="waForm">
         <input type="file" id="waPhotoInput" accept="image/*" hidden />
         <div class="wa-pill-wrap">
@@ -5582,6 +5640,8 @@ body > footer {
           </div>
     </div>
 
+
+  </div> <!-- close #chatPane -->
 
   <!-- V32: Top-Level Google Drive-Style Cloud Vault Pane -->
   <div id="vaultPane" class="tab-pane">
@@ -5626,6 +5686,40 @@ body > footer {
           <button type="button" id="v32SupSendBtn" class="wa-prof-save-btn" style="flex:1;padding:10px 16px;">Send Email ↗</button>
           <button type="button" id="v32SupCopyBtn" class="wa-v20-mini-btn" style="padding:10px 14px;">Copy Email</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- V36 Final: Hidden Admin Panel (ONLY visible for sajidkhanyt77@gmail.com) -->
+  <div id="adminPane" class="tab-pane">
+    <div class="v32-pane-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;font-size:1.25rem;color:#f8fafc;">🛡️ Velvet Admin Panel</h2>
+          <p style="margin:2px 0 0;font-size:0.76rem;color:#8696a0;">Sirf <strong>sajidkhanyt77@gmail.com</strong> ke liye unlocked.</p>
+        </div>
+        <button type="button" id="v36AdminRefresh" class="wa-v20-mini-btn" style="padding:7px 12px;">↻ Check Health</button>
+      </div>
+      <div class="v36-stat-grid">
+        <div class="v36-stat-box"><strong id="v36StOtp">…</strong><span>Gmail OTP SMTP</span></div>
+        <div class="v36-stat-box"><strong id="v36StAi">…</strong><span>Gemini AI Proxy</span></div>
+        <div class="v36-stat-box"><strong id="v36StVault">…</strong><span>Supabase Vault</span></div>
+        <div class="v36-stat-box"><strong id="v36StFiles">…</strong><span>Public Files</span></div>
+      </div>
+      <div style="background:#111b21;border:1px solid rgba(52,211,153,0.2);border-radius:12px;padding:12px;margin-bottom:12px;">
+        <div style="font-size:0.82rem;font-weight:700;margin-bottom:6px;">📢 Announcement Banner (is device)</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input type="text" id="v36BannerInp" class="wa-prof-input" maxlength="140" placeholder="Announcement message likhein…" style="flex:1;padding:8px 10px;font-size:0.82rem;" />
+          <button type="button" id="v36BannerSave" class="wa-prof-save-btn" style="width:auto;padding:8px 14px;">Set</button>
+          <button type="button" id="v36BannerClear" class="wa-v20-mini-btn danger" style="padding:8px 12px;">Clear</button>
+        </div>
+      </div>
+      <div style="background:#111b21;border:1px solid rgba(251,191,36,0.25);border-radius:12px;padding:12px;font-size:0.78rem;color:#cbd5e1;">
+        <strong style="color:#fde68a;">🔒 Security Checklist (Jab waqt mile):</strong>
+        <ul style="margin:6px 0 0;padding-left:18px;line-height:1.6;">
+          <li>Purana Brevo API key &amp; Gmail App Password rotate karein (jo pehle screenshots mein aaye thay).</li>
+          <li>Public Store Room moderation ke liye <strong>☁️ Cloud Vault → Public Store Room</strong> open karein — Admin har file delete kar sakta hai.</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -5720,17 +5814,21 @@ body > footer {
 <div class="modal-backdrop" id="waSetupModal">
   <div class="modal-card">
     <button class="modal-close" id="waSetupClose" type="button" aria-label="Close">×</button>
-    <h3 class="modal-title">💬 S&amp;M Chat Setup</h3>
-    <p class="modal-sub">Apna naam, private Room Code, aur (2 phones live sync ke liye) free Firebase config JSON paste karein.</p>
+    <h3 class="modal-title">💬 Join Private Room</h3>
+    <p class="modal-sub">Velvet Cloud pehle se connected hai ✅ — bas apna naam aur private <strong>Room Code</strong> enter kar ke join karein.</p>
     <form id="waSetupForm">
-      <input class="modal-input" id="waNameInput" type="text" placeholder="Your name (e.g., Sajid or M)" required />
-      <input class="modal-input" id="waRoomInput" type="text" placeholder="Room code (e.g., sm-love-room)" required />
-      <textarea class="tool-textarea" id="waFirebaseInput" style="min-height:110px;font-family:monospace;font-size:0.75rem;margin-bottom:8px;" placeholder='Optional Firebase JSON config:
+      <input class="modal-input" id="waNameInput" type="text" placeholder="Aapka chatting name (e.g., Sajid)" required />
+      <input class="modal-input" id="waRoomInput" type="text" placeholder="Private Room Code (e.g., 7860)" required />
+      <textarea class="tool-textarea" id="waFirebaseInput" style="display:none;min-height:110px;font-family:monospace;font-size:0.75rem;margin-bottom:8px;" placeholder='Optional Firebase JSON config:
 {"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
       <div class="modal-err" id="waSetupMsg" style="color:var(--muted);"></div>
       <div style="display:flex;gap:8px;margin-top:8px;">
-        <button type="submit" class="btn btn-accent" style="flex:1;padding:10px;">Save &amp; Connect</button>
-        <button type="button" class="btn" id="waClearCloudBtn" style="padding:10px;">Local Mode</button>
+        <button type="submit" class="btn btn-accent" style="flex:1;padding:11px;font-weight:800;">Join Room →</button>
+        <button type="button" class="btn" id="waClearCloudBtn" style="display:none;padding:10px;">Local Mode</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button type="button" class="btn" id="waV35CopyLinkBtn" style="flex:1;padding:9px;font-size:0.78rem;border-color:rgba(52,211,153,0.45);color:#6ee7b7;">🔗 Copy Invite Link</button>
+        <button type="button" class="btn" id="waV35ShareLinkBtn" style="flex:1;padding:9px;font-size:0.78rem;border-color:rgba(251,191,36,0.45);color:#fde68a;">📤 Share Invite</button>
       </div>
     </form>
   </div>
@@ -11488,6 +11586,7 @@ body > footer {
       </div>
       <div id="vwgMsg" style="font-size:0.76rem;color:#6ee7b7;min-height:16px;text-align:center;"></div>
       <p style="font-size:0.68rem;color:#64748b;text-align:center;margin:2px 0 0;">Code Inbox mein na mile toh <strong>Spam</strong> folder check karein.</p>
+      <button type="button" id="vwgInstallBtn">📲 Install Velvet App (Home Screen)</button>
     </div>
   </div>
 </div>
@@ -11691,6 +11790,21 @@ body > footer {
         del.type = 'button'; del.textContent = 'Delete';
         del.className = 'wa-v20-mini-btn danger';
         del.style.cssText = 'padding:5px 9px;font-size:0.72rem;';
+        const isAdminUser = owner === 'sajidkhanyt77_gmail.com';
+        const isMyFile = (vaultMode === 'private') || !it.owner || it.owner === owner || isAdminUser;
+        if (vaultMode === 'public' && !isMyFile) {
+          const rep = document.createElement('button');
+          rep.type = 'button'; rep.textContent = 'Report';
+          rep.className = 'wa-v20-mini-btn';
+          rep.style.cssText = 'padding:5px 8px;font-size:0.7rem;color:#fde68a;';
+          rep.onclick = () => {
+            const subj = encodeURIComponent('[Velvet Report File] ' + (it.displayName || it.name));
+            const bd = encodeURIComponent('Please review this Public Store Room file:\nFile: ' + it.path + '\nReported by: ' + owner);
+            window.location.href = 'mailto:sajidkhanyt77@gmail.com?subject=' + subj + '&body=' + bd;
+          };
+          btns.appendChild(rep);
+        }
+        if (!isMyFile) del.style.display = 'none';
         del.onclick = async () => {
           if (msg) msg.textContent = 'Deleting…';
           const dr = await fetch(VAULT_API, {
@@ -11783,6 +11897,295 @@ body > footer {
 
   // Init Welcome Gate on page open
   updateGateAndHeader();
+})();
+</script>
+
+<script>
+(function(){
+  function cleanRoom(raw) {
+    return String(raw || '').trim().replace(/[^a-zA-Z0-9_-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+  }
+  function getActiveRoom() {
+    const inp = document.getElementById('waRoomInput');
+    const fromInp = cleanRoom(inp && inp.value);
+    const fromStore = cleanRoom((function(){ try { return localStorage.getItem('sm_wa_room'); } catch { return ''; } })());
+    return fromInp || fromStore || 'sm-love-room';
+  }
+  function buildInviteUrl(room) {
+    const code = cleanRoom(room) || 'sm-love-room';
+    return location.origin + location.pathname + '?room=' + encodeURIComponent(code);
+  }
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;left:-9999px;top:-9999px;opacity:0;';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch { return false; }
+  }
+  function notify(msg) {
+    if (typeof showToast === 'function') { showToast(msg); }
+    else { alert(msg); }
+  }
+  async function copyInvite(room) {
+    const code = cleanRoom(room) || getActiveRoom();
+    const url = buildInviteUrl(code);
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else if (!fallbackCopy(url)) {
+        prompt('Yeh invite link copy kar lein:', url);
+        return;
+      }
+      notify('Invite link copied! (Room: ' + code + ')');
+    } catch {
+      if (fallbackCopy(url)) notify('Invite link copied! (Room: ' + code + ')');
+      else prompt('Yeh invite link copy kar lein:', url);
+    }
+  }
+  async function shareInvite(room) {
+    const code = cleanRoom(room) || getActiveRoom();
+    const url = buildInviteUrl(code);
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Join me on Velvet Chat',
+          text: 'Mera Velvet private room join karein (Room Code: ' + code + '):',
+          url: url
+        });
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
+    copyInvite(code);
+  }
+
+  document.getElementById('waV35CopyLinkBtn')?.addEventListener('click', () => copyInvite());
+  document.getElementById('waV35ShareLinkBtn')?.addEventListener('click', () => shareInvite());
+  document.getElementById('waV35HdrInviteBtn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    copyInvite();
+  });
+
+  // Auto-detect ?room=CODE in URL & save pending room cleanly even across Welcome OTP Gate
+  try {
+    const params = new URLSearchParams(location.search);
+    const urlRoom = cleanRoom(params.get('room'));
+    if (urlRoom) {
+      localStorage.setItem('sm_pending_room', urlRoom);
+      localStorage.setItem('sm_wa_room', urlRoom);
+    }
+  } catch {}
+
+  function applyPendingRoomIfReady() {
+    try {
+      const pending = cleanRoom(localStorage.getItem('sm_pending_room'));
+      if (!pending) return;
+      const inp = document.getElementById('waRoomInput');
+      if (inp) inp.value = pending;
+      const sess = JSON.parse(localStorage.getItem('sm_v32_session') || 'null');
+      if (sess && sess.email) {
+        // User is logged in! Switch to S&M Chat automatically and clear pending flag.
+        localStorage.setItem('sm_wa_room', pending);
+        localStorage.removeItem('sm_pending_room');
+        const chatTab = document.querySelector('.hub-tab[data-tab="chatPane"]');
+        if (chatTab) chatTab.click();
+        const myName = (localStorage.getItem('sm_wa_name') || sess.name || '').trim();
+        const nameInp = document.getElementById('waNameInput');
+        if (nameInp && myName && !nameInp.value) nameInp.value = myName;
+        if (!myName) {
+          document.getElementById('waSetupModal')?.classList.add('open', 'show');
+        }
+        setTimeout(() => notify('Room "' + pending + '" ready — chatting start karein!'), 350);
+      }
+    } catch {}
+  }
+
+  // Run once on load and watch for Welcome Gate dismissal
+  setTimeout(applyPendingRoomIfReady, 250);
+  const gateEl = document.getElementById('velvetWelcomeGate');
+  if (gateEl && typeof MutationObserver !== 'undefined') {
+    const obs = new MutationObserver(() => {
+      if (!gateEl.classList.contains('open')) applyPendingRoomIfReady();
+    });
+    obs.observe(gateEl, { attributes: true, attributeFilter: ['class'] });
+  }
+})();
+</script>
+
+<script>
+(function(){
+  const ADMIN_EMAIL = 'sajidkhanyt77@gmail.com';
+
+  function getSess() {
+    try { return JSON.parse(localStorage.getItem('sm_v32_session') || 'null'); } catch { return null; }
+  }
+  function notify(m) {
+    if (typeof showToast === 'function') showToast(m); else alert(m);
+  }
+
+  // 1) Admin Tab Visibility (ONLY sajidkhanyt77@gmail.com)
+  function syncAdminVisibility() {
+    const s = getSess();
+    const isAdmin = Boolean(s && s.email && s.email.toLowerCase() === ADMIN_EMAIL);
+    const tab = document.getElementById('v36AdminTab');
+    if (tab) tab.classList.toggle('admin-on', isAdmin);
+  }
+  syncAdminVisibility();
+  const gateEl = document.getElementById('velvetWelcomeGate');
+  if (gateEl && typeof MutationObserver !== 'undefined') {
+    new MutationObserver(syncAdminVisibility).observe(gateEl, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  // 2) Admin Live Health Check
+  async function checkAdminHealth() {
+    const set = (id, txt, ok) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = txt;
+      el.style.color = ok ? '#34d399' : '#fbbf24';
+    };
+    try {
+      const r = await fetch('/.netlify/functions/otp');
+      const d = await r.json().catch(() => ({}));
+      set('v36StOtp', d.configured ? (d.provider || 'Live') : 'Off', !!d.configured);
+    } catch { set('v36StOtp', 'Error', false); }
+    try {
+      const r = await fetch('/.netlify/functions/chat');
+      const d = await r.json().catch(() => ({}));
+      set('v36StAi', d.configured ? 'Live' : 'Off', !!d.configured);
+    } catch { set('v36StAi', 'Error', false); }
+    try {
+      const r = await fetch('/.netlify/functions/vault?health=1');
+      const d = await r.json().catch(() => ({}));
+      set('v36StVault', d.configured ? 'Live' : 'Off', !!d.configured);
+    } catch { set('v36StVault', 'Error', false); }
+    try {
+      const r = await fetch('/.netlify/functions/vault?mode=public&owner=sajidkhanyt77_gmail.com');
+      const d = await r.json().catch(() => ({}));
+      set('v36StFiles', d.ok ? String((d.items || []).length) : 'Err', !!d.ok);
+    } catch { set('v36StFiles', 'Err', false); }
+  }
+  document.getElementById('v36AdminTab')?.addEventListener('click', checkAdminHealth);
+  document.getElementById('v36AdminRefresh')?.addEventListener('click', checkAdminHealth);
+
+  // 3) Announcement Banner
+  function renderBanner() {
+    const el = document.getElementById('v36GlobalBanner');
+    if (!el) return;
+    const msg = (localStorage.getItem('sm_v36_banner') || '').trim();
+    el.textContent = msg;
+    el.classList.toggle('show', !!msg);
+  }
+  renderBanner();
+  document.getElementById('v36BannerSave')?.addEventListener('click', () => {
+    const v = (document.getElementById('v36BannerInp')?.value || '').trim();
+    if (!v) return;
+    localStorage.setItem('sm_v36_banner', v);
+    renderBanner();
+    notify('Announcement updated!');
+  });
+  document.getElementById('v36BannerClear')?.addEventListener('click', () => {
+    localStorage.removeItem('sm_v36_banner');
+    const inp = document.getElementById('v36BannerInp'); if (inp) inp.value = '';
+    renderBanner();
+    notify('Announcement cleared.');
+  });
+
+  // 4) Welcome Screen Install App (PWA)
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
+  document.getElementById('vwgInstallBtn')?.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      try { await deferredPrompt.userChoice; } catch {}
+      deferredPrompt = null;
+    } else {
+      notify('Chrome menu (⋮) → "Add to Home screen" ya "Install app" dabayein!');
+    }
+  });
+
+  // 5) Chat Search Bar
+  document.getElementById('v36SearchToggleBtn')?.addEventListener('click', () => {
+    const bar = document.getElementById('v36ChatSearchBar');
+    if (!bar) return;
+    bar.classList.toggle('open');
+    if (bar.classList.contains('open')) document.getElementById('v36ChatSearchInp')?.focus();
+  });
+  document.getElementById('v36ChatSearchClose')?.addEventListener('click', () => {
+    const bar = document.getElementById('v36ChatSearchBar');
+    const inp = document.getElementById('v36ChatSearchInp');
+    if (bar) bar.classList.remove('open');
+    if (inp) inp.value = '';
+    document.querySelectorAll('#waMessages .wa-msg, #waMessages .wa-bubble-row').forEach(el => { el.style.display = ''; });
+  });
+  document.getElementById('v36ChatSearchInp')?.addEventListener('input', (e) => {
+    const q = String(e.target.value || '').trim().toLowerCase();
+    document.querySelectorAll('#waMessages .wa-msg, #waMessages .wa-bubble-row').forEach(el => {
+      if (!q) { el.style.display = ''; return; }
+      el.style.display = (el.textContent || '').toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+
+  // 6) AI Reply & EN <-> UR Translate via Gemini Proxy
+  async function askGeminiShort(prompt) {
+    const r = await fetch('/.netlify/functions/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ persona: 'concise', prompt })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.reply) throw new Error(d.error || 'AI unavailable');
+    return String(d.reply).trim();
+  }
+  function getComposeInp() {
+    return document.getElementById('waInput') || document.querySelector('.wa-compose input, .wa-compose textarea');
+  }
+  document.getElementById('v36AiReplyBtn')?.addEventListener('click', async function() {
+    const inp = getComposeInp();
+    const bubbles = Array.from(document.querySelectorAll('#waMessages .wa-msg.in, #waMessages .wa-bubble-text'));
+    const lastTxt = bubbles.length ? (bubbles[bubbles.length - 1].textContent || '').trim().slice(0, 240) : '';
+    if (!lastTxt) { notify('Pehle koi incoming message hona chahiye.'); return; }
+    const orig = this.textContent; this.textContent = '✨ …'; this.disabled = true;
+    try {
+      const reply = await askGeminiShort('Write ONE short, natural, friendly reply in Roman Urdu (max 15 words, no quotes) to this chat message: ' + lastTxt);
+      if (inp) { inp.value = reply; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.focus(); }
+    } catch { notify('AI Reply abhi busy hai.'); }
+    finally { this.textContent = orig; this.disabled = false; }
+  });
+  document.getElementById('v36TranslateBtn')?.addEventListener('click', async function() {
+    const inp = getComposeInp();
+    const txt = inp ? String(inp.value || '').trim() : '';
+    if (!txt) { notify('Pehle message box mein kuch likhein.'); return; }
+    const orig = this.textContent; this.textContent = '🌐 …'; this.disabled = true;
+    try {
+      const tr = await askGeminiShort('If this text is English translate to natural Roman Urdu; if Roman Urdu/Urdu translate to clear English. Return ONLY the translated text: ' + txt);
+      if (inp) { inp.value = tr; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.focus(); }
+    } catch { notify('Translate abhi busy hai.'); }
+    finally { this.textContent = orig; this.disabled = false; }
+  });
+
+  // 7) Disappearing Timer Setting (Off / 24h / 7d)
+  const DIS_MODES = ['Off', '24h', '7d'];
+  function getRoomKey() { return 'sm_wa_disappear_' + (localStorage.getItem('sm_wa_room') || 'default'); }
+  function renderDisBtn() {
+    const btn = document.getElementById('v36DisappearBtn');
+    const cur = localStorage.getItem(getRoomKey()) || 'Off';
+    if (btn) btn.textContent = '⏱ ' + cur;
+  }
+  renderDisBtn();
+  document.getElementById('v36DisappearBtn')?.addEventListener('click', () => {
+    const cur = localStorage.getItem(getRoomKey()) || 'Off';
+    const next = DIS_MODES[(DIS_MODES.indexOf(cur) + 1) % DIS_MODES.length];
+    localStorage.setItem(getRoomKey(), next);
+    renderDisBtn();
+    notify('Disappearing timer: ' + next);
+  });
 })();
 </script>
 </body>
