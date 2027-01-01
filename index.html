@@ -5285,7 +5285,7 @@ body > footer {
       <div class="wa-view active" id="waListView">
         <div class="wa-list-head">
           <div class="wa-list-top">
-            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v29</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
+            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v31</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
             <div style="display:flex;gap:6px;align-items:center;">
               <button type="button" class="wa-my-dp-btn" id="waProfileBtn" title="Change Profile Photo (DP)" aria-label="Change Profile Photo (DP)" style="position:relative;overflow:visible;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="wa-dp-cam-dot" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span></button>
               <button type="button" class="wa-new-dm-btn" id="waNewDmBtn">+ New Chat</button>
@@ -5364,6 +5364,18 @@ body > footer {
             <button type="button" class="wa-v20-set-row" id="waEnablePushBtn">
               <span class="wa-v20-set-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3zm-8.27 4a2 2 0 0 1-3.46 0"/></svg></span>
               <span class="wa-v20-set-txt"><strong>Background Push (FCM)</strong><small id="waPushStatusTxt">Tap to enable closed-phone alerts</small></span>
+            </button>
+            <button type="button" class="wa-v20-set-row" id="waSetVaultBtn">
+              <span class="wa-v20-set-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
+              <span class="wa-v20-set-txt"><strong>Cloud Vault (Drive)</strong><small>Supabase Cloud • Up to 50 MB files</small></span>
+            </button>
+            <button type="button" class="wa-v20-set-row" id="waSetSupportBtn">
+              <span class="wa-v20-set-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+              <span class="wa-v20-set-txt"><strong>Support &amp; Reviews</strong><small>sajidkhanyt77@gmail.com</small></span>
+            </button>
+            <button type="button" class="wa-v20-set-row" id="waSetOtpBtn">
+              <span class="wa-v20-set-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+              <span class="wa-v20-set-txt"><strong>Email OTP Login &amp; Reset</strong><small id="waOtpRowTxt">Real 6-digit email verification</small></span>
             </button>
             <button type="button" class="wa-v20-set-row" id="waSetCloudBtn">
               <span class="wa-v20-set-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span>
@@ -11273,7 +11285,7 @@ body > footer {
     try {
       const perm = silent ? Notification.permission : await Notification.requestPermission();
       if (perm !== 'granted') {
-        setStatus('Permission blocked — allow in browser');
+        setStatus('Blocked: Address bar lock icon → Permissions → Notifications → Allow');
         return '';
       }
       const reg = await navigator.serviceWorker.register('./firebase-messaging-sw.js');
@@ -11333,6 +11345,351 @@ body > footer {
   setTimeout(() => {
     if (typeof Notification !== 'undefined' && Notification.permission === 'granted') enableFcmPush(true);
   }, 4000);
+})();
+</script>
+
+<!-- V31: Real Supabase Cloud Vault (Personal Private + Public Store Room, up to 50MB) -->
+<div class="modal-backdrop" id="waVaultModal">
+  <div class="modal-card wa-v20-modal" style="max-width:420px;">
+    <button class="modal-close" id="waVaultClose" type="button" style="color:#e9edef;">×</button>
+    <h3 class="modal-title" style="color:#e9edef;margin-bottom:4px;">Velvet Cloud Vault</h3>
+    <p style="font-size:0.74rem;color:#8696a0;margin:0 0 10px;">Supabase Cloud Drive — photos, videos, PDFs, ZIPs (max 50 MB). <span id="waVaultOwnerTag" style="color:#6ee7b7;"></span></p>
+    <div style="display:flex;gap:6px;margin-bottom:10px;">
+      <button type="button" class="wa-chip active" id="waVaultTabPersonal" style="flex:1;">Personal (Private)</button>
+      <button type="button" class="wa-chip" id="waVaultTabPublic" style="flex:1;">Public Store Room</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:10px;">
+      <div style="display:flex;gap:6px;align-items:center;">
+        <label for="waVaultFile" class="wa-v20-mini-btn" style="cursor:pointer;padding:7px 11px;">+ Choose File (max 50 MB)</label>
+        <input type="file" id="waVaultFile" style="display:none;" />
+        <button type="button" id="waVaultRefreshBtn" class="wa-v20-mini-btn" style="padding:7px 10px;">↻ Refresh</button>
+      </div>
+      <div id="waVaultFileName" style="font-size:0.72rem;color:#6ee7b7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
+      <button type="button" id="waVaultUploadBtn" class="wa-prof-save-btn">Upload to Cloud</button>
+      <div id="waVaultMsg" style="font-size:0.74rem;color:#6ee7b7;min-height:15px;"></div>
+    </div>
+    <div id="waVaultList" style="max-height:245px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;"></div>
+  </div>
+</div>
+
+<!-- V31: Real 6-Digit Email OTP Login & Forgot Password (Brevo API) -->
+<div class="modal-backdrop" id="waOtpModal">
+  <div class="modal-card wa-v20-modal" style="max-width:390px;">
+    <button class="modal-close" id="waOtpClose" type="button" style="color:#e9edef;">×</button>
+    <h3 class="modal-title" style="color:#e9edef;margin-bottom:4px;">Real Email OTP Verify</h3>
+    <p style="font-size:0.74rem;color:#8696a0;margin:0 0 10px;">Apni asli email daalein — 6-digit code email par aayega. (Na mile to Spam folder check karein.)</p>
+    <div style="display:flex;gap:6px;margin-bottom:10px;">
+      <button type="button" class="wa-chip active" id="waOtpModeLogin" style="flex:1;">Email Login OTP</button>
+      <button type="button" class="wa-chip" id="waOtpModeReset" style="flex:1;">Forgot Password</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <input type="email" id="waOtpEmail" class="wa-prof-input" placeholder="you@gmail.com" style="padding:9px 11px;font-size:0.84rem;" />
+      <input type="text" id="waOtpUsername" class="wa-prof-input" maxlength="24" placeholder="Username / @handle (e.g. sajid99)" style="padding:9px 11px;font-size:0.84rem;" />
+      <button type="button" id="waOtpSendBtn" class="wa-prof-save-btn">Send 6-Digit Code</button>
+      <div id="waOtpVerifyBox" style="display:none;flex-direction:column;gap:8px;margin-top:4px;padding-top:8px;border-top:1px solid rgba(52,211,153,0.18);">
+        <input type="text" id="waOtpCode" inputmode="numeric" maxlength="6" class="wa-prof-input" placeholder="Enter 6-digit OTP code" style="padding:10px;font-size:1rem;text-align:center;letter-spacing:6px;font-weight:700;" />
+        <button type="button" id="waOtpVerifyBtn" class="wa-prof-save-btn" style="background:#25d366;color:#0b1014;">Verify OTP</button>
+      </div>
+      <div id="waOtpMsg" style="font-size:0.75rem;color:#6ee7b7;min-height:16px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- V30/V31: Support & Reviews Page (sajidkhanyt77@gmail.com) -->
+<div class="modal-backdrop" id="waSupportModal">
+  <div class="modal-card wa-v20-modal" style="max-width:390px;">
+    <button class="modal-close" id="waSupClose" type="button" style="color:#e9edef;">×</button>
+    <h3 class="modal-title" style="color:#e9edef;margin-bottom:4px;">Support &amp; Reviews</h3>
+    <p style="font-size:0.76rem;color:#8696a0;margin:0 0 10px;">Apna review, bug report, ya suggestion seedha email karein:<br/><strong style="color:#6ee7b7;">sajidkhanyt77@gmail.com</strong></p>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <select id="waSupType" class="wa-prof-input" style="padding:8px 10px;font-size:0.82rem;">
+        <option value="Bug Report">Bug Report / Problem</option>
+        <option value="Review">App Review / Feedback</option>
+        <option value="Feature Request">New Feature Request</option>
+        <option value="General Help">General Help</option>
+      </select>
+      <input type="text" id="waSupName" class="wa-prof-input" maxlength="40" placeholder="Your name" style="padding:8px 10px;font-size:0.82rem;" />
+      <textarea id="waSupMsg" rows="4" maxlength="1200" placeholder="Apni problem ya review yahan likhein…" style="width:100%;box-sizing:border-box;background:#0f1b22;color:#e9edef;border:1px solid rgba(52,211,153,0.28);border-radius:10px;padding:8px 10px;font-size:0.82rem;resize:none;"></textarea>
+      <div style="display:flex;gap:8px;">
+        <button type="button" id="waSupSendBtn" class="wa-prof-save-btn" style="flex:1;">Send Email ↗</button>
+        <button type="button" id="waSupCopyBtn" class="wa-v20-mini-btn" style="padding:0 12px;">Copy Email</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const SUPPORT_EMAIL = 'sajidkhanyt77@gmail.com';
+  const VAULT_API = '/.netlify/functions/vault';
+  const OTP_API = '/.netlify/functions/otp';
+  let vaultMode = 'personal';
+  let vaultSelectedFile = null;
+  let otpMode = 'login';
+  let otpToken = '';
+
+  function getVaultOwner() {
+    const email = (localStorage.getItem('sm_v31_verified_email') || '').trim().toLowerCase();
+    const handle = (localStorage.getItem('sm_wa_handle') || localStorage.getItem('sm_wa_name') || '').trim().toLowerCase();
+    return (email || handle || 'guest').replace(/[^a-z0-9._-]/g, '_');
+  }
+
+  function fmtSize(bytes) {
+    const n = Number(bytes || 0);
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+    return (n / 1048576).toFixed(2) + ' MB';
+  }
+
+  async function loadCloudVault() {
+    const box = document.getElementById('waVaultList');
+    const msg = document.getElementById('waVaultMsg');
+    const ownerTag = document.getElementById('waVaultOwnerTag');
+    const owner = getVaultOwner();
+    if (ownerTag) ownerTag.textContent = vaultMode === 'private' ? '(Owner: ' + owner + ')' : '(Everyone)';
+    if (!box) return;
+    box.innerHTML = '<div style="text-align:center;color:#8696a0;font-size:0.78rem;padding:16px;">Loading from cloud…</div>';
+    try {
+      const resp = await fetch(`${VAULT_API}?mode=${encodeURIComponent(vaultMode)}&owner=${encodeURIComponent(owner)}`);
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || !data.ok) {
+        box.innerHTML = `<div style="text-align:center;color:#fbbf24;font-size:0.75rem;padding:14px;">${data.error || 'Vault not configured yet. Netlify keys check karein.'}</div>`;
+        return;
+      }
+      const items = Array.isArray(data.items) ? data.items : [];
+      if (!items.length) {
+        box.innerHTML = `<div style="text-align:center;color:#8696a0;font-size:0.78rem;padding:16px;">${vaultMode === 'public' ? 'Public Store Room abhi khali hai.' : 'Personal Private Vault abhi khali hai.'}</div>`;
+        return;
+      }
+      box.innerHTML = '';
+      items.forEach(it => {
+        const card = document.createElement('div');
+        card.style.cssText = 'background:#111b21;border:1px solid rgba(52,211,153,0.2);border-radius:10px;padding:8px 10px;font-size:0.79rem;color:#e9edef;';
+        const top = document.createElement('div');
+        top.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:6px;';
+        const nm = document.createElement('strong');
+        nm.textContent = it.displayName || it.name;
+        nm.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;';
+        const btns = document.createElement('div');
+        btns.style.cssText = 'display:flex;gap:5px;';
+        if (it.url) {
+          const openBtn = document.createElement('a');
+          openBtn.href = it.url;
+          openBtn.target = '_blank';
+          openBtn.rel = 'noopener';
+          openBtn.textContent = 'Open ↗';
+          openBtn.className = 'wa-v20-mini-btn';
+          openBtn.style.cssText = 'padding:3px 7px;font-size:0.66rem;text-decoration:none;color:#6ee7b7;';
+          btns.appendChild(openBtn);
+        }
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.textContent = 'Delete';
+        delBtn.className = 'wa-v20-mini-btn danger';
+        delBtn.style.cssText = 'padding:3px 7px;font-size:0.66rem;';
+        delBtn.onclick = async () => {
+          if (msg) msg.textContent = 'Deleting…';
+          try {
+            const dr = await fetch(VAULT_API, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ action: 'delete', mode: vaultMode, owner, path: it.path })
+            });
+            const dd = await dr.json().catch(() => ({}));
+            if (!dr.ok || !dd.ok) { if (msg) msg.textContent = dd.error || 'Delete failed'; return; }
+            if (msg) msg.textContent = 'File deleted.';
+            loadCloudVault();
+          } catch { if (msg) msg.textContent = 'Network error.'; }
+        };
+        btns.appendChild(delBtn);
+        top.appendChild(nm); top.appendChild(btns); card.appendChild(top);
+        const meta = document.createElement('div');
+        meta.textContent = fmtSize(it.size) + ' • ' + new Date(it.createdAt).toLocaleString();
+        meta.style.cssText = 'font-size:0.65rem;color:#8696a0;margin-top:4px;';
+        card.appendChild(meta);
+        box.appendChild(card);
+      });
+    } catch {
+      box.innerHTML = '<div style="text-align:center;color:#fbbf24;font-size:0.76rem;padding:14px;">Cloud connect nahi ho saka — internet ya Netlify deploy check karein.</div>';
+    }
+  }
+
+  document.getElementById('waSetVaultBtn')?.addEventListener('click', () => {
+    document.getElementById('waVaultModal')?.classList.add('open', 'show');
+    loadCloudVault();
+  });
+  document.getElementById('waVaultClose')?.addEventListener('click', () => document.getElementById('waVaultModal')?.classList.remove('open', 'show'));
+  document.getElementById('waVaultRefreshBtn')?.addEventListener('click', loadCloudVault);
+  document.getElementById('waVaultTabPersonal')?.addEventListener('click', function() {
+    vaultMode = 'personal'; this.classList.add('active');
+    document.getElementById('waVaultTabPublic')?.classList.remove('active');
+    loadCloudVault();
+  });
+  document.getElementById('waVaultTabPublic')?.addEventListener('click', function() {
+    vaultMode = 'public'; this.classList.add('active');
+    document.getElementById('waVaultTabPersonal')?.classList.remove('active');
+    loadCloudVault();
+  });
+  document.getElementById('waVaultFile')?.addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    const msg = document.getElementById('waVaultMsg');
+    const nm = document.getElementById('waVaultFileName');
+    if (!f) { vaultSelectedFile = null; return; }
+    if (f.size > 50 * 1024 * 1024) {
+      vaultSelectedFile = null;
+      if (nm) nm.textContent = '';
+      if (msg) msg.textContent = 'File 50 MB se chhoti select karein.';
+      return;
+    }
+    vaultSelectedFile = f;
+    if (nm) nm.textContent = f.name + ' (' + fmtSize(f.size) + ')';
+    if (msg) msg.textContent = 'Ready to upload!';
+  });
+  document.getElementById('waVaultUploadBtn')?.addEventListener('click', async () => {
+    const msg = document.getElementById('waVaultMsg');
+    const btn = document.getElementById('waVaultUploadBtn');
+    if (!vaultSelectedFile) { if (msg) msg.textContent = 'Pehle koi file choose karein.'; return; }
+    const f = vaultSelectedFile;
+    const owner = getVaultOwner();
+    try {
+      if (btn) btn.disabled = true;
+      if (msg) msg.textContent = 'Preparing secure upload…';
+      const sr = await fetch(VAULT_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'sign-upload', mode: vaultMode, owner, fileName: f.name, contentType: f.type || 'application/octet-stream' })
+      });
+      const sd = await sr.json().catch(() => ({}));
+      if (!sr.ok || !sd.ok || !sd.uploadUrl) {
+        if (msg) msg.textContent = sd.error || 'Upload link error.';
+        return;
+      }
+      if (msg) msg.textContent = 'Uploading ' + fmtSize(f.size) + '…';
+      const ur = await fetch(sd.uploadUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': f.type || 'application/octet-stream' },
+        body: f
+      });
+      if (!ur.ok) {
+        if (msg) msg.textContent = 'Upload failed (HTTP ' + ur.status + ').';
+        return;
+      }
+      vaultSelectedFile = null;
+      const fi = document.getElementById('waVaultFile'); if (fi) fi.value = '';
+      const nm = document.getElementById('waVaultFileName'); if (nm) nm.textContent = '';
+      if (msg) msg.textContent = vaultMode === 'public' ? 'Uploaded to Public Store Room!' : 'Uploaded to Personal Private Vault!';
+      loadCloudVault();
+    } catch {
+      if (msg) msg.textContent = 'Network error during upload.';
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  });
+
+  // Real 6-Digit Email OTP Modal (Brevo)
+  function refreshOtpBadge() {
+    const el = document.getElementById('waOtpRowTxt');
+    const ve = localStorage.getItem('sm_v31_verified_email');
+    if (el) el.textContent = ve ? ('Verified: ' + ve) : 'Real 6-digit email verification';
+  }
+  refreshOtpBadge();
+
+  document.getElementById('waSetOtpBtn')?.addEventListener('click', () => {
+    const savedEmail = localStorage.getItem('sm_v31_verified_email') || '';
+    const savedUser = localStorage.getItem('sm_wa_handle') || localStorage.getItem('sm_wa_name') || '';
+    const emEl = document.getElementById('waOtpEmail');
+    const usEl = document.getElementById('waOtpUsername');
+    if (emEl && !emEl.value && savedEmail) emEl.value = savedEmail;
+    if (usEl && !usEl.value && savedUser) usEl.value = savedUser;
+    document.getElementById('waOtpModal')?.classList.add('open', 'show');
+  });
+  document.getElementById('waOtpClose')?.addEventListener('click', () => document.getElementById('waOtpModal')?.classList.remove('open', 'show'));
+  document.getElementById('waOtpModeLogin')?.addEventListener('click', function() {
+    otpMode = 'login'; this.classList.add('active');
+    document.getElementById('waOtpModeReset')?.classList.remove('active');
+  });
+  document.getElementById('waOtpModeReset')?.addEventListener('click', function() {
+    otpMode = 'reset'; this.classList.add('active');
+    document.getElementById('waOtpModeLogin')?.classList.remove('active');
+  });
+  document.getElementById('waOtpSendBtn')?.addEventListener('click', async () => {
+    const email = (document.getElementById('waOtpEmail')?.value || '').trim().toLowerCase();
+    const msg = document.getElementById('waOtpMsg');
+    const btn = document.getElementById('waOtpSendBtn');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      if (msg) msg.textContent = 'Sahi email address enter karein.';
+      return;
+    }
+    try {
+      if (btn) btn.disabled = true;
+      if (msg) msg.textContent = '6-digit code bhej rahe hain…';
+      const r = await fetch(OTP_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'send', email, purpose: otpMode })
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.ok || !d.token) {
+        if (msg) msg.textContent = d.error || 'OTP send failed.';
+        return;
+      }
+      otpToken = d.token;
+      const vb = document.getElementById('waOtpVerifyBox'); if (vb) vb.style.display = 'flex';
+      if (msg) msg.textContent = 'Code sent to ' + email + '! (Inbox ya Spam check karein.)';
+    } catch {
+      if (msg) msg.textContent = 'Network error — dobara try karein.';
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  });
+  document.getElementById('waOtpVerifyBtn')?.addEventListener('click', async () => {
+    const email = (document.getElementById('waOtpEmail')?.value || '').trim().toLowerCase();
+    const uname = (document.getElementById('waOtpUsername')?.value || '').trim().replace(/^@+/, '').slice(0, 24);
+    const otp = (document.getElementById('waOtpCode')?.value || '').replace(/\D/g, '').slice(0, 6);
+    const msg = document.getElementById('waOtpMsg');
+    const btn = document.getElementById('waOtpVerifyBtn');
+    if (otp.length !== 6) { if (msg) msg.textContent = '6-digit code enter karein.'; return; }
+    try {
+      if (btn) btn.disabled = true;
+      const r = await fetch(OTP_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'verify', email, otp, token: otpToken, purpose: otpMode })
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.ok || !d.verified) {
+        if (msg) msg.textContent = d.error || 'Galat code.';
+        return;
+      }
+      localStorage.setItem('sm_v31_verified_email', email);
+      if (uname) localStorage.setItem('sm_wa_name', uname);
+      refreshOtpBadge();
+      if (msg) msg.textContent = otpMode === 'reset'
+        ? 'Verified! Ab Sign In modal mein Forgot Password se naya password set karein.'
+        : 'Email verified successfully! Ab Cloud Vault aapke email se linked hai.';
+    } catch {
+      if (msg) msg.textContent = 'Network error.';
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  });
+
+  // Support Page (mailto:sajidkhanyt77@gmail.com)
+  document.getElementById('waSetSupportBtn')?.addEventListener('click', () => document.getElementById('waSupportModal')?.classList.add('open', 'show'));
+  document.getElementById('waSupClose')?.addEventListener('click', () => document.getElementById('waSupportModal')?.classList.remove('open', 'show'));
+  document.getElementById('waSupCopyBtn')?.addEventListener('click', () => {
+    try { navigator.clipboard.writeText(SUPPORT_EMAIL); } catch {}
+    if (typeof showToast === 'function') showToast('Email copied: ' + SUPPORT_EMAIL);
+  });
+  document.getElementById('waSupSendBtn')?.addEventListener('click', () => {
+    const tp = document.getElementById('waSupType')?.value || 'Support';
+    const nm = (document.getElementById('waSupName')?.value || '').trim() || 'Velvet User';
+    const body = (document.getElementById('waSupMsg')?.value || '').trim();
+    if (!body) { if (typeof showToast === 'function') showToast('Pehle apna message likhein'); return; }
+    const subj = encodeURIComponent('[Velvet ' + tp + '] from ' + nm);
+    const mailBody = encodeURIComponent(body + '\n\n— ' + nm);
+    window.location.href = 'mailto:' + SUPPORT_EMAIL + '?subject=' + subj + '&body=' + mailBody;
+  });
 })();
 </script>
 </body>
