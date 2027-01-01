@@ -4763,6 +4763,67 @@ body > footer {
 .beauty-glow {
   filter: brightness(1.12) contrast(0.94) saturate(1.12) drop-shadow(0 0 12px rgba(255,255,255,0.14)) !important;
 }
+
+/* === VELVET V28: WHATSAPP GREEN UNREAD BADGES, TIMESTAMPS & LIVE NOTIFICATIONS === */
+.wa-row-body { position: relative; }
+.wa-row-time.unread { color: #25d366 !important; font-weight: 700 !important; }
+.wa-v28-row-badge {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #0b141a;
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(37, 211, 102, 0.35);
+}
+.wa-v20-nav-btn { position: relative; }
+.wa-v28-nav-badge {
+  position: absolute;
+  top: 1px;
+  right: 6px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #0b141a;
+  font-size: 0.62rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.wa-v28-notif {
+  position: fixed;
+  top: -90px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10050;
+  background: linear-gradient(135deg, rgba(16, 40, 32, 0.98), rgba(11, 20, 26, 0.98));
+  border: 1px solid rgba(37, 211, 102, 0.45);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+  color: #e9edef;
+  padding: 10px 16px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 240px;
+  max-width: 90vw;
+  cursor: pointer;
+  transition: top 0.28s cubic-bezier(.22,1,.36,1);
+}
+.wa-v28-notif.show { top: 14px; }
+.wa-v28-notif strong { font-size: 0.84rem; color: #25d366; }
+.wa-v28-notif span { font-size: 0.78rem; color: #e9edef; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 </style>
 </head>
 <body>
@@ -5224,7 +5285,7 @@ body > footer {
       <div class="wa-view active" id="waListView">
         <div class="wa-list-head">
           <div class="wa-list-top">
-            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v27</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
+            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v29</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
             <div style="display:flex;gap:6px;align-items:center;">
               <button type="button" class="wa-my-dp-btn" id="waProfileBtn" title="Change Profile Photo (DP)" aria-label="Change Profile Photo (DP)" style="position:relative;overflow:visible;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="wa-dp-cam-dot" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span></button>
               <button type="button" class="wa-new-dm-btn" id="waNewDmBtn">+ New Chat</button>
@@ -5300,6 +5361,10 @@ body > footer {
                 <option value="rose">Rose</option>
               </select>
             </div>
+            <button type="button" class="wa-v20-set-row" id="waEnablePushBtn">
+              <span class="wa-v20-set-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3zm-8.27 4a2 2 0 0 1-3.46 0"/></svg></span>
+              <span class="wa-v20-set-txt"><strong>Background Push (FCM)</strong><small id="waPushStatusTxt">Tap to enable closed-phone alerts</small></span>
+            </button>
             <button type="button" class="wa-v20-set-row" id="waSetCloudBtn">
               <span class="wa-v20-set-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span>
               <span class="wa-v20-set-txt"><strong>Cloud &amp; Account Setup</strong><small>Firebase sync &amp; handle</small></span>
@@ -7808,8 +7873,9 @@ body > footer {
       meta.appendChild(tm);
       if (isMe) {
         const tk = document.createElement('span');
-        tk.className = 'wa-ticks ' + (m.read ? 'read' : (waDb ? 'delivered' : 'sent'));
-        tk.textContent = waDb ? '✓✓' : '✓';
+        const _peerDeliv = !!(m.delivered || window._waPeerFreshOnline);
+        tk.className = 'wa-ticks ' + (m.read ? 'read' : (_peerDeliv ? 'delivered' : 'sent'));
+        tk.textContent = (m.read || _peerDeliv) ? '✓✓' : '✓';
         meta.appendChild(tk);
       }
       box.appendChild(meta);
@@ -8293,6 +8359,7 @@ body > footer {
         return;
       }
       const freshOnline = peer.online && (Date.now() - (peer.lastSeen || 0) < 45000);
+      window._waPeerFreshOnline = !!freshOnline;
       if (peer.typing && freshOnline) {
         waDot.classList.add('cloud');
         waStatusText.textContent = 'typing…';
@@ -8379,7 +8446,7 @@ body > footer {
         googHighpassFilter: true,
         googAutoGainControl: false
       },
-      video: isVideo ? { facingMode: (window._waFacing || 'user'), width: { ideal: 1280, min: 320 }, height: { ideal: 720, min: 240 }, frameRate: { ideal: 24, max: 30 } } : false
+      video: isVideo ? { facingMode: (window._waFacing || 'user'), width: { ideal: 960, max: 1280, min: 320 }, height: { ideal: 540, max: 720, min: 240 }, frameRate: { ideal: 24, max: 30 } } : false
     });
     if (waLocalVid) waLocalVid.classList.toggle('rear-cam', (window._waFacing || 'user') === 'environment');
     waLocalVid.srcObject = isVideo ? new MediaStream(waLocalStream.getVideoTracks()) : null;
@@ -8399,6 +8466,7 @@ body > footer {
 
   async function waStartCall(isVideo) {
     if (typeof window._waLogCall === 'function') window._waLogCall('outgoing', isVideo ? 'video' : 'audio');
+    if (typeof window._waSendPushToPeer === 'function' && waActivePeer && waActivePeer.handle) window._waSendPushToPeer(waActivePeer.handle, (typeof waName !== 'undefined' ? waName : 'Velvet'), isVideo ? 'Incoming Video Call…' : 'Incoming Voice Call…', 'velvet-call');
     if (!waDb || !waFsMod) {
       if (typeof showToast === 'function') showToast('Calls ke liye Live Cloud connected hona zaroori hai.');
       return;
@@ -8892,6 +8960,7 @@ body > footer {
     window._waActivePeer = waActivePeer;
     if (typeof window.velvetSyncBlockUI === 'function') window.velvetSyncBlockUI();
     waRoom = waPairRoom(waHandle, cleanPeer);
+    if (typeof window._waClearRoomUnread === 'function') window._waClearRoomUnread(waRoom);
     try { localStorage.setItem('sm_wa_room', waRoom); } catch {}
     if (waRoomTitle) { waRoomTitle.textContent = waActivePeer.name; waRoomTitle.dataset.peerSet = '1'; }
     const ab = document.getElementById('waAvatarBadge');
@@ -9314,11 +9383,19 @@ body > footer {
       waPreviews = next;
       const chatPaneActive = document.getElementById('chatPane')?.classList.contains('active');
       Object.values(next).forEach(v => {
-        if (waHandle && v.room.includes(waHandle) && v.lastUid !== WA_ME_ID && v.lastTs > prevTs && v.lastTs > Date.now() - 8000) {
+        if (waHandle && v.room && v.room.includes(waHandle) && v.lastUid && v.lastUid !== WA_ME_ID && v.lastTs > Date.now() - 60000) {
           const marker = v.room + '_' + v.lastTs;
-          if (marker !== waLastSeenMsgId) {
+          if (marker !== waLastSeenMsgId && v.lastTs > prevTs) {
             waLastSeenMsgId = marker;
-            if (!chatPaneActive) waSetUnread(waUnreadCount + 1);
+            if (typeof window._waBumpRoomUnread === 'function') {
+              const inThisRoom = chatPaneActive && document.getElementById('waChatView')?.classList.contains('active') && waRoom === v.room;
+              if (!inThisRoom) {
+                window._waBumpRoomUnread(v.room, v.lastSender || 'New Message', v.lastText || 'New message');
+                waSetUnread(waUnreadCount + 1);
+              }
+            } else if (!chatPaneActive) {
+              waSetUnread(waUnreadCount + 1);
+            }
             waPlayPing();
           }
         }
@@ -11053,6 +11130,209 @@ body > footer {
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+(function(){
+  const UNREAD_KEY = 'sm_wa_unread_map';
+  const readMap = () => { try { return JSON.parse(localStorage.getItem(UNREAD_KEY) || '{}') || {}; } catch { return {}; } };
+  const saveMap = (m) => { try { localStorage.setItem(UNREAD_KEY, JSON.stringify(m)); } catch {} };
+
+  // Ask Browser Notification permission gently on first tap inside Settings notification toggle or chat
+  const askNotifPerm = () => {
+    try {
+      if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
+        Notification.requestPermission().catch(() => {});
+      }
+    } catch {}
+  };
+  document.getElementById('waSetSoundToggle')?.addEventListener('click', askNotifPerm);
+
+  // Floating WhatsApp-style top notification banner
+  let notifEl = document.getElementById('waV28NotifToast');
+  if (!notifEl) {
+    notifEl = document.createElement('div');
+    notifEl.id = 'waV28NotifToast';
+    notifEl.className = 'wa-v28-notif';
+    document.body.appendChild(notifEl);
+  }
+  let _nt = null;
+  function showNotif(title, body) {
+    if (!notifEl) return;
+    notifEl.innerHTML = '';
+    const b = document.createElement('strong'); b.textContent = title;
+    const s = document.createElement('span'); s.textContent = body;
+    notifEl.appendChild(b); notifEl.appendChild(s);
+    notifEl.classList.add('show');
+    clearTimeout(_nt);
+    _nt = setTimeout(() => notifEl.classList.remove('show'), 4000);
+    // Real system/browser notification if permitted & page hidden or on another tab
+    try {
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted' && (document.hidden || !document.getElementById('chatPane')?.classList.contains('active'))) {
+        new Notification(title, { body: body, icon: 'manifest.json' });
+      }
+    } catch {}
+  }
+  notifEl.addEventListener('click', () => {
+    notifEl.classList.remove('show');
+    document.querySelector('[data-tab="chatPane"]')?.click();
+  });
+
+  window._waBumpRoomUnread = function(room, sender, text) {
+    const m = readMap();
+    m[room] = (m[room] || 0) + 1;
+    saveMap(m);
+    syncBadges();
+    showNotif(sender || 'Velvet Message', text || 'New message');
+  };
+  window._waClearRoomUnread = function(room) {
+    const m = readMap();
+    if (m[room]) { delete m[room]; saveMap(m); }
+    syncBadges();
+  };
+  window._waNotifyCall = function(callerName, isVideo) {
+    showNotif(callerName || 'Partner', isVideo ? 'Incoming Video Call…' : 'Incoming Voice Call…');
+  };
+
+  function syncBadges() {
+    const m = readMap();
+    const total = Object.values(m).reduce((a, b) => a + (Number(b) || 0), 0);
+    // Bottom nav Chats green badge (like WhatsApp 1000159874.png!)
+    const navBtn = document.querySelector('#waV20Nav .wa-v20-nav-btn[data-pane="chats"]');
+    if (navBtn) {
+      let b = navBtn.querySelector('.wa-v28-nav-badge');
+      if (total > 0) {
+        if (!b) { b = document.createElement('span'); b.className = 'wa-v28-nav-badge'; navBtn.appendChild(b); }
+        b.textContent = total > 99 ? '99+' : String(total);
+      } else if (b) {
+        b.remove();
+      }
+    }
+    // Per-row green circular unread badge & green timestamp
+    const rows = document.querySelectorAll('#waChatList .wa-chat-row');
+    const peers = (typeof waDirectory !== 'undefined' && Array.isArray(waDirectory) && typeof waHandle !== 'undefined' && waHandle)
+      ? waDirectory.filter(u => u && u.handle && u.handle !== waHandle)
+      : [];
+    rows.forEach(row => {
+      const subTxt = (row.querySelector('.wa-row-sub')?.textContent || '');
+      const nameTxt = (row.querySelector('.wa-row-name')?.textContent || '').trim();
+      const peer = peers.find(u => subTxt.includes('@' + u.handle) || (u.name || u.handle) === nameTxt);
+      if (!peer || typeof waPairRoom !== 'function') return;
+      const room = waPairRoom(waHandle, peer.handle);
+      const cnt = Number(m[room] || 0);
+      const tm = row.querySelector('.wa-row-time');
+      let badge = row.querySelector('.wa-v28-row-badge');
+      if (cnt > 0) {
+        if (tm) tm.classList.add('unread');
+        if (!badge) {
+          badge = document.createElement('span');
+          badge.className = 'wa-v28-row-badge';
+          const body = row.querySelector('.wa-row-body');
+          if (body) body.appendChild(badge);
+        }
+        badge.textContent = cnt > 99 ? '99+' : String(cnt);
+      } else {
+        if (tm) tm.classList.remove('unread');
+        if (badge) badge.remove();
+      }
+    });
+  }
+
+  // Smooth video sender bitrate / maintain-framerate hook
+  setInterval(() => {
+    syncBadges();
+    try {
+      if (typeof waPc !== 'undefined' && waPc && typeof waPc.getSenders === 'function') {
+        const vs = waPc.getSenders().find(s => s.track && s.track.kind === 'video');
+        if (vs && typeof vs.getParameters === 'function' && typeof vs.setParameters === 'function') {
+          const p = vs.getParameters();
+          if (p && p.degradationPreference !== 'maintain-framerate') {
+            p.degradationPreference = 'maintain-framerate';
+            vs.setParameters(p).catch(() => {});
+          }
+        }
+      }
+    } catch {}
+  }, 1500);
+})();
+</script>
+
+<script>
+(function(){
+  const VAPID_KEY = 'BHCcma9Ud39fOjQ28XC8dAwC9HW17MVnxlbeO5bLkTAYG0d6tNLACP1rly29kqvLwBGiiymYFF4ELgJRuE2AWow';
+  const PUSH_BTN = document.getElementById('waEnablePushBtn');
+  const PUSH_TXT = document.getElementById('waPushStatusTxt');
+  const setStatus = (t) => { if (PUSH_TXT) PUSH_TXT.textContent = t; };
+
+  async function enableFcmPush(silent) {
+    if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+      if (!silent) setStatus('Not supported on this browser');
+      return '';
+    }
+    try {
+      const perm = silent ? Notification.permission : await Notification.requestPermission();
+      if (perm !== 'granted') {
+        setStatus('Permission blocked — allow in browser');
+        return '';
+      }
+      const reg = await navigator.serviceWorker.register('./firebase-messaging-sw.js');
+      // Save Web Push / FCM subscription token using user's VAPID key
+      const existing = localStorage.getItem('sm_wa_fcm_token') || '';
+      if (existing) {
+        setStatus('Active on this device ✓');
+        saveTokenToCloud(existing);
+        return existing;
+      }
+      const mod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js');
+      const appMod = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+      const apps = appMod.getApps();
+      if (!apps.length) {
+        setStatus('Sign in to activate push');
+        return '';
+      }
+      const messaging = mod.getMessaging(apps[0]);
+      const tok = await mod.getToken(messaging, { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+      if (tok) {
+        try { localStorage.setItem('sm_wa_fcm_token', tok); } catch {}
+        saveTokenToCloud(tok);
+        setStatus('Active on this device ✓');
+        if (!silent && typeof showToast === 'function') showToast('Background Push active! ✓');
+        return tok;
+      }
+    } catch (e) {
+      if (!silent) setStatus('Retry after opening live HTTPS site');
+    }
+    return '';
+  }
+
+  async function saveTokenToCloud(tok) {
+    try {
+      if (!tok || typeof waDb === 'undefined' || !waDb || typeof waFsMod === 'undefined' || !waFsMod) return;
+      if (typeof waHandle === 'undefined' || !waHandle) return;
+      const { doc, setDoc } = waFsMod;
+      await setDoc(doc(waDb, 'velvet_users', waHandle), { fcmToken: tok, pushUpdatedAt: Date.now() }, { merge: true });
+    } catch {}
+  }
+
+  window._waSendPushToPeer = async function(peerHandle, title, body, tag) {
+    try {
+      if (!peerHandle || typeof waDirectory === 'undefined' || !Array.isArray(waDirectory)) return;
+      const peer = waDirectory.find(u => u && u.handle === peerHandle);
+      if (!peer || !peer.fcmToken) return;
+      await fetch('/.netlify/functions/notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: peer.fcmToken, title: title || 'Velvet', body: body || 'New message', tag: tag || 'velvet-msg' })
+      });
+    } catch {}
+  };
+
+  if (PUSH_BTN) PUSH_BTN.addEventListener('click', () => enableFcmPush(false));
+  if (localStorage.getItem('sm_wa_fcm_token')) setStatus('Active on this device ✓');
+  setTimeout(() => {
+    if (typeof Notification !== 'undefined' && Notification.permission === 'granted') enableFcmPush(true);
+  }, 4000);
 })();
 </script>
 </body>
