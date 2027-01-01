@@ -4625,9 +4625,104 @@ button[title="Listen"],
 }
 .wa-v25-scroll-down.show { display: inline-flex; }
 .wa-ticks.read { color: #53bdeb !important; filter: none !important; }
+
+/* === VELVET V26: PERMANENT OPTICAL ILLUSION CANVAS + 3-DAY NEW YEAR 2027 === */
+#velvetIllusionCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.42;
+}
+body > header,
+body > main,
+body > footer {
+  position: relative;
+  z-index: 1;
+}
+.brand-letter {
+  animation: velvetGoldShimmer 4.5s ease-in-out infinite;
+}
+@keyframes velvetGoldShimmer {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.35)); }
+  50% { filter: drop-shadow(0 0 16px rgba(251, 191, 36, 0.85)) brightness(1.12); }
+}
+.ny2027-banner {
+  position: relative;
+  z-index: 50;
+  margin: 8px auto 0;
+  max-width: 920px;
+  padding: 0 12px;
+}
+.ny2027-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(251,191,36,0.22), rgba(0,229,160,0.18), rgba(168,85,247,0.22));
+  background-size: 200% 100%;
+  animation: nyGradShift 6s linear infinite;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  box-shadow: 0 6px 24px rgba(251, 191, 36, 0.16);
+  color: #fef3c7;
+  font-size: 0.82rem;
+  backdrop-filter: blur(12px);
+}
+@keyframes nyGradShift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.ny2027-spark { font-size: 1.05rem; animation: nyBounce 1.8s ease-in-out infinite; }
+@keyframes nyBounce {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.2) rotate(10deg); }
+}
+.ny2027-close {
+  margin-left: auto;
+  border: none;
+  background: rgba(255,255,255,0.12);
+  color: #fef3c7;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.tool-card, .glass-card, .wa-v20-prof-card {
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+@media (hover: hover) {
+  .tool-card:hover, .glass-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(0, 229, 160, 0.12);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #velvetIllusionCanvas, .brand-letter, .ny2027-inner, .ny2027-spark { animation: none !important; }
+}
 </style>
 </head>
 <body>
+<!-- V26: Permanent Mind-Blowing Optical Illusion Canvas -->
+<canvas id="velvetIllusionCanvas" aria-hidden="true"></canvas>
+
+<!-- V26: Auto-Expiring 3-Day New Year 2027 Celebration Banner (Jan 1–3, 2027 PKT) -->
+<div id="ny2027Banner" class="ny2027-banner" role="banner" aria-live="polite" style="display:none;">
+  <div class="ny2027-inner">
+    <span class="ny2027-spark">🎆</span>
+    <span class="ny2027-text"><strong>Happy New Year 2027!</strong> ✨ Wishing love, peace &amp; bright moments</span>
+    <button type="button" id="ny2027Close" class="ny2027-close" aria-label="Close banner">×</button>
+  </div>
+</div>
+
 <div id="scrollProgress"></div>
 <div class="aurora-bg"><div class="a-blob b1"></div><div class="a-blob b2"></div><div class="a-blob b3"></div></div>
 <div id="smToast"></div>
@@ -5074,7 +5169,7 @@ button[title="Listen"],
       <div class="wa-view active" id="waListView">
         <div class="wa-list-head">
           <div class="wa-list-top">
-            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v25</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
+            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v26</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
             <div style="display:flex;gap:6px;align-items:center;">
               <button type="button" class="wa-my-dp-btn" id="waProfileBtn" title="Change Profile Photo (DP)" aria-label="Change Profile Photo (DP)" style="position:relative;overflow:visible;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="wa-dp-cam-dot" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span></button>
               <button type="button" class="wa-new-dm-btn" id="waNewDmBtn">+ New Chat</button>
@@ -10755,6 +10850,134 @@ button[title="Listen"],
     });
     setInterval(upd, 700);
   }
+})();
+</script>
+
+<script>
+(function(){
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const now = Date.now();
+  const NY_START = new Date('2027-01-01T00:00:00+05:00').getTime();
+  const NY_END   = new Date('2027-01-04T00:00:00+05:00').getTime(); // Exactly 3 days
+  const isNewYear = (now >= NY_START && now < NY_END);
+
+  // 3-Day New Year Banner
+  const banner = document.getElementById('ny2027Banner');
+  if (banner && isNewYear && localStorage.getItem('velvet_ny2027_dismissed') !== '1') {
+    banner.style.display = 'block';
+  }
+  document.getElementById('ny2027Close')?.addEventListener('click', () => {
+    if (banner) banner.style.display = 'none';
+    try { localStorage.setItem('velvet_ny2027_dismissed', '1'); } catch {}
+  });
+
+  // Permanent Mind-Blowing Optical Illusion + Optional 3-Day Firework Sparks
+  const canvas = document.getElementById('velvetIllusionCanvas');
+  if (!canvas || reduceMotion) return;
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, t = 0;
+  let pointerX = 0.5, pointerY = 0.5;
+  const resize = () => {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  };
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('pointermove', (e) => {
+    pointerX = e.clientX / (W || 1);
+    pointerY = e.clientY / (H || 1);
+  }, { passive: true });
+
+  // Floating luminous particles (connected constellation illusion)
+  const N = Math.min(34, Math.max(18, Math.floor(window.innerWidth / 34)));
+  const pts = Array.from({ length: N }, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    vx: (Math.random() - 0.5) * 0.45,
+    vy: (Math.random() - 0.5) * 0.45,
+    r: 1.2 + Math.random() * 1.8,
+    hue: Math.random() > 0.5 ? 162 : (Math.random() > 0.5 ? 45 : 275)
+  }));
+
+  // 3-Day New Year Firework Sparks
+  const sparks = [];
+  let lastBurst = 0;
+  function spawnBurst() {
+    const cx = W * (0.18 + Math.random() * 0.64);
+    const cy = H * (0.12 + Math.random() * 0.36);
+    const hue = [45, 162, 285, 340, 200][Math.floor(Math.random() * 5)];
+    for (let i = 0; i < 22; i++) {
+      const ang = (Math.PI * 2 * i) / 22 + Math.random() * 0.15;
+      const spd = 1.1 + Math.random() * 2.2;
+      sparks.push({ x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, hue });
+    }
+  }
+
+  function frame(ts) {
+    t += 0.008;
+    ctx.clearRect(0, 0, W, H);
+
+    // Optical Breathing Sacred Rings centered subtly near pointer
+    const ox = W * (0.35 + pointerX * 0.30);
+    const oy = H * (0.28 + pointerY * 0.30);
+    ctx.save();
+    ctx.translate(ox, oy);
+    for (let r = 0; r < 6; r++) {
+      const rad = 58 + r * 48 + Math.sin(t * 2 + r * 0.8) * 14;
+      ctx.beginPath();
+      ctx.rotate(t * 0.04 * (r % 2 === 0 ? 1 : -1));
+      ctx.ellipse(0, 0, rad, rad * 0.68, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = r % 2 === 0
+        ? `rgba(0, 229, 160, ${0.14 - r * 0.018})`
+        : `rgba(251, 191, 36, ${0.11 - r * 0.014})`;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Connected floating constellation nodes
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `hsla(${p.hue}, 85%, 70%, 0.55)`;
+      ctx.fill();
+      for (let j = i + 1; j < pts.length; j++) {
+        const q = pts[j];
+        const dx = p.x - q.x, dy = p.y - q.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < 14500) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = `rgba(110, 231, 183, ${(1 - d2 / 14500) * 0.18})`;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // 3-Day New Year Fireworks (Jan 1-3, 2027 only!)
+    if (isNewYear && ts - lastBurst > 2600) {
+      lastBurst = ts;
+      spawnBurst();
+    }
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const s = sparks[i];
+      s.x += s.vx; s.y += s.vy; s.vy += 0.025; s.life -= 0.016;
+      if (s.life <= 0) { sparks.splice(i, 1); continue; }
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, 2.1 * s.life, 0, Math.PI * 2);
+      ctx.fillStyle = `hsla(${s.hue}, 95%, 68%, ${s.life * 0.85})`;
+      ctx.fill();
+    }
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
