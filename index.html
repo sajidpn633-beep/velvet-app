@@ -4708,6 +4708,61 @@ body > footer {
 @media (prefers-reduced-motion: reduce) {
   #velvetIllusionCanvas, .brand-letter, .ny2027-inner, .ny2027-spark { animation: none !important; }
 }
+
+/* === VELVET V27: WHATSAPP HD CALL BANNER, BEAUTY FILTERS & CALL UI POLISH === */
+.wa-ring-banner {
+  margin: 8px 10px 4px !important;
+  padding: 10px 14px !important;
+  border-radius: 18px !important;
+  background: linear-gradient(135deg, rgba(16, 38, 32, 0.96), rgba(11, 20, 26, 0.96)) !important;
+  backdrop-filter: blur(18px) !important;
+  border: 1px solid rgba(37, 211, 102, 0.42) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(37, 211, 102, 0.16) !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  animation: waRingSlide 0.25s ease !important;
+}
+@keyframes waRingSlide {
+  from { transform: translateY(-10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.wa-ring-btn.ans {
+  background: #25d366 !important;
+  color: #05201a !important;
+  width: 40px !important;
+  height: 40px !important;
+  box-shadow: 0 0 14px rgba(37, 211, 102, 0.55) !important;
+}
+.wa-ring-btn.dec {
+  background: #ef4444 !important;
+  color: #fff !important;
+  width: 40px !important;
+  height: 40px !important;
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.5) !important;
+}
+.wa-call-controls {
+  background: rgba(17, 27, 33, 0.84) !important;
+  backdrop-filter: blur(18px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 26px !important;
+  padding: 10px 14px !important;
+  margin: 0 auto !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
+}
+#waLocalVid {
+  border-radius: 16px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+}
+.beauty-soft {
+  filter: brightness(1.07) contrast(0.95) saturate(1.08) !important;
+}
+.beauty-warm {
+  filter: brightness(1.06) contrast(0.97) saturate(1.16) sepia(0.11) !important;
+}
+.beauty-glow {
+  filter: brightness(1.12) contrast(0.94) saturate(1.12) drop-shadow(0 0 12px rgba(255,255,255,0.14)) !important;
+}
 </style>
 </head>
 <body>
@@ -5169,7 +5224,7 @@ body > footer {
       <div class="wa-view active" id="waListView">
         <div class="wa-list-head">
           <div class="wa-list-top">
-            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v26</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
+            <div class="wa-list-title">Velvet <span class="wa-vip-badge">VIP v27</span> <span class="wa-me-tag" id="waMyTag">setup</span></div>
             <div style="display:flex;gap:6px;align-items:center;">
               <button type="button" class="wa-my-dp-btn" id="waProfileBtn" title="Change Profile Photo (DP)" aria-label="Change Profile Photo (DP)" style="position:relative;overflow:visible;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="wa-dp-cam-dot" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span></button>
               <button type="button" class="wa-new-dm-btn" id="waNewDmBtn">+ New Chat</button>
@@ -8315,19 +8370,19 @@ body > footer {
       audio: {
         echoCancellation: true,
         noiseSuppression: true,
-        autoGainControl: true,
+        autoGainControl: false,
         voiceIsolation: true,
         channelCount: 1,
         sampleRate: 48000,
         googEchoCancellation: true,
         googNoiseSuppression: true,
         googHighpassFilter: true,
-        googAutoGainControl: true
+        googAutoGainControl: false
       },
       video: isVideo ? { facingMode: (window._waFacing || 'user'), width: { ideal: 1280, min: 320 }, height: { ideal: 720, min: 240 }, frameRate: { ideal: 24, max: 30 } } : false
     });
     if (waLocalVid) waLocalVid.classList.toggle('rear-cam', (window._waFacing || 'user') === 'environment');
-    waLocalVid.srcObject = waLocalStream;
+    waLocalVid.srcObject = isVideo ? new MediaStream(waLocalStream.getVideoTracks()) : null;
     waLocalVid.muted = true;
     try { waLocalVid.volume = 0; } catch {}
     waLocalVid.style.display = isVideo ? 'block' : 'none';
@@ -9829,7 +9884,7 @@ body > footer {
 
 
 
-  // 6) Velvet V11: Flip Front/Back Camera during Video Call
+  // 6) Velvet V27: Bulletproof Front/Back Camera Switch (releases hardware lock first for Android!)
   const flipBtn = document.getElementById('waFlipCamBtn');
   if (flipBtn) {
     flipBtn.addEventListener('click', async () => {
@@ -9837,16 +9892,36 @@ body > footer {
       flipBtn.disabled = true;
       try {
         if (typeof waLocalStream !== 'undefined' && waLocalStream && typeof waPc !== 'undefined' && waPc) {
-          const ns = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: { ideal: nextFacing }, width: { ideal: 1280, min: 320 }, height: { ideal: 720, min: 240 }, frameRate: { ideal: 24, max: 30 } },
-            audio: false
-          });
-          const newTrack = ns.getVideoTracks()[0];
+          const oldTracks = waLocalStream.getVideoTracks().slice();
+          const prevDeviceId = oldTracks[0]?.getSettings?.().deviceId || '';
+          // Release Android camera hardware lock FIRST to prevent black screen / freeze
+          oldTracks.forEach(t => { try { t.stop(); waLocalStream.removeTrack(t); } catch {} });
+          await new Promise(r => setTimeout(r, 140));
+          let ns = null;
+          // Strategy 1: facingMode ideal
+          try {
+            ns = await navigator.mediaDevices.getUserMedia({
+              video: { facingMode: { ideal: nextFacing }, width: { ideal: 1280, min: 320 }, height: { ideal: 720, min: 240 }, frameRate: { ideal: 24, max: 30 } },
+              audio: false
+            });
+          } catch {}
+          // Strategy 2: enumerateDevices exact opposite camera fallback
+          if (!ns) {
+            const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput');
+            const target = devs.find(d => d.deviceId && d.deviceId !== prevDeviceId) || devs[0];
+            if (target) {
+              ns = await navigator.mediaDevices.getUserMedia({
+                video: { deviceId: { exact: target.deviceId }, width: { ideal: 1280 }, height: { ideal: 720 } },
+                audio: false
+              });
+            }
+          }
+          const newTrack = ns && ns.getVideoTracks()[0];
           if (newTrack) {
-            const oldTracks = waLocalStream.getVideoTracks().slice();
             const sender = waPc.getSenders().find(s => s.track && s.track.kind === 'video');
             if (sender) await sender.replaceTrack(newTrack);
             window._waFacing = nextFacing;
+            waLocalStream.addTrack(newTrack);
             const lvid = document.getElementById('waLocalVid');
             if (lvid) {
               lvid.classList.toggle('rear-cam', nextFacing === 'environment');
@@ -9854,13 +9929,13 @@ body > footer {
               lvid.muted = true;
               lvid.play().catch(() => {});
             }
-            oldTracks.forEach(t => { try { waLocalStream.removeTrack(t); t.stop(); } catch {} });
-            waLocalStream.addTrack(newTrack);
-            if (typeof showToast === 'function') showToast(nextFacing === 'environment' ? 'Back camera' : 'Front camera');
+            if (typeof showToast === 'function') showToast(nextFacing === 'environment' ? 'Back camera active' : 'Front camera active');
+          } else {
+            throw new Error('No video track');
           }
         }
       } catch (e) {
-        if (typeof showToast === 'function') showToast('Camera switch error — dobara try karein');
+        if (typeof showToast === 'function') showToast('Camera switch fail — permissions check karein');
       } finally {
         flipBtn.disabled = false;
       }
@@ -9871,13 +9946,13 @@ body > footer {
   const bBtn = document.getElementById('waBeautyBtn');
   const lv = document.getElementById('waLocalVid');
   const rv = document.getElementById('waRemoteVid');
-  const bModes = ['beauty-soft', 'beauty-warm', ''];
-  const bLabels = ['Beauty: Soft ✨', 'Beauty: Warm ☀️', 'Beauty: Off'];
+  const bModes = ['beauty-soft', 'beauty-warm', 'beauty-glow', ''];
+  const bLabels = ['Beauty: Soft ✨', 'Beauty: Warm ☀️', 'Beauty: Glow 💎', 'Beauty: Off'];
   let bIdx = 0;
   function applyBeauty() {
     [lv, rv].forEach(v => {
       if (!v) return;
-      v.classList.remove('beauty-soft', 'beauty-warm');
+      v.classList.remove('beauty-soft', 'beauty-warm', 'beauty-glow');
       if (bModes[bIdx]) v.classList.add(bModes[bIdx]);
     });
     if (bBtn) {
