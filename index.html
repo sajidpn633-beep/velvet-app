@@ -6828,198 +6828,6 @@ body > footer {
       <style>body{font-family:Georgia,serif;padding:48px;line-height:1.8;color:#111;max-width:780px;margin:0 auto}h1{border-bottom:1px solid #ccc;padding-bottom:12px;margin-bottom:24px}
 </style>
       </head><body><h1>${title}</h1><div>${body}</div>
-<script>
-(function(){
-  // Vault Search, Filter Pills & Drag/Drop
-  document.getElementById('v37VaultSearch')?.addEventListener('input', () => {
-    document.getElementById('v32VaultRefreshBtn')?.click();
-  });
-  document.querySelectorAll('#v37VaultFilters .wa-chip').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('#v37VaultFilters .wa-chip').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('v32VaultRefreshBtn')?.click();
-    });
-  });
-  const drop = document.getElementById('v37VaultDrop');
-  if (drop) {
-    ['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('drag'); }));
-    ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('drag'); }));
-    drop.addEventListener('drop', (e) => {
-      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-      const inp = document.getElementById('v32VaultFile');
-      if (f && inp) {
-        const dt = new DataTransfer();
-        dt.items.add(f);
-        inp.files = dt.files;
-        inp.dispatchEvent(new Event('change'));
-      }
-    });
-  }
-
-  // Real PWA Install Fallback Guide Modal
-  const installModal = document.getElementById('v37InstallModal');
-  document.getElementById('v37InstallClose')?.addEventListener('click', () => installModal?.classList.remove('open'));
-  document.getElementById('v37InstallOk')?.addEventListener('click', () => installModal?.classList.remove('open'));
-  installModal?.addEventListener('click', (e) => { if (e.target === installModal) installModal.classList.remove('open'); });
-  window.__velvetOpenInstallGuide = () => installModal?.classList.add('open');
-
-  // Override Install button cleanly with native prompt OR guide modal
-  let deferredInstall = null;
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredInstall = e;
-  });
-  const instBtn = document.getElementById('vwgInstallBtn');
-  if (instBtn) {
-    const clone = instBtn.cloneNode(true);
-    instBtn.parentNode.replaceChild(clone, instBtn);
-    clone.addEventListener('click', async () => {
-      if (deferredInstall) {
-        try {
-          deferredInstall.prompt();
-          const res = await deferredInstall.userChoice;
-          deferredInstall = null;
-          if (res && res.outcome === 'accepted') return;
-        } catch {}
-      }
-      installModal?.classList.add('open');
-    });
-  }
-
-  // === Velvet AI Studio (Image + Voice-Over + Video Prompt Enhancer) ===
-  const stSwitch = (which) => {
-    ['Img','Voice','Video'].forEach(k => {
-      document.getElementById('stTab' + k)?.classList.toggle('active', k === which);
-      const b = document.getElementById('stBox' + k);
-      if (b) b.style.display = (k === which) ? 'flex' : 'none';
-    });
-  };
-  document.getElementById('stTabImg')?.addEventListener('click', () => stSwitch('Img'));
-  document.getElementById('stTabVoice')?.addEventListener('click', () => stSwitch('Voice'));
-  document.getElementById('stTabVideo')?.addEventListener('click', () => stSwitch('Video'));
-
-  let stRatio = '1:1';
-  let stStyle = 'cinematic ultra-detailed photo';
-  document.querySelectorAll('[data-st-ratio]').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('[data-st-ratio]').forEach(x => x.classList.remove('active'));
-    b.classList.add('active'); stRatio = b.getAttribute('data-st-ratio');
-  }));
-  document.querySelectorAll('[data-st-style]').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('[data-st-style]').forEach(x => x.classList.remove('active'));
-    b.classList.add('active'); stStyle = b.getAttribute('data-st-style');
-  }));
-
-  document.getElementById('stImgGenBtn')?.addEventListener('click', () => {
-    const raw = (document.getElementById('stImgPrompt')?.value || '').trim();
-    const st = document.getElementById('stImgStatus');
-    const prev = document.getElementById('stImgPreview');
-    const dl = document.getElementById('stImgDlBtn');
-    if (!raw) { if (st) st.textContent = 'Please describe the image first.'; return; }
-    const dims = stRatio === '16:9' ? [1024, 576] : stRatio === '9:16' ? [576, 1024] : [768, 768];
-    const fullPrompt = `${raw}, ${stStyle}`;
-    const seed = Math.floor(Math.random() * 999999);
-    const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=${dims[0]}&height=${dims[1]}&seed=${seed}&nologo=true`;
-    if (st) st.textContent = 'Generating image… please wait 5–12 seconds.';
-    if (prev) prev.innerHTML = '<span style="color:#6ee7b7;font-size:0.84rem;">Creating artwork…</span>';
-    if (dl) dl.style.display = 'none';
-    const img = new Image();
-    img.onload = () => {
-      if (prev) { prev.innerHTML = ''; prev.appendChild(img); }
-      if (st) st.textContent = '✓ Ready! Tap Open / Save to keep it.';
-      if (dl) { dl.href = url; dl.style.display = 'inline-flex'; }
-    };
-    img.onerror = () => {
-      if (prev) prev.innerHTML = '<span style="color:#fbbf24;font-size:0.8rem;">Free image server is busy right now. Try again in a moment.</span>';
-      if (st) st.textContent = 'Generation failed — retry shortly.';
-    };
-    img.src = url;
-  });
-
-  // Voice-Over Studio (Built-in Web Speech API)
-  function populateVoices() {
-    const sel = document.getElementById('stVoiceSel');
-    if (!sel || !('speechSynthesis' in window)) return;
-    const vs = window.speechSynthesis.getVoices() || [];
-    if (!vs.length) return;
-    const cur = sel.value;
-    sel.innerHTML = '<option value="">Default Device Voice</option>';
-    vs.forEach((v, i) => {
-      const o = document.createElement('option');
-      o.value = String(i);
-      o.textContent = `${v.name} (${v.lang})`;
-      sel.appendChild(o);
-    });
-    sel.value = cur;
-  }
-  if ('speechSynthesis' in window) {
-    populateVoices();
-    window.speechSynthesis.onvoiceschanged = populateVoices;
-  }
-  document.getElementById('stVoicePlayBtn')?.addEventListener('click', () => {
-    const txt = (document.getElementById('stVoiceText')?.value || '').trim();
-    const st = document.getElementById('stVoiceStatus');
-    if (!('speechSynthesis' in window)) { if (st) st.textContent = 'Speech synthesis is not supported in this browser.'; return; }
-    if (!txt) { if (st) st.textContent = 'Please type a script to speak.'; return; }
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(txt);
-    const rate = parseFloat(document.getElementById('stVoiceRate')?.value || '1');
-    u.rate = isNaN(rate) ? 1 : rate;
-    const selIdx = document.getElementById('stVoiceSel')?.value;
-    const vs = window.speechSynthesis.getVoices() || [];
-    if (selIdx !== '' && vs[Number(selIdx)]) u.voice = vs[Number(selIdx)];
-    u.onstart = () => { if (st) st.textContent = '▶ Speaking…'; };
-    u.onend = () => { if (st) st.textContent = '✓ Finished speaking.'; };
-    window.speechSynthesis.speak(u);
-  });
-  document.getElementById('stVoiceStopBtn')?.addEventListener('click', () => {
-    try { window.speechSynthesis.cancel(); } catch {}
-    const st = document.getElementById('stVoiceStatus');
-    if (st) st.textContent = 'Stopped.';
-  });
-
-  // Video Prompt Enhancer (Live Gemini API Proxy)
-  document.getElementById('stVidEnhanceBtn')?.addEventListener('click', async () => {
-    const raw = (document.getElementById('stVidPrompt')?.value || '').trim();
-    const out = document.getElementById('stVidOut');
-    const btn = document.getElementById('stVidEnhanceBtn');
-    if (!raw) { if (out) out.textContent = 'Please describe your video scene first.'; return; }
-    try {
-      if (btn) btn.disabled = true;
-      if (out) out.textContent = 'Enhancing prompt with Gemini AI…';
-      const resp = await fetch('/api/chat', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          persona: 'concise',
-          messages: [{
-            role: 'user',
-            content: 'Rewrite this into a single detailed cinematic AI video prompt (for Veo 3.1 / Seedance / Wan) covering camera movement, lens, lighting, mood, subject motion, and pacing. Return only the prompt text:\n\n' + raw
-          }]
-        })
-      });
-      const d = await resp.json().catch(() => ({}));
-      const reply = d.reply || d.text || (d.choices && d.choices[0]?.message?.content) || '';
-      if (out) out.textContent = reply || (d.error || 'Could not enhance prompt right now.');
-    } catch {
-      if (out) out.textContent = 'Network error — could not reach AI proxy.';
-    } finally {
-      if (btn) btn.disabled = false;
-    }
-  });
-  document.getElementById('stVidCopyBtn')?.addEventListener('click', () => {
-    const txt = (document.getElementById('stVidOut')?.textContent || '').trim();
-    if (!txt) return;
-    try { navigator.clipboard.writeText(txt); } catch {}
-    if (typeof showToast === 'function') showToast('Video prompt copied!');
-  });
-
-  // Hash shortcut support for #studio
-  if (location.hash === '#studio') {
-    setTimeout(() => document.querySelector('.hub-tab[data-tab="studioPane"]')?.click(), 300);
-  }
-})();
-</script>
-
 </body></html>`);
     w.document.close();
     w.focus();
@@ -12657,5 +12465,198 @@ body > footer {
   });
 })();
 </script>
+
+<script>
+(function(){
+  // Vault Search, Filter Pills & Drag/Drop
+  document.getElementById('v37VaultSearch')?.addEventListener('input', () => {
+    document.getElementById('v32VaultRefreshBtn')?.click();
+  });
+  document.querySelectorAll('#v37VaultFilters .wa-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#v37VaultFilters .wa-chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('v32VaultRefreshBtn')?.click();
+    });
+  });
+  const drop = document.getElementById('v37VaultDrop');
+  if (drop) {
+    ['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('drag'); }));
+    ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('drag'); }));
+    drop.addEventListener('drop', (e) => {
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      const inp = document.getElementById('v32VaultFile');
+      if (f && inp) {
+        const dt = new DataTransfer();
+        dt.items.add(f);
+        inp.files = dt.files;
+        inp.dispatchEvent(new Event('change'));
+      }
+    });
+  }
+
+  // Real PWA Install Fallback Guide Modal
+  const installModal = document.getElementById('v37InstallModal');
+  document.getElementById('v37InstallClose')?.addEventListener('click', () => installModal?.classList.remove('open'));
+  document.getElementById('v37InstallOk')?.addEventListener('click', () => installModal?.classList.remove('open'));
+  installModal?.addEventListener('click', (e) => { if (e.target === installModal) installModal.classList.remove('open'); });
+  window.__velvetOpenInstallGuide = () => installModal?.classList.add('open');
+
+  // Override Install button cleanly with native prompt OR guide modal
+  let deferredInstall = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+  });
+  const instBtn = document.getElementById('vwgInstallBtn');
+  if (instBtn) {
+    const clone = instBtn.cloneNode(true);
+    instBtn.parentNode.replaceChild(clone, instBtn);
+    clone.addEventListener('click', async () => {
+      if (deferredInstall) {
+        try {
+          deferredInstall.prompt();
+          const res = await deferredInstall.userChoice;
+          deferredInstall = null;
+          if (res && res.outcome === 'accepted') return;
+        } catch {}
+      }
+      installModal?.classList.add('open');
+    });
+  }
+
+  // === Velvet AI Studio (Image + Voice-Over + Video Prompt Enhancer) ===
+  const stSwitch = (which) => {
+    ['Img','Voice','Video'].forEach(k => {
+      document.getElementById('stTab' + k)?.classList.toggle('active', k === which);
+      const b = document.getElementById('stBox' + k);
+      if (b) b.style.display = (k === which) ? 'flex' : 'none';
+    });
+  };
+  document.getElementById('stTabImg')?.addEventListener('click', () => stSwitch('Img'));
+  document.getElementById('stTabVoice')?.addEventListener('click', () => stSwitch('Voice'));
+  document.getElementById('stTabVideo')?.addEventListener('click', () => stSwitch('Video'));
+
+  let stRatio = '1:1';
+  let stStyle = 'cinematic ultra-detailed photo';
+  document.querySelectorAll('[data-st-ratio]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-st-ratio]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); stRatio = b.getAttribute('data-st-ratio');
+  }));
+  document.querySelectorAll('[data-st-style]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-st-style]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); stStyle = b.getAttribute('data-st-style');
+  }));
+
+  document.getElementById('stImgGenBtn')?.addEventListener('click', () => {
+    const raw = (document.getElementById('stImgPrompt')?.value || '').trim();
+    const st = document.getElementById('stImgStatus');
+    const prev = document.getElementById('stImgPreview');
+    const dl = document.getElementById('stImgDlBtn');
+    if (!raw) { if (st) st.textContent = 'Please describe the image first.'; return; }
+    const dims = stRatio === '16:9' ? [1024, 576] : stRatio === '9:16' ? [576, 1024] : [768, 768];
+    const fullPrompt = `${raw}, ${stStyle}`;
+    const seed = Math.floor(Math.random() * 999999);
+    const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=${dims[0]}&height=${dims[1]}&seed=${seed}&nologo=true`;
+    if (st) st.textContent = 'Generating image… please wait 5–12 seconds.';
+    if (prev) prev.innerHTML = '<span style="color:#6ee7b7;font-size:0.84rem;">Creating artwork…</span>';
+    if (dl) dl.style.display = 'none';
+    const img = new Image();
+    img.onload = () => {
+      if (prev) { prev.innerHTML = ''; prev.appendChild(img); }
+      if (st) st.textContent = '✓ Ready! Tap Open / Save to keep it.';
+      if (dl) { dl.href = url; dl.style.display = 'inline-flex'; }
+    };
+    img.onerror = () => {
+      if (prev) prev.innerHTML = '<span style="color:#fbbf24;font-size:0.8rem;">Free image server is busy right now. Try again in a moment.</span>';
+      if (st) st.textContent = 'Generation failed — retry shortly.';
+    };
+    img.src = url;
+  });
+
+  // Voice-Over Studio (Built-in Web Speech API)
+  function populateVoices() {
+    const sel = document.getElementById('stVoiceSel');
+    if (!sel || !('speechSynthesis' in window)) return;
+    const vs = window.speechSynthesis.getVoices() || [];
+    if (!vs.length) return;
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">Default Device Voice</option>';
+    vs.forEach((v, i) => {
+      const o = document.createElement('option');
+      o.value = String(i);
+      o.textContent = `${v.name} (${v.lang})`;
+      sel.appendChild(o);
+    });
+    sel.value = cur;
+  }
+  if ('speechSynthesis' in window) {
+    populateVoices();
+    window.speechSynthesis.onvoiceschanged = populateVoices;
+  }
+  document.getElementById('stVoicePlayBtn')?.addEventListener('click', () => {
+    const txt = (document.getElementById('stVoiceText')?.value || '').trim();
+    const st = document.getElementById('stVoiceStatus');
+    if (!('speechSynthesis' in window)) { if (st) st.textContent = 'Speech synthesis is not supported in this browser.'; return; }
+    if (!txt) { if (st) st.textContent = 'Please type a script to speak.'; return; }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    const rate = parseFloat(document.getElementById('stVoiceRate')?.value || '1');
+    u.rate = isNaN(rate) ? 1 : rate;
+    const selIdx = document.getElementById('stVoiceSel')?.value;
+    const vs = window.speechSynthesis.getVoices() || [];
+    if (selIdx !== '' && vs[Number(selIdx)]) u.voice = vs[Number(selIdx)];
+    u.onstart = () => { if (st) st.textContent = '▶ Speaking…'; };
+    u.onend = () => { if (st) st.textContent = '✓ Finished speaking.'; };
+    window.speechSynthesis.speak(u);
+  });
+  document.getElementById('stVoiceStopBtn')?.addEventListener('click', () => {
+    try { window.speechSynthesis.cancel(); } catch {}
+    const st = document.getElementById('stVoiceStatus');
+    if (st) st.textContent = 'Stopped.';
+  });
+
+  // Video Prompt Enhancer (Live Gemini API Proxy)
+  document.getElementById('stVidEnhanceBtn')?.addEventListener('click', async () => {
+    const raw = (document.getElementById('stVidPrompt')?.value || '').trim();
+    const out = document.getElementById('stVidOut');
+    const btn = document.getElementById('stVidEnhanceBtn');
+    if (!raw) { if (out) out.textContent = 'Please describe your video scene first.'; return; }
+    try {
+      if (btn) btn.disabled = true;
+      if (out) out.textContent = 'Enhancing prompt with Gemini AI…';
+      const resp = await fetch('/api/chat', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          persona: 'concise',
+          messages: [{
+            role: 'user',
+            content: 'Rewrite this into a single detailed cinematic AI video prompt (for Veo 3.1 / Seedance / Wan) covering camera movement, lens, lighting, mood, subject motion, and pacing. Return only the prompt text:\n\n' + raw
+          }]
+        })
+      });
+      const d = await resp.json().catch(() => ({}));
+      const reply = d.reply || d.text || (d.choices && d.choices[0]?.message?.content) || '';
+      if (out) out.textContent = reply || (d.error || 'Could not enhance prompt right now.');
+    } catch {
+      if (out) out.textContent = 'Network error — could not reach AI proxy.';
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  });
+  document.getElementById('stVidCopyBtn')?.addEventListener('click', () => {
+    const txt = (document.getElementById('stVidOut')?.textContent || '').trim();
+    if (!txt) return;
+    try { navigator.clipboard.writeText(txt); } catch {}
+    if (typeof showToast === 'function') showToast('Video prompt copied!');
+  });
+
+  // Hash shortcut support for #studio
+  if (location.hash === '#studio') {
+    setTimeout(() => document.querySelector('.hub-tab[data-tab="studioPane"]')?.click(), 300);
+  }
+})();
+</script>
+
 </body>
 </html>
