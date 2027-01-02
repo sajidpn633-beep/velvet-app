@@ -1,5 +1,5 @@
-const CACHE_NAME = 'velvet-app-v36';
-const SHELL = ['/', '/index.html', '/manifest.json'];
+const CACHE_NAME = 'velvet-app-v36-vercel';
+const SHELL = ['/', '/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -30,6 +30,8 @@ self.addEventListener('fetch', (event) => {
     url.includes('firestore') ||
     url.includes('open-meteo.com') ||
     url.includes('qrserver.com') ||
+    url.includes('pollinations.ai') ||
+    url.includes('/api/') ||
     url.includes('/.netlify/functions/')
   ) {
     return;

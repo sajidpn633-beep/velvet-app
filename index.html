@@ -4,7 +4,8 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
 <meta name="theme-color" content="#080909"/>
-<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="/icon-192.png" />
+  <link rel="manifest" href="/manifest.json"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="Velvet"/>
 <title>Velvet</title>
@@ -4952,6 +4953,81 @@ body > footer {
   background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.42);
   color: #fde68a; font-size: 0.78rem; font-weight: 700; cursor: pointer;
 }
+
+  /* === V36 VERCEL UPGRADE STYLES === */
+  .v37-pill-row { display:flex; flex-wrap:wrap; gap:7px; }
+  .v37-cat-pill {
+    flex:1 1 calc(50% - 7px); min-width:120px; padding:9px 10px; border-radius:12px;
+    border:1px solid rgba(52,211,153,0.22); background:#0b141a; color:#cbd5e1;
+    font-size:0.8rem; font-weight:600; cursor:pointer; transition:all .18s ease;
+    display:flex; align-items:center; justify-content:center; gap:6px;
+  }
+  .v37-cat-pill.active {
+    background:rgba(37,211,102,0.16); border-color:#25d366; color:#ecfdf5;
+    box-shadow:0 0 0 1px rgba(37,211,102,0.25);
+  }
+  .v37-stars { display:flex; gap:8px; align-items:center; }
+  .v37-star {
+    background:none; border:1px solid rgba(255,255,255,0.1); border-radius:10px;
+    width:40px; height:38px; font-size:1.25rem; cursor:pointer; color:#475569;
+    transition:transform .15s ease, color .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .v37-star.on { color:#fbbf24; border-color:rgba(251,191,36,0.45); background:rgba(251,191,36,0.1); }
+  .v37-star:active { transform:scale(0.92); }
+  .v37-dropzone {
+    border:1.5px dashed rgba(52,211,153,0.38); border-radius:14px; padding:16px 14px;
+    background:rgba(16,185,129,0.05); text-align:center; cursor:pointer;
+    transition:border-color .18s ease, background .18s ease; margin-bottom:10px;
+  }
+  .v37-dropzone:hover, .v37-dropzone.drag { border-color:#34d399; background:rgba(16,185,129,0.11); }
+  .v37-badge {
+    width:38px; height:38px; border-radius:10px; display:flex; align-items:center;
+    justify-content:center; font-size:0.65rem; font-weight:800; letter-spacing:0.4px;
+    flex-shrink:0; text-transform:uppercase;
+  }
+  .v37-b-img { background:rgba(56,189,248,0.16); color:#7dd3fc; border:1px solid rgba(56,189,248,0.3); }
+  .v37-b-vid { background:rgba(192,132,252,0.16); color:#d8b4fe; border:1px solid rgba(192,132,252,0.3); }
+  .v37-b-pdf { background:rgba(248,113,113,0.16); color:#fca5a5; border:1px solid rgba(248,113,113,0.3); }
+  .v37-b-zip { background:rgba(251,191,36,0.16); color:#fde68a; border:1px solid rgba(251,191,36,0.3); }
+  .v37-b-doc { background:rgba(52,211,153,0.16); color:#6ee7b7; border:1px solid rgba(52,211,153,0.3); }
+  .v37-filter-row { display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; margin-bottom:10px; scrollbar-width:none; }
+  .v37-filter-row::-webkit-scrollbar { display:none; }
+  .v37-studio-card {
+    background:#0d151b; border:1px solid rgba(52,211,153,0.2); border-radius:16px;
+    padding:16px; display:flex; flex-direction:column; gap:10px;
+  }
+  .v37-studio-preview {
+    min-height:220px; border-radius:14px; border:1px dashed rgba(255,255,255,0.14);
+    background:#070c10; display:flex; align-items:center; justify-content:center;
+    overflow:hidden; position:relative; text-align:center; padding:12px;
+  }
+  .v37-studio-preview img { width:100%; max-height:460px; object-fit:contain; border-radius:10px; }
+  .v37-video-note {
+    background:rgba(251,191,36,0.09); border:1px solid rgba(251,191,36,0.3);
+    border-radius:12px; padding:11px 13px; font-size:0.78rem; color:#fde68a; line-height:1.5;
+  }
+  .v37-install-modal {
+    position:fixed; inset:0; z-index:999999; background:rgba(3,7,10,0.82);
+    backdrop-filter:blur(10px); display:none; align-items:center; justify-content:center; padding:16px;
+  }
+  .v37-install-modal.open { display:flex; }
+  .v37-install-box {
+    width:100%; max-width:390px; background:#0f171d; border:1px solid rgba(110,231,183,0.35);
+    border-radius:18px; padding:20px; color:#e9edef; box-shadow:0 24px 60px rgba(0,0,0,0.65);
+  }
+  .v37-code-copy {
+    position:absolute; top:6px; right:6px; background:rgba(16,185,129,0.2);
+    color:#6ee7b7; border:1px solid rgba(52,211,153,0.35); border-radius:7px;
+    padding:3px 8px; font-size:0.68rem; font-weight:700; cursor:pointer;
+  }
+  .v37-privacy-badge {
+    display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px;
+    background:rgba(16,185,129,0.12); border:1px solid rgba(52,211,153,0.28);
+    color:#6ee7b7; font-size:0.72rem; font-weight:600; margin-bottom:12px;
+  }
+  .v37-empty-cta {
+    display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:14px;
+  }
 </style>
 </head>
 <body>
@@ -5004,6 +5080,7 @@ body > footer {
   <div class="hub-tabs" role="tablist">
     <button class="hub-tab active" type="button" data-tab="homePane">✨ Knowledge &amp; Quiz</button>
     <button class="hub-tab" type="button" data-tab="aiPane">🤖 AI Chat</button>
+    <button class="hub-tab" type="button" data-tab="studioPane">🎬 AI Studio</button>
     <button class="hub-tab" type="button" data-tab="resourcesPane">🛡️ Free Hacking Resources</button>
     <button class="hub-tab" type="button" data-tab="chatPane">💬 S&amp;M Chat<span class="wa-tab-badge" id="waUnreadBadge">0</span></button>
     <button class="hub-tab" type="button" data-tab="toolsPane">🧰 Free Tools</button>
@@ -5643,60 +5720,163 @@ body > footer {
 
   </div> <!-- close #chatPane -->
 
-  <!-- V32: Top-Level Google Drive-Style Cloud Vault Pane -->
+  <!-- V36 Vercel: Fazita-inspired AI Media Studio Pane -->
+  <div id="studioPane" class="tab-pane">
+    <div class="v32-pane-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <h2 style="margin:0;font-size:1.25rem;color:#f8fafc;">🎬 Velvet AI Studio</h2>
+          <p style="margin:3px 0 0;font-size:0.78rem;color:#8696a0;">Turn a single sentence into AI images, live voice-overs, or video prompts.</p>
+        </div>
+        <span style="font-size:0.68rem;padding:4px 9px;border-radius:999px;background:rgba(192,132,252,0.16);border:1px solid rgba(192,132,252,0.35);color:#d8b4fe;font-weight:700;">CREATIVE LAB</span>
+      </div>
+
+      <div style="display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap;">
+        <button type="button" class="wa-chip active" id="stTabImg" style="flex:1;padding:8px 10px;">🖼️ Image Generator</button>
+        <button type="button" class="wa-chip" id="stTabVoice" style="flex:1;padding:8px 10px;">🎙️ Voice-Over</button>
+        <button type="button" class="wa-chip" id="stTabVideo" style="flex:1;padding:8px 10px;">🎥 Video Studio</button>
+      </div>
+
+      <!-- Image Generator -->
+      <div id="stBoxImg" class="v37-studio-card">
+        <textarea id="stImgPrompt" rows="3" maxlength="400" class="wa-prof-input" placeholder="Describe your image… e.g. A glowing emerald sports car on a rainy Tokyo street at night, cinematic lighting" style="padding:10px 12px;font-size:0.86rem;resize:vertical;"></textarea>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="wa-chip active" data-st-ratio="1:1">1:1 Square</button>
+          <button type="button" class="wa-chip" data-st-ratio="16:9">16:9 Wide</button>
+          <button type="button" class="wa-chip" data-st-ratio="9:16">9:16 Reel</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="wa-chip active" data-st-style="cinematic ultra-detailed photo">Cinematic</button>
+          <button type="button" class="wa-chip" data-st-style="photorealistic 8k dslr">Realistic</button>
+          <button type="button" class="wa-chip" data-st-style="modern anime illustration">Anime</button>
+          <button type="button" class="wa-chip" data-st-style="3d blender render octane">3D Render</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="stImgGenBtn" class="wa-prof-save-btn" style="flex:1;padding:11px;">✨ Generate Image (Free)</button>
+          <a id="stImgDlBtn" class="wa-v20-mini-btn" style="display:none;padding:10px 14px;text-decoration:none;color:#6ee7b7;align-items:center;" download="velvet-ai-image.png" target="_blank" rel="noopener">⬇ Open / Save</a>
+        </div>
+        <div id="stImgStatus" style="font-size:0.78rem;color:#6ee7b7;min-height:16px;"></div>
+        <div class="v37-studio-preview" id="stImgPreview">
+          <span style="color:#64748b;font-size:0.82rem;">Your generated image will appear here.</span>
+        </div>
+      </div>
+
+      <!-- Voice-Over Studio -->
+      <div id="stBoxVoice" class="v37-studio-card" style="display:none;">
+        <textarea id="stVoiceText" rows="4" maxlength="1000" class="wa-prof-input" placeholder="Write the script to speak aloud…" style="padding:10px 12px;font-size:0.86rem;resize:vertical;"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="stVoiceSel" class="wa-prof-input" style="flex:1;min-width:180px;padding:9px 10px;font-size:0.82rem;">
+            <option value="">Default Device Voice</option>
+          </select>
+          <label style="font-size:0.76rem;color:#94a3b8;display:flex;align-items:center;gap:6px;">Speed
+            <input type="range" id="stVoiceRate" min="0.7" max="1.4" step="0.05" value="1" />
+          </label>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="stVoicePlayBtn" class="wa-prof-save-btn" style="flex:1;padding:10px;">▶ Play Voice-Over</button>
+          <button type="button" id="stVoiceStopBtn" class="wa-v20-mini-btn danger" style="padding:10px 14px;">■ Stop</button>
+        </div>
+        <div id="stVoiceStatus" style="font-size:0.78rem;color:#6ee7b7;min-height:16px;">Uses your device's built-in Speech Engine (100% free, zero API key needed).</div>
+      </div>
+
+      <!-- Video Studio (Honest Paid API Notice) -->
+      <div id="stBoxVideo" class="v37-studio-card" style="display:none;">
+        <div class="v37-video-note">
+          <strong>Heads up:</strong> Full text-to-video models (like <strong>Veo 3.1</strong>, <strong>Seedance</strong>, or <strong>Wan</strong> used on paid platforms like Fazita) require paid cloud GPU API keys. You can draft &amp; enhance cinema-ready video prompts here using your live Gemini AI proxy right now.
+        </div>
+        <textarea id="stVidPrompt" rows="3" maxlength="500" class="wa-prof-input" placeholder="Describe your video scene… e.g. Slow drone shot over misty northern mountains at sunrise" style="padding:10px 12px;font-size:0.86rem;resize:vertical;"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="stVidEnhanceBtn" class="wa-prof-save-btn" style="flex:1;padding:10px;">✨ Generate Pro Video Prompt (AI)</button>
+          <button type="button" id="stVidCopyBtn" class="wa-v20-mini-btn" style="padding:10px 14px;">Copy Prompt</button>
+        </div>
+        <div id="stVidOut" style="background:#070c10;border:1px solid rgba(52,211,153,0.2);border-radius:12px;padding:12px;font-size:0.82rem;color:#cbd5e1;white-space:pre-wrap;min-height:80px;">Enhanced camera angles, lighting, and motion prompt will appear here…</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- V36 Vercel: Top-Level Cloud Vault (Zero Owner Email Exposed) -->
   <div id="vaultPane" class="tab-pane">
     <div class="v32-pane-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
         <div>
           <h2 style="margin:0;font-size:1.25rem;color:#f8fafc;">☁️ Velvet Cloud Vault</h2>
-          <p style="margin:3px 0 0;font-size:0.78rem;color:#8696a0;">Supabase Cloud Drive — photos, videos, PDFs, ZIPs (up to 50 MB). <span id="v32VaultOwner" style="color:#6ee7b7;"></span></p>
+          <p style="margin:3px 0 0;font-size:0.78rem;color:#8696a0;">Secure cloud storage for photos, videos, PDFs &amp; ZIPs (up to 50 MB). <span id="v32VaultOwner" style="color:#6ee7b7;font-weight:600;"></span></p>
         </div>
         <button type="button" id="v32VaultRefreshBtn" class="wa-v20-mini-btn" style="padding:7px 12px;">↻ Refresh</button>
       </div>
       <div style="display:flex;gap:8px;margin-bottom:12px;">
-        <button type="button" class="wa-chip active" id="v32VaultTabPersonal" style="flex:1;padding:8px 10px;">🔒 Personal (Private)</button>
-        <button type="button" class="wa-chip" id="v32VaultTabPublic" style="flex:1;padding:8px 10px;">🌍 Public Store Room</button>
+        <button type="button" class="wa-chip active" id="v32VaultTabPersonal" style="flex:1;padding:9px 10px;">🔒 Personal Vault</button>
+        <button type="button" class="wa-chip" id="v32VaultTabPublic" style="flex:1;padding:9px 10px;">🌍 Public Store Room</button>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">
-        <label for="v32VaultFile" class="wa-v20-mini-btn" style="cursor:pointer;padding:9px 14px;font-size:0.82rem;">+ Choose File (max 50 MB)</label>
-        <input type="file" id="v32VaultFile" style="display:none;" />
-        <button type="button" id="v32VaultUploadBtn" class="wa-prof-save-btn" style="width:auto;padding:9px 18px;">Upload to Cloud</button>
-        <span id="v32VaultFileName" style="font-size:0.76rem;color:#6ee7b7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px;"></span>
+      <label for="v32VaultFile" class="v37-dropzone" id="v37VaultDrop" style="display:block;">
+        <div style="font-size:1.45rem;margin-bottom:4px;">📤</div>
+        <div style="font-size:0.86rem;font-weight:700;color:#e9edef;">Tap or drop a file to upload</div>
+        <div style="font-size:0.72rem;color:#8696a0;margin-top:2px;">Photos, videos, PDFs, docs, ZIPs • Max 50 MB per file</div>
+        <div id="v32VaultFileName" style="font-size:0.78rem;color:#6ee7b7;font-weight:600;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
+      </label>
+      <input type="file" id="v32VaultFile" style="display:none;" />
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
+        <button type="button" id="v32VaultUploadBtn" class="wa-prof-save-btn" style="flex:1;padding:10px 16px;">Upload to Cloud</button>
+        <span id="v37VaultCount" style="font-size:0.74rem;color:#8696a0;padding:0 6px;">0 files</span>
       </div>
-      <div id="v32VaultMsg" style="font-size:0.78rem;color:#6ee7b7;min-height:18px;margin-bottom:10px;"></div>
+      <div style="display:flex;gap:8px;margin-bottom:8px;">
+        <input type="search" id="v37VaultSearch" class="wa-prof-input" placeholder="Search files by name…" style="padding:8px 12px;font-size:0.82rem;flex:1;" />
+      </div>
+      <div class="v37-filter-row" id="v37VaultFilters">
+        <button type="button" class="wa-chip active" data-vf="all">All</button>
+        <button type="button" class="wa-chip" data-vf="img">🖼️ Images</button>
+        <button type="button" class="wa-chip" data-vf="vid">🎬 Videos</button>
+        <button type="button" class="wa-chip" data-vf="pdf">📄 PDFs</button>
+        <button type="button" class="wa-chip" data-vf="zip">📦 Archives</button>
+      </div>
+      <div id="v32VaultMsg" style="font-size:0.78rem;color:#6ee7b7;min-height:18px;margin-bottom:8px;"></div>
       <div id="v32VaultList" style="display:flex;flex-direction:column;gap:8px;"></div>
     </div>
   </div>
 
-  <!-- V32: Top-Level Support & Reviews Pane -->
+  <!-- V36 Vercel: Private Support & Reviews Pane (Server-Side Delivery, Owner Email Hidden) -->
   <div id="supportPane" class="tab-pane">
-    <div class="v32-pane-card" style="max-width:540px;">
-      <h2 style="margin:0 0 4px;font-size:1.25rem;color:#f8fafc;">💌 Support &amp; Reviews</h2>
-      <p style="margin:0 0 14px;font-size:0.8rem;color:#8696a0;">Apna review, bug report, ya suggestion seedha email karein:<br/><strong style="color:#6ee7b7;">sajidkhanyt77@gmail.com</strong></p>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <select id="v32SupType" class="wa-prof-input" style="padding:10px 12px;font-size:0.86rem;">
-          <option value="Bug Report">Bug Report / Problem</option>
-          <option value="Review">App Review / Feedback</option>
-          <option value="Feature Request">New Feature Request</option>
-          <option value="General Help">General Help</option>
-        </select>
-        <input type="text" id="v32SupName" class="wa-prof-input" maxlength="40" placeholder="Aapka naam" style="padding:10px 12px;font-size:0.86rem;" />
-        <textarea id="v32SupMsg" rows="5" maxlength="1500" placeholder="Apni problem ya review yahan likhein…" style="width:100%;box-sizing:border-box;background:#0b141a;color:#e9edef;border:1px solid rgba(52,211,153,0.28);border-radius:12px;padding:10px 12px;font-size:0.86rem;resize:vertical;"></textarea>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="button" id="v32SupSendBtn" class="wa-prof-save-btn" style="flex:1;padding:10px 16px;">Send Email ↗</button>
-          <button type="button" id="v32SupCopyBtn" class="wa-v20-mini-btn" style="padding:10px 14px;">Copy Email</button>
+    <div class="v32-pane-card" style="max-width:560px;">
+      <h2 style="margin:0 0 6px;font-size:1.25rem;color:#f8fafc;">💌 Support &amp; Reviews</h2>
+      <div class="v37-privacy-badge">🔒 Private encrypted delivery • Direct to Velvet team</div>
+      <p style="margin:0 0 14px;font-size:0.82rem;color:#8696a0;line-height:1.5;">Found a bug, want a new feature, or love Velvet? Send your message directly here — our team receives it privately in seconds.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <div style="font-size:0.74rem;color:#94a3b8;font-weight:700;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px;">Category</div>
+          <div class="v37-pill-row" id="v37SupCats">
+            <button type="button" class="v37-cat-pill active" data-cat="Bug Report">🐞 Bug Report</button>
+            <button type="button" class="v37-cat-pill" data-cat="App Review">⭐ App Review</button>
+            <button type="button" class="v37-cat-pill" data-cat="Feature Request">✨ Feature Idea</button>
+            <button type="button" class="v37-cat-pill" data-cat="General Help">💬 General Help</button>
+          </div>
+          <input type="hidden" id="v32SupType" value="Bug Report" />
         </div>
+        <div>
+          <div style="font-size:0.74rem;color:#94a3b8;font-weight:700;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px;">Rate Your Experience</div>
+          <div class="v37-stars" id="v37SupStars">
+            <button type="button" class="v37-star on" data-v="1" aria-label="1 star">★</button>
+            <button type="button" class="v37-star on" data-v="2" aria-label="2 stars">★</button>
+            <button type="button" class="v37-star on" data-v="3" aria-label="3 stars">★</button>
+            <button type="button" class="v37-star on" data-v="4" aria-label="4 stars">★</button>
+            <button type="button" class="v37-star on" data-v="5" aria-label="5 stars">★</button>
+            <span id="v37StarLabel" style="font-size:0.78rem;color:#fde68a;font-weight:600;margin-left:4px;">5/5</span>
+          </div>
+        </div>
+        <input type="text" id="v32SupName" class="wa-prof-input" maxlength="40" placeholder="Your name" style="padding:10px 12px;font-size:0.86rem;" />
+        <textarea id="v32SupMsg" rows="5" maxlength="1500" placeholder="Describe the issue, review, or feature idea…" style="width:100%;box-sizing:border-box;background:#0b141a;color:#e9edef;border:1px solid rgba(52,211,153,0.28);border-radius:12px;padding:11px 12px;font-size:0.86rem;resize:vertical;"></textarea>
+        <div id="v37SupStatus" style="font-size:0.8rem;color:#6ee7b7;min-height:18px;"></div>
+        <button type="button" id="v32SupSendBtn" class="wa-prof-save-btn" style="padding:12px 18px;font-size:0.9rem;">Send Message Privately →</button>
       </div>
     </div>
   </div>
 
-  <!-- V36 Final: Hidden Admin Panel (ONLY visible for sajidkhanyt77@gmail.com) -->
+  <!-- V36 Vercel: Hidden Admin Panel (owner-only) -->
   <div id="adminPane" class="tab-pane">
     <div class="v32-pane-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
         <div>
           <h2 style="margin:0;font-size:1.25rem;color:#f8fafc;">🛡️ Velvet Admin Panel</h2>
-          <p style="margin:2px 0 0;font-size:0.76rem;color:#8696a0;">Sirf <strong>sajidkhanyt77@gmail.com</strong> ke liye unlocked.</p>
+          <p style="margin:2px 0 0;font-size:0.76rem;color:#8696a0;">Private Owner Dashboard • Live backend status &amp; controls.</p>
         </div>
         <button type="button" id="v36AdminRefresh" class="wa-v20-mini-btn" style="padding:7px 12px;">↻ Check Health</button>
       </div>
@@ -5707,18 +5887,18 @@ body > footer {
         <div class="v36-stat-box"><strong id="v36StFiles">…</strong><span>Public Files</span></div>
       </div>
       <div style="background:#111b21;border:1px solid rgba(52,211,153,0.2);border-radius:12px;padding:12px;margin-bottom:12px;">
-        <div style="font-size:0.82rem;font-weight:700;margin-bottom:6px;">📢 Announcement Banner (is device)</div>
+        <div style="font-size:0.82rem;font-weight:700;margin-bottom:6px;">📢 Announcement Banner (this device)</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input type="text" id="v36BannerInp" class="wa-prof-input" maxlength="140" placeholder="Announcement message likhein…" style="flex:1;padding:8px 10px;font-size:0.82rem;" />
+          <input type="text" id="v36BannerInp" class="wa-prof-input" maxlength="140" placeholder="Enter announcement message…" style="flex:1;padding:8px 10px;font-size:0.82rem;" />
           <button type="button" id="v36BannerSave" class="wa-prof-save-btn" style="width:auto;padding:8px 14px;">Set</button>
           <button type="button" id="v36BannerClear" class="wa-v20-mini-btn danger" style="padding:8px 12px;">Clear</button>
         </div>
       </div>
       <div style="background:#111b21;border:1px solid rgba(251,191,36,0.25);border-radius:12px;padding:12px;font-size:0.78rem;color:#cbd5e1;">
-        <strong style="color:#fde68a;">🔒 Security Checklist (Jab waqt mile):</strong>
+        <strong style="color:#fde68a;">🔒 Security Checklist:</strong>
         <ul style="margin:6px 0 0;padding-left:18px;line-height:1.6;">
-          <li>Purana Brevo API key &amp; Gmail App Password rotate karein (jo pehle screenshots mein aaye thay).</li>
-          <li>Public Store Room moderation ke liye <strong>☁️ Cloud Vault → Public Store Room</strong> open karein — Admin har file delete kar sakta hai.</li>
+          <li>Rotate any API keys or App Passwords that were ever shared in screenshots.</li>
+          <li>To moderate uploads, open <strong>☁️ Cloud Vault → Public Store Room</strong> — Admin can remove any file.</li>
         </ul>
       </div>
     </div>
@@ -6647,7 +6827,200 @@ body > footer {
     w.document.write(`<!DOCTYPE html><html><head><title>${title}</title>
       <style>body{font-family:Georgia,serif;padding:48px;line-height:1.8;color:#111;max-width:780px;margin:0 auto}h1{border-bottom:1px solid #ccc;padding-bottom:12px;margin-bottom:24px}
 </style>
-      </head><body><h1>${title}</h1><div>${body}</div></body></html>`);
+      </head><body><h1>${title}</h1><div>${body}</div>
+<script>
+(function(){
+  // Vault Search, Filter Pills & Drag/Drop
+  document.getElementById('v37VaultSearch')?.addEventListener('input', () => {
+    document.getElementById('v32VaultRefreshBtn')?.click();
+  });
+  document.querySelectorAll('#v37VaultFilters .wa-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#v37VaultFilters .wa-chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('v32VaultRefreshBtn')?.click();
+    });
+  });
+  const drop = document.getElementById('v37VaultDrop');
+  if (drop) {
+    ['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('drag'); }));
+    ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('drag'); }));
+    drop.addEventListener('drop', (e) => {
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      const inp = document.getElementById('v32VaultFile');
+      if (f && inp) {
+        const dt = new DataTransfer();
+        dt.items.add(f);
+        inp.files = dt.files;
+        inp.dispatchEvent(new Event('change'));
+      }
+    });
+  }
+
+  // Real PWA Install Fallback Guide Modal
+  const installModal = document.getElementById('v37InstallModal');
+  document.getElementById('v37InstallClose')?.addEventListener('click', () => installModal?.classList.remove('open'));
+  document.getElementById('v37InstallOk')?.addEventListener('click', () => installModal?.classList.remove('open'));
+  installModal?.addEventListener('click', (e) => { if (e.target === installModal) installModal.classList.remove('open'); });
+  window.__velvetOpenInstallGuide = () => installModal?.classList.add('open');
+
+  // Override Install button cleanly with native prompt OR guide modal
+  let deferredInstall = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+  });
+  const instBtn = document.getElementById('vwgInstallBtn');
+  if (instBtn) {
+    const clone = instBtn.cloneNode(true);
+    instBtn.parentNode.replaceChild(clone, instBtn);
+    clone.addEventListener('click', async () => {
+      if (deferredInstall) {
+        try {
+          deferredInstall.prompt();
+          const res = await deferredInstall.userChoice;
+          deferredInstall = null;
+          if (res && res.outcome === 'accepted') return;
+        } catch {}
+      }
+      installModal?.classList.add('open');
+    });
+  }
+
+  // === Velvet AI Studio (Image + Voice-Over + Video Prompt Enhancer) ===
+  const stSwitch = (which) => {
+    ['Img','Voice','Video'].forEach(k => {
+      document.getElementById('stTab' + k)?.classList.toggle('active', k === which);
+      const b = document.getElementById('stBox' + k);
+      if (b) b.style.display = (k === which) ? 'flex' : 'none';
+    });
+  };
+  document.getElementById('stTabImg')?.addEventListener('click', () => stSwitch('Img'));
+  document.getElementById('stTabVoice')?.addEventListener('click', () => stSwitch('Voice'));
+  document.getElementById('stTabVideo')?.addEventListener('click', () => stSwitch('Video'));
+
+  let stRatio = '1:1';
+  let stStyle = 'cinematic ultra-detailed photo';
+  document.querySelectorAll('[data-st-ratio]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-st-ratio]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); stRatio = b.getAttribute('data-st-ratio');
+  }));
+  document.querySelectorAll('[data-st-style]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-st-style]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); stStyle = b.getAttribute('data-st-style');
+  }));
+
+  document.getElementById('stImgGenBtn')?.addEventListener('click', () => {
+    const raw = (document.getElementById('stImgPrompt')?.value || '').trim();
+    const st = document.getElementById('stImgStatus');
+    const prev = document.getElementById('stImgPreview');
+    const dl = document.getElementById('stImgDlBtn');
+    if (!raw) { if (st) st.textContent = 'Please describe the image first.'; return; }
+    const dims = stRatio === '16:9' ? [1024, 576] : stRatio === '9:16' ? [576, 1024] : [768, 768];
+    const fullPrompt = `${raw}, ${stStyle}`;
+    const seed = Math.floor(Math.random() * 999999);
+    const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=${dims[0]}&height=${dims[1]}&seed=${seed}&nologo=true`;
+    if (st) st.textContent = 'Generating image… please wait 5–12 seconds.';
+    if (prev) prev.innerHTML = '<span style="color:#6ee7b7;font-size:0.84rem;">Creating artwork…</span>';
+    if (dl) dl.style.display = 'none';
+    const img = new Image();
+    img.onload = () => {
+      if (prev) { prev.innerHTML = ''; prev.appendChild(img); }
+      if (st) st.textContent = '✓ Ready! Tap Open / Save to keep it.';
+      if (dl) { dl.href = url; dl.style.display = 'inline-flex'; }
+    };
+    img.onerror = () => {
+      if (prev) prev.innerHTML = '<span style="color:#fbbf24;font-size:0.8rem;">Free image server is busy right now. Try again in a moment.</span>';
+      if (st) st.textContent = 'Generation failed — retry shortly.';
+    };
+    img.src = url;
+  });
+
+  // Voice-Over Studio (Built-in Web Speech API)
+  function populateVoices() {
+    const sel = document.getElementById('stVoiceSel');
+    if (!sel || !('speechSynthesis' in window)) return;
+    const vs = window.speechSynthesis.getVoices() || [];
+    if (!vs.length) return;
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">Default Device Voice</option>';
+    vs.forEach((v, i) => {
+      const o = document.createElement('option');
+      o.value = String(i);
+      o.textContent = `${v.name} (${v.lang})`;
+      sel.appendChild(o);
+    });
+    sel.value = cur;
+  }
+  if ('speechSynthesis' in window) {
+    populateVoices();
+    window.speechSynthesis.onvoiceschanged = populateVoices;
+  }
+  document.getElementById('stVoicePlayBtn')?.addEventListener('click', () => {
+    const txt = (document.getElementById('stVoiceText')?.value || '').trim();
+    const st = document.getElementById('stVoiceStatus');
+    if (!('speechSynthesis' in window)) { if (st) st.textContent = 'Speech synthesis is not supported in this browser.'; return; }
+    if (!txt) { if (st) st.textContent = 'Please type a script to speak.'; return; }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    const rate = parseFloat(document.getElementById('stVoiceRate')?.value || '1');
+    u.rate = isNaN(rate) ? 1 : rate;
+    const selIdx = document.getElementById('stVoiceSel')?.value;
+    const vs = window.speechSynthesis.getVoices() || [];
+    if (selIdx !== '' && vs[Number(selIdx)]) u.voice = vs[Number(selIdx)];
+    u.onstart = () => { if (st) st.textContent = '▶ Speaking…'; };
+    u.onend = () => { if (st) st.textContent = '✓ Finished speaking.'; };
+    window.speechSynthesis.speak(u);
+  });
+  document.getElementById('stVoiceStopBtn')?.addEventListener('click', () => {
+    try { window.speechSynthesis.cancel(); } catch {}
+    const st = document.getElementById('stVoiceStatus');
+    if (st) st.textContent = 'Stopped.';
+  });
+
+  // Video Prompt Enhancer (Live Gemini API Proxy)
+  document.getElementById('stVidEnhanceBtn')?.addEventListener('click', async () => {
+    const raw = (document.getElementById('stVidPrompt')?.value || '').trim();
+    const out = document.getElementById('stVidOut');
+    const btn = document.getElementById('stVidEnhanceBtn');
+    if (!raw) { if (out) out.textContent = 'Please describe your video scene first.'; return; }
+    try {
+      if (btn) btn.disabled = true;
+      if (out) out.textContent = 'Enhancing prompt with Gemini AI…';
+      const resp = await fetch('/api/chat', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          persona: 'concise',
+          messages: [{
+            role: 'user',
+            content: 'Rewrite this into a single detailed cinematic AI video prompt (for Veo 3.1 / Seedance / Wan) covering camera movement, lens, lighting, mood, subject motion, and pacing. Return only the prompt text:\n\n' + raw
+          }]
+        })
+      });
+      const d = await resp.json().catch(() => ({}));
+      const reply = d.reply || d.text || (d.choices && d.choices[0]?.message?.content) || '';
+      if (out) out.textContent = reply || (d.error || 'Could not enhance prompt right now.');
+    } catch {
+      if (out) out.textContent = 'Network error — could not reach AI proxy.';
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  });
+  document.getElementById('stVidCopyBtn')?.addEventListener('click', () => {
+    const txt = (document.getElementById('stVidOut')?.textContent || '').trim();
+    if (!txt) return;
+    try { navigator.clipboard.writeText(txt); } catch {}
+    if (typeof showToast === 'function') showToast('Video prompt copied!');
+  });
+
+  // Hash shortcut support for #studio
+  if (location.hash === '#studio') {
+    setTimeout(() => document.querySelector('.hub-tab[data-tab="studioPane"]')?.click(), 300);
+  }
+})();
+</script>
+
+</body></html>`);
     w.document.close();
     w.focus();
     setTimeout(() => w.print(), 250);
@@ -6689,7 +7062,7 @@ body > footer {
   async function probeServerGemini() {
     if (getApiKey()) { aiModePill.textContent = 'Live Gemini'; return true; }
     try {
-      const r = await fetch('/.netlify/functions/chat', { method: 'GET' });
+      const r = await fetch('/api/chat', { method: 'GET' });
       if (r.ok) {
         const j = await r.json().catch(() => ({}));
         if (j && j.configured) {
@@ -7166,7 +7539,7 @@ body > footer {
       if (lastStatus === 401 || lastStatus === 403 || lastStatus === 400) {
         // V22: If local browser key is invalid/expired, automatically fall back to live Netlify server key!
         try {
-          const srvRes = await fetch('/.netlify/functions/chat', {
+          const srvRes = await fetch('/api/chat', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ persona, messages: thread.messages.slice(-12) })
@@ -7188,7 +7561,7 @@ body > footer {
     }
     let backendErr = '';
     try {
-      const res = await fetch('/.netlify/functions/chat', {
+      const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ persona, messages: thread.messages.slice(-12) })
@@ -8971,7 +9344,7 @@ body > footer {
     const nm = String(rawName || '').trim().slice(0, 40);
     const hd = waNormHandle(rawHandle || nm);
     if (!nm || !hd || hd.length < 2) {
-      return { ok: false, error: 'Naam aur kam az kam 2 letters/numbers ka username likhein (e.g. sajid123).' };
+      return { ok: false, error: 'Naam aur kam az kam 2 letters/numbers ka username likhein (e.g. alex123).' };
     }
     if (typeof fbCurrentUser === 'undefined' || !fbCurrentUser || !fbCurrentUser.uid) {
       const am = document.getElementById('authModal');
@@ -9069,7 +9442,7 @@ body > footer {
           </div>
           <h4>Welcome to Velvet</h4>
           <p>Apna naam aur unique <strong>@username</strong> banayein taake sirf approved friends aap se private 1-on-1 chat &amp; HD call kar sakein.</p>
-          <input type="text" id="waObName" placeholder="Display name (e.g. Sajid)" value="${waName === 'Me' ? '' : waName}" />
+          <input type="text" id="waObName" placeholder="Enter your display name" value="${waName === 'Me' ? '' : waName}" />
           <input type="text" id="waObHandle" placeholder="Unique username (e.g. king123)" />
           <div id="waObPrev" class="wa-ob-prev">Sirf letters, numbers aur _ allowed hain</div>
           <div id="waObErr" class="wa-ob-err"></div>
@@ -9126,7 +9499,7 @@ body > footer {
       .sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0));
 
     if (!others.length) {
-      waChatList.innerHTML = `<div class="wa-empty" style="padding:32px 16px;">${q ? 'Koi user nahi mila.' : 'Abhi koi aur user online list mein nahi.<br/><br/>Upar <strong>+ New Chat</strong> daba kar apne partner ka <strong>@username</strong> likhein aur seedha private 1-on-1 chat shuru karein!'}</div>`;
+      waChatList.innerHTML = `<div class="wa-empty" style="padding:32px 16px;">${q ? 'Koi user nahi mila.' : 'No other contacts online yet.<br/><br/>Tap <strong>+ New Chat</strong> above to message anyone by <strong>@username</strong>, or share your invite link to connect instantly.'}</div>`;
       return;
     }
 
@@ -11551,7 +11924,7 @@ body > footer {
       if (!peerHandle || typeof waDirectory === 'undefined' || !Array.isArray(waDirectory)) return;
       const peer = waDirectory.find(u => u && u.handle === peerHandle);
       if (!peer || !peer.fcmToken) return;
-      await fetch('/.netlify/functions/notify', {
+      await fetch('/api/notify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token: peer.fcmToken, title: title || 'Velvet', body: body || 'New message', tag: tag || 'velvet-msg' })
@@ -11571,31 +11944,47 @@ body > footer {
 <div id="velvetWelcomeGate" role="dialog" aria-modal="true">
   <div class="vwg-card">
     <div class="vwg-brand">Velvet <span>S ❤️ M</span></div>
-    <p class="vwg-sub">Website istemal karne ke liye apni asli email se login karein aur apna chatting name select karein.</p>
+    <p class="vwg-sub">Sign in with your real email address and choose a display name to continue.</p>
     <div style="display:flex;gap:6px;margin-bottom:12px;">
       <button type="button" class="wa-chip active" id="vwgModeLogin" style="flex:1;">Email Login</button>
-      <button type="button" class="wa-chip" id="vwgModeReset" style="flex:1;">Forgot Password</button>
+      <button type="button" class="wa-chip" id="vwgModeReset" style="flex:1;">Recover Account</button>
     </div>
     <div style="display:flex;flex-direction:column;gap:9px;">
-      <input type="text" id="vwgChatName" class="wa-prof-input" maxlength="26" placeholder="Chatting Name (e.g. Sajid)" style="padding:10px 12px;font-size:0.88rem;" />
-      <input type="email" id="vwgEmail" class="wa-prof-input" placeholder="Aapki asli email (you@gmail.com)" style="padding:10px 12px;font-size:0.88rem;" />
-      <button type="button" id="vwgSendBtn" class="wa-prof-save-btn" style="padding:11px;">Send 6-Digit OTP Code</button>
+      <input type="text" id="vwgChatName" class="wa-prof-input" maxlength="26" placeholder="Display name (for chat)" style="padding:10px 12px;font-size:0.88rem;" />
+      <input type="email" id="vwgEmail" class="wa-prof-input" placeholder="Your email address (you@gmail.com)" style="padding:10px 12px;font-size:0.88rem;" />
+      <button type="button" id="vwgSendBtn" class="wa-prof-save-btn" style="padding:11px;">Send 6-Digit Verification Code</button>
       <div id="vwgOtpBox" style="display:none;flex-direction:column;gap:9px;margin-top:4px;padding-top:10px;border-top:1px solid rgba(52,211,153,0.2);">
-        <input type="text" id="vwgOtpCode" inputmode="numeric" maxlength="6" class="wa-prof-input" placeholder="6-digit OTP code" style="padding:11px;font-size:1.1rem;text-align:center;letter-spacing:7px;font-weight:800;" />
+        <input type="text" id="vwgOtpCode" inputmode="numeric" maxlength="6" class="wa-prof-input" placeholder="6-digit code" style="padding:11px;font-size:1.1rem;text-align:center;letter-spacing:7px;font-weight:800;" />
         <button type="button" id="vwgVerifyBtn" class="wa-prof-save-btn" style="background:#25d366;color:#070b0f;font-weight:800;padding:11px;">Verify &amp; Enter Velvet →</button>
       </div>
       <div id="vwgMsg" style="font-size:0.76rem;color:#6ee7b7;min-height:16px;text-align:center;"></div>
-      <p style="font-size:0.68rem;color:#64748b;text-align:center;margin:2px 0 0;">Code Inbox mein na mile toh <strong>Spam</strong> folder check karein.</p>
+      <p style="font-size:0.68rem;color:#64748b;text-align:center;margin:2px 0 0;">Didn't receive the code? Check your <strong>Spam</strong> or Junk folder.</p>
       <button type="button" id="vwgInstallBtn">📲 Install Velvet App (Home Screen)</button>
     </div>
   </div>
 </div>
 
+<!-- Install Guide Modal (Fallback when browser suppresses native prompt) -->
+<div id="v37InstallModal" class="v37-install-modal" role="dialog" aria-modal="true">
+  <div class="v37-install-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong style="font-size:1.05rem;color:#f8fafc;">📲 Install Velvet App</strong>
+      <button type="button" id="v37InstallClose" class="wa-v20-mini-btn" style="padding:4px 10px;">✕</button>
+    </div>
+    <p style="font-size:0.8rem;color:#94a3b8;margin:0 0 12px;line-height:1.5;">If the automatic install popup didn't appear on your phone, install Velvet in 2 quick taps:</p>
+    <div style="background:#070c10;border:1px solid rgba(52,211,153,0.22);border-radius:12px;padding:12px;font-size:0.8rem;line-height:1.65;">
+      <div style="margin-bottom:8px;"><strong style="color:#6ee7b7;">Android (Chrome):</strong><br/>1. Tap the <strong>⋮ (3 dots)</strong> menu at the top-right.<br/>2. Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</div>
+      <div><strong style="color:#fde68a;">iPhone (Safari):</strong><br/>1. Tap the <strong>Share (↑)</strong> icon at the bottom.<br/>2. Scroll and tap <strong>Add to Home Screen</strong>.</div>
+    </div>
+    <button type="button" id="v37InstallOk" class="wa-prof-save-btn" style="margin-top:14px;padding:10px;">Got It</button>
+  </div>
+</div>
+
 <script>
 (function(){
-  const SUPPORT_EMAIL = 'sajidkhanyt77@gmail.com';
-  const VAULT_API = '/.netlify/functions/vault';
-  const OTP_API = '/.netlify/functions/otp';
+  const SUPPORT_API = '/api/support';
+  const VAULT_API = '/api/vault';
+  const OTP_API = '/api/otp';
   const SESSION_KEY = 'sm_v32_session';
 
   let vaultMode = 'private';
@@ -11748,7 +12137,7 @@ body > footer {
     const msg = document.getElementById('v32VaultMsg');
     const ownerEl = document.getElementById('v32VaultOwner');
     const owner = getVaultOwner();
-    if (ownerEl) ownerEl.textContent = vaultMode === 'private' ? '(Owner: ' + owner + ')' : '(Everyone)';
+    if (ownerEl) ownerEl.textContent = vaultMode === 'private' ? '• Private space' : '• Community space';
     if (!box) return;
     box.innerHTML = '<div style="text-align:center;color:#8696a0;font-size:0.8rem;padding:18px;">Loading files from Supabase…</div>';
     try {
@@ -11758,15 +12147,39 @@ body > footer {
         box.innerHTML = `<div style="text-align:center;color:#fbbf24;font-size:0.8rem;padding:16px;">${data.error || 'Vault keys check karein (Netlify).'}</div>`;
         return;
       }
-      const items = Array.isArray(data.items) ? data.items : [];
+      const rawItems = Array.isArray(data.items) ? data.items : [];
+      window.__v37VaultCache = rawItems;
+      const cntEl = document.getElementById('v37VaultCount');
+      const q = (document.getElementById('v37VaultSearch')?.value || '').trim().toLowerCase();
+      const activeF = document.querySelector('#v37VaultFilters .wa-chip.active')?.getAttribute('data-vf') || 'all';
+      const getCat = (nm) => {
+        const ext = String(nm || '').toLowerCase().split('.').pop();
+        if (['png','jpg','jpeg','gif','webp','svg','heic'].includes(ext)) return 'img';
+        if (['mp4','webm','mov','mkv','avi'].includes(ext)) return 'vid';
+        if (ext === 'pdf') return 'pdf';
+        if (['zip','rar','7z','tar','gz'].includes(ext)) return 'zip';
+        return 'doc';
+      };
+      const items = rawItems.filter(it => {
+        const nm = (it.displayName || it.name || '').toLowerCase();
+        if (q && !nm.includes(q)) return false;
+        if (activeF !== 'all' && getCat(nm) !== activeF) return false;
+        return true;
+      });
+      if (cntEl) cntEl.textContent = items.length + (items.length === 1 ? ' file' : ' files');
       if (!items.length) {
-        box.innerHTML = `<div style="text-align:center;color:#8696a0;font-size:0.82rem;padding:20px;">${vaultMode === 'public' ? 'Public Store Room abhi khali hai.' : 'Personal Private Vault abhi khali hai.'}</div>`;
+        box.innerHTML = `<div style="text-align:center;color:#8696a0;font-size:0.82rem;padding:22px;">${rawItems.length ? 'No files match your filter.' : (vaultMode === 'public' ? 'Public Store Room is empty.' : 'Your Personal Vault is empty.')}</div>`;
         return;
       }
       box.innerHTML = '';
       items.forEach(it => {
         const row = document.createElement('div');
         row.className = 'v32-file-row';
+        const cat = getCat(it.displayName || it.name);
+        const badge = document.createElement('div');
+        badge.className = 'v37-badge v37-b-' + cat;
+        badge.textContent = cat.toUpperCase();
+        row.appendChild(badge);
         const left = document.createElement('div');
         left.style.cssText = 'min-width:0;flex:1;';
         const nm = document.createElement('strong');
@@ -11797,10 +12210,27 @@ body > footer {
           rep.type = 'button'; rep.textContent = 'Report';
           rep.className = 'wa-v20-mini-btn';
           rep.style.cssText = 'padding:5px 8px;font-size:0.7rem;color:#fde68a;';
-          rep.onclick = () => {
-            const subj = encodeURIComponent('[Velvet Report File] ' + (it.displayName || it.name));
-            const bd = encodeURIComponent('Please review this Public Store Room file:\nFile: ' + it.path + '\nReported by: ' + owner);
-            window.location.href = 'mailto:sajidkhanyt77@gmail.com?subject=' + subj + '&body=' + bd;
+          rep.onclick = async () => {
+            rep.disabled = true; rep.textContent = '…';
+            try {
+              const s = getSession();
+              const r = await fetch(SUPPORT_API, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  type: 'File Report',
+                  name: (s && s.name) || 'Velvet User',
+                  email: (s && s.email) || '',
+                  rating: 0,
+                  message: 'Reported Public Store Room file:\nName: ' + (it.displayName || it.name) + '\nPath: ' + it.path
+                })
+              });
+              const d = await r.json().catch(() => ({}));
+              if (typeof showToast === 'function') showToast(d.ok ? 'Report sent privately!' : (d.error || 'Could not report'));
+            } catch {
+              if (typeof showToast === 'function') showToast('Network error while reporting');
+            } finally {
+              rep.disabled = false; rep.textContent = 'Report';
+            }
           };
           btns.appendChild(rep);
         }
@@ -11880,19 +12310,58 @@ body > footer {
     }
   });
 
-  // Top-Level Support & Reviews Pane
-  document.getElementById('v32SupCopyBtn')?.addEventListener('click', () => {
-    try { navigator.clipboard.writeText(SUPPORT_EMAIL); } catch {}
-    if (typeof showToast === 'function') showToast('Email copied: ' + SUPPORT_EMAIL);
+  // Top-Level Private Support & Reviews Pane (Server-Side Gmail SMTP via /api/support)
+  let v37Rating = 5;
+  document.querySelectorAll('#v37SupCats .v37-cat-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#v37SupCats .v37-cat-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const inp = document.getElementById('v32SupType');
+      if (inp) inp.value = btn.getAttribute('data-cat') || 'General Help';
+    });
   });
-  document.getElementById('v32SupSendBtn')?.addEventListener('click', () => {
-    const tp = document.getElementById('v32SupType')?.value || 'Support';
+  document.querySelectorAll('#v37SupStars .v37-star').forEach(st => {
+    st.addEventListener('click', () => {
+      v37Rating = parseInt(st.getAttribute('data-v'), 10) || 5;
+      document.querySelectorAll('#v37SupStars .v37-star').forEach(x => {
+        x.classList.toggle('on', (parseInt(x.getAttribute('data-v'), 10) || 0) <= v37Rating);
+      });
+      const lbl = document.getElementById('v37StarLabel');
+      if (lbl) lbl.textContent = v37Rating + '/5';
+    });
+  });
+  document.getElementById('v32SupSendBtn')?.addEventListener('click', async () => {
+    const btn = document.getElementById('v32SupSendBtn');
+    const st = document.getElementById('v37SupStatus');
+    const tp = document.getElementById('v32SupType')?.value || 'General Help';
     const nm = (document.getElementById('v32SupName')?.value || '').trim() || 'Velvet User';
-    const body = (document.getElementById('v32SupMsg')?.value || '').trim();
-    if (!body) { if (typeof showToast === 'function') showToast('Pehle apna message likhein'); return; }
-    const subj = encodeURIComponent('[Velvet ' + tp + '] from ' + nm);
-    const mailBody = encodeURIComponent(body + '\n\n— ' + nm);
-    window.location.href = 'mailto:' + SUPPORT_EMAIL + '?subject=' + subj + '&body=' + mailBody;
+    const bodyEl = document.getElementById('v32SupMsg');
+    const message = (bodyEl?.value || '').trim();
+    if (message.length < 4) {
+      if (st) { st.style.color = '#fbbf24'; st.textContent = 'Please write a short message first (at least 4 characters).'; }
+      return;
+    }
+    const s = getSession();
+    try {
+      if (btn) btn.disabled = true;
+      if (st) { st.style.color = '#6ee7b7'; st.textContent = 'Sending privately to the Velvet team…'; }
+      const resp = await fetch(SUPPORT_API, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: tp, name: nm, email: (s && s.email) || '', rating: v37Rating, message })
+      });
+      const d = await resp.json().catch(() => ({}));
+      if (!resp.ok || !d.ok) {
+        if (st) { st.style.color = '#fca5a5'; st.textContent = d.error || 'Could not send message. Please try again.'; }
+        return;
+      }
+      if (bodyEl) bodyEl.value = '';
+      if (st) { st.style.color = '#6ee7b7'; st.textContent = '✓ Delivered privately! Thank you for reaching out.'; }
+      if (typeof showToast === 'function') showToast('Support message sent!');
+    } catch {
+      if (st) { st.style.color = '#fca5a5'; st.textContent = 'Network error. Please check your connection.'; }
+    } finally {
+      if (btn) btn.disabled = false;
+    }
   });
 
   // Init Welcome Gate on page open
@@ -12051,12 +12520,12 @@ body > footer {
       el.style.color = ok ? '#34d399' : '#fbbf24';
     };
     try {
-      const r = await fetch('/.netlify/functions/otp');
+      const r = await fetch('/api/otp');
       const d = await r.json().catch(() => ({}));
       set('v36StOtp', d.configured ? (d.provider || 'Live') : 'Off', !!d.configured);
     } catch { set('v36StOtp', 'Error', false); }
     try {
-      const r = await fetch('/.netlify/functions/chat');
+      const r = await fetch('/api/chat');
       const d = await r.json().catch(() => ({}));
       set('v36StAi', d.configured ? 'Live' : 'Off', !!d.configured);
     } catch { set('v36StAi', 'Error', false); }
@@ -12066,7 +12535,7 @@ body > footer {
       set('v36StVault', d.configured ? 'Live' : 'Off', !!d.configured);
     } catch { set('v36StVault', 'Error', false); }
     try {
-      const r = await fetch('/.netlify/functions/vault?mode=public&owner=sajidkhanyt77_gmail.com');
+      const r = await fetch('/api/vault?mode=public&owner=public_check');
       const d = await r.json().catch(() => ({}));
       set('v36StFiles', d.ok ? String((d.items || []).length) : 'Err', !!d.ok);
     } catch { set('v36StFiles', 'Err', false); }
@@ -12134,7 +12603,7 @@ body > footer {
 
   // 6) AI Reply & EN <-> UR Translate via Gemini Proxy
   async function askGeminiShort(prompt) {
-    const r = await fetch('/.netlify/functions/chat', {
+    const r = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ persona: 'concise', prompt })
